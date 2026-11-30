@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rồng Phương Bắc (RPB) — Chào Mừng VGSE &amp; HUYNCHI | 01.12.2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --rpb-red: #D9381E;
@@ -47,9 +50,12 @@
       overflow: hidden;
       background: #0F1114;
       color: var(--ink-900);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       user-select: none;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
     }
 
     /* Main App Shell */
@@ -1894,6 +1900,16 @@
       border-color: rgba(91, 181, 211, 0.65);
     }
 
+    /* Montserrat optical sizing tweaks (Montserrat is slightly wider than SF Pro) */
+    .slide-title { font-size: 27px; letter-spacing: -0.5px; }
+    .hero-title { font-size: 46px; letter-spacing: -1.2px; }
+    .thanks-title { font-size: 60px; letter-spacing: -1.6px; }
+    .closing-title { font-size: 33px; }
+    .f-area { font-size: 35px; }
+    .cap-num { font-size: 54px; }
+    .kpi-val { font-size: 32px; }
+    .ft-metric .big { font-size: 25px; }
+
     /* Clean TV Fullscreen Mode: hide toolbar & speaker notes completely */
     :fullscreen .control-bar,
     :fullscreen .notes-drawer,
@@ -2852,10 +2868,13 @@
 <head>
 <meta charset="UTF-8" />
 <title>Màn hình Người thuyết trình (MC) — RPB × HUYNCHI × VGSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     background: #0D171D;
     color: #F3F4F6;
     height: 100vh;

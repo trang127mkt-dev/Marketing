@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rồng Phương Bắc (RPB) — Chào Mừng VGSE &amp; HUYNCHI | 01.12.2026</title>
+  <style>
+    :root {
+      --rpb-red: #D9381E;
+      --huynchi-red: #F2380F;
+      --rpb-orange: #EC5A1C;
+      --rpb-amber: #F58220;
+      --rpb-glow: rgba(236, 90, 28, 0.16);
+      --rpb-soft: #FFF4EE;
+      --rpb-soft-border: #FCD9C8;
+      --gs-teal: #2B7592;
+      --gs-teal-dark: #16485D;
+      --gs-teal-light: #5BB5D3;
+      --gs-soft: #EDF6F9;
+      --gs-soft-border: #C4DFEA;
+      --dark-950: #0E181E;
+      --dark-900: #13252F;
+      --dark-800: #1D3745;
+      --dark-700: #334C5A;
+      --ink-900: #162229;
+      --ink-700: #3A4B55;
+      --ink-500: #61727D;
+      --ink-400: #8A9BA5;
+      --bg-warm: #F9F8F6;
+      --bg-card: #FFFFFF;
+      --border-light: #E4E7EA;
+      --grad-rpb: linear-gradient(135deg, #D9381E 0%, #F2380F 48%, #F58220 100%);
+      --grad-gs: linear-gradient(135deg, #16485D 0%, #2B7592 60%, #3A8AA8 100%);
+      --grad-cobrand: linear-gradient(90deg, #D9381E 0%, #F2380F 36%, #F58220 54%, #2B7592 78%, #16485D 100%);
+      --grad-dark: linear-gradient(135deg, #0D171D 0%, #142732 58%, #1A3341 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0F1114;
+      color: var(--ink-900);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Main App Shell */
+    .app-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 20% 0%, #241916 0%, #101216 60%);
+    }
+
+    /* Viewport Stage */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 18px 24px 12px;
+    }
+
+    /* Fixed 16:9 Logical Canvas (1280 x 720) scaled proportionally — immune to flex shrink */
+    .deck-viewport {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      min-width: 1280px;
+      max-width: 1280px;
+      min-height: 720px;
+      max-height: 720px;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: var(--bg-warm);
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px) scale(0.99);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.99);
+      z-index: 1;
+    }
+
+    /* Signature RPB 4x4 Dot Matrix */
+    .rpb-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 6px);
+      gap: 11px;
+      pointer-events: none;
+    }
+    .rpb-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--rpb-orange);
+      opacity: 0.75;
+    }
+    .rpb-dots.light span {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* RPB Wordmark Logo */
+    .rpb-logo {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .rpb-logo-main {
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -1.5px;
+      background: var(--grad-rpb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .rpb-logo-sub {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--ink-700);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .rpb-logo.on-dark .rpb-logo-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Common Light Slide Header */
+    .slide-light {
+      background: var(--bg-warm);
+      padding: 42px 56px 34px;
+    }
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .sec-num {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -2px;
+      background: var(--grad-rpb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      min-width: 72px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rpb-red);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kicker::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      background: var(--grad-rpb);
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .slide-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.6px;
+      line-height: 1.18;
+    }
+    .slide-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-500);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* Common Slide Footer */
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+    .slide-footer strong {
+      color: var(--ink-900);
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rpb-orange);
+    }
+
+    /* Top Accent Bar on Light Slides */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--grad-rpb);
+    }
+
+    /* ================= SLIDE 1: WELCOME ================= */
+    .slide-hero {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      left: 72px;
+      width: 64px;
+      height: 126px;
+      background: var(--grad-rpb);
+      z-index: 2;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 14px 35px rgba(232, 80, 28, 0.4);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 46px 72px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 92px;
+    }
+    .partner-badges {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 20px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .p-tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+    }
+    .p-tag.rpb {
+      color: #FF8C5A;
+    }
+    .p-sep {
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 400;
+    }
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+      margin: auto 0;
+    }
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.45);
+      color: #FFB088;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero-date-pill .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B2B;
+      box-shadow: 0 0 0 4px rgba(255, 107, 43, 0.25);
+    }
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.4px;
+      margin-bottom: 18px;
+    }
+    .hero-title .accent {
+      background: linear-gradient(90deg, #FF7844 0%, #FFB067 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 18px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(217, 56, 30, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .hero-video-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(217, 56, 30, 0.52);
+    }
+    .hero-slogan-chip {
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.4px;
+    }
+    .hero-right-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad-rpb);
+    }
+    .hrc-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #FF8B58;
+      margin-bottom: 16px;
+    }
+    .hrc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hrc-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .hrc-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FF7844;
+      line-height: 1;
+      min-width: 34px;
+    }
+    .hrc-text strong {
+      display: block;
+      font-size: 14px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+    .hrc-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.4;
+      display: block;
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .hero-bottom strong {
+      color: #FFFFFF;
+    }
+
+    /* ================= SLIDE 2: OVERVIEW ================= */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .kpi-card.highlight {
+      background: var(--grad-rpb);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(217, 56, 30, 0.25);
+    }
+    .kpi-val {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      line-height: 1.05;
+      color: var(--rpb-red);
+      margin-bottom: 6px;
+    }
+    .kpi-card.highlight .kpi-val {
+      color: #FFFFFF;
+    }
+    .kpi-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+    }
+    .kpi-card.highlight .kpi-label {
+      color: #FFFFFF;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+    .kpi-card.highlight .kpi-sub {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .core-values-box {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    .cv-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #FF8C5A;
+      margin-bottom: 10px;
+    }
+    .cv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cv-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .network-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .np-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .np-head h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .np-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rpb-red);
+      background: var(--rpb-soft);
+      border: 1px solid var(--rpb-soft-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .loc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .loc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FAF8F5;
+      border: 1px solid #EFEAE3;
+    }
+    .loc-row.hq {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-soft-border);
+    }
+    .loc-pin {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .loc-row:not(.hq) .loc-pin {
+      background: var(--dark-800);
+    }
+    .loc-info strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 2px;
+    }
+    .loc-info span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      line-height: 1.35;
+    }
+
+    /* ================= SLIDE 3: 4-STEP CHAIN ================= */
+    .process-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 20px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(26, 29, 34, 0.045);
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-radius: 16px 16px 0 0;
+      background: var(--grad-rpb);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rpb-red);
+      background: var(--rpb-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--dark-900);
+      color: #FF8C5A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .step-card p {
+      font-size: 13px;
+      color: var(--ink-700);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .step-tag {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rpb-red);
+    }
+
+    .usp-banner {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 2.1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .usp-left h4 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: #FF8C5A;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .usp-left p {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+    }
+    .usp-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .usp-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--grad-rpb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* ================= SLIDE 4: ISO FACTORIES ================= */
+    .factory-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+    }
+    .factory-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .f-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .f-card.main {
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 14px 32px rgba(217, 56, 30, 0.28);
+    }
+    .f-area {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .f-card:not(.main) .f-area {
+      color: var(--rpb-red);
+    }
+    .f-meta h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .f-meta p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
+    .f-card:not(.main) .f-meta p {
+      color: var(--ink-500);
+      opacity: 1;
+    }
+    .iso-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: auto;
+    }
+    .iso-card {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .iso-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 2px solid var(--rpb-orange);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .iso-seal span {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FF8C5A;
+      line-height: 1;
+    }
+    .iso-seal small {
+      font-size: 8px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+    .iso-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .iso-info span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .clusters-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .clusters-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .clusters-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .clusters-pill {
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      border: 1px solid var(--rpb-soft-border);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+    .cluster-box {
+      background: #FAF8F5;
+      border: 1px solid #ECE6DE;
+      border-radius: 12px;
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .c-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-txt strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 2px;
+    }
+    .c-txt span {
+      font-size: 11.5px;
+      color: var(--ink-500);
+    }
+    .clusters-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--rpb-soft);
+      border-left: 4px solid var(--rpb-red);
+      font-size: 12.5px;
+      color: var(--ink-700);
+      line-height: 1.45;
+    }
+    .clusters-note strong {
+      color: var(--rpb-red);
+    }
+
+    /* ================= SLIDE 5: CAPACITY ================= */
+    .cap-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .cap-hero-card {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 28px 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cap-hero-card.orange {
+      background: var(--grad-rpb);
+    }
+    .cap-num {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 0.95;
+      margin-bottom: 8px;
+    }
+    .cap-hero-card:not(.orange) .cap-num {
+      background: linear-gradient(90deg, #FF7B47, #FFB36B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cap-unit {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cap-desc {
+      font-size: 13px;
+      opacity: 0.82;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+    .cap-graphic {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(26, 29, 34, 0.04);
+    }
+    .tech-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tech-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .tech-card p {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.5;
+    }
+
+    /* ================= SLIDE 6: FAST-TRACK & QA-QC ================= */
+    .ft-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .ft-metric {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--rpb-red);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px rgba(26, 29, 34, 0.04);
+    }
+    .ft-metric .big {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rpb-red);
+      letter-spacing: -0.6px;
+      margin-bottom: 5px;
+    }
+    .ft-metric strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+    }
+    .ft-metric span {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .qa-wrap {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .qa-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .qa-title-row h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .qa-title-row span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF9466;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(236, 90, 28, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .qa-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .qa-step {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+    }
+    .qa-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #FF7844;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .qa-step h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      color: #FFFFFF;
+    }
+    .qa-step p {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    /* ================= SLIDE 7: BRAND ECOSYSTEM ================= */
+    .brands-main {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      margin-bottom: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .brand-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(26, 29, 34, 0.05);
+    }
+    .brand-card.city {
+      border: 2px solid var(--rpb-orange);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F6 100%);
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-name {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      color: var(--ink-900);
+    }
+    .brand-name span {
+      color: var(--rpb-red);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+    }
+    .brand-pill.dark {
+      background: var(--dark-800);
+    }
+    .brand-lead {
+      font-size: 14px;
+      color: var(--ink-700);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: auto;
+    }
+    .cat-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-900);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      border-radius: 9px;
+    }
+    .brand-card.city .cat-chip {
+      border-color: var(--rpb-soft-border);
+      background: var(--rpb-soft);
+      color: #9A2B12;
+    }
+    .brand-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rpb-red);
+    }
+    .edu-strip {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .edu-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .edu-badge {
+      background: rgba(236, 90, 28, 0.2);
+      border: 1px solid rgba(236, 90, 28, 0.5);
+      color: #FF9466;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .edu-left p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.4;
+    }
+    .edu-left strong {
+      color: #FFFFFF;
+    }
+    .edu-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: #FF8C5A;
+      white-space: nowrap;
+    }
+
+    /* ================= SLIDE 8: CLOSING & NEXT STEPS ================= */
+    .slide-closing {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      padding: 44px 60px 36px;
+    }
+    .closing-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .closing-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .closing-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .closing-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+    }
+    .closing-title span {
+      color: #FF8552;
+    }
+    .commit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .commit-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .commit-num {
+      font-size: 12px;
+      font-weight: 900;
+      color: #FF8552;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .commit-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .commit-card p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.5;
+    }
+    .next-box {
+      background: var(--grad-rpb);
+      border-radius: 18px;
+      padding: 24px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      box-shadow: 0 18px 40px rgba(217, 56, 30, 0.35);
+      margin-bottom: auto;
+    }
+    .next-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .next-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .next-item small {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+    .next-item strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .next-item p {
+      font-size: 12.5px;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+    .closing-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .closing-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .closing-links span {
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* ================= SLIDE 9: THANK YOU ================= */
+    .slide-thanks {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .thanks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .thanks-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--grad-rpb);
+      z-index: 3;
+    }
+    .thanks-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 52px 72px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .thanks-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .thanks-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 860px;
+      margin: auto 0;
+    }
+    .thanks-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.45);
+      color: #FFB088;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .thanks-title {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.06;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFD6C2 42%, #FF7844 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thanks-divider {
+      width: 92px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--grad-rpb);
+      margin-bottom: 24px;
+      box-shadow: 0 6px 22px rgba(236, 90, 28, 0.5);
+    }
+    .thanks-desc {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 28px;
+    }
+    .thanks-desc strong {
+      color: #FFFFFF;
+    }
+    .thanks-slogans {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .thanks-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+    }
+    .thanks-pill.accent {
+      background: var(--grad-rpb);
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(217, 56, 30, 0.36);
+    }
+    .thanks-contact-bar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      backdrop-filter: blur(8px);
+      text-align: left;
+    }
+    .tc-col small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #FF8C5A;
+      margin-bottom: 4px;
+    }
+    .tc-col strong {
+      font-size: 14px;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .tc-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tc-links span {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* ================= CONTROL BAR ================= */
+    .control-bar {
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(18, 20, 24, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #E5E7EB;
+      z-index: 20;
+    }
+    .ctrl-left, .ctrl-center, .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-brand {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-brand b {
+      color: #FF7844;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover {
+      background: rgba(236, 90, 28, 0.24);
+      border-color: rgba(236, 90, 28, 0.6);
+    }
+    .ctrl-btn.active {
+      background: var(--grad-rpb);
+      border-color: transparent;
+    }
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .progress-track {
+      width: 180px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--grad-rpb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= SPEAKER NOTES DRAWER ================= */
+    .notes-drawer {
+      background: #171A20;
+      border-top: 2px solid var(--rpb-orange);
+      color: #E5E7EB;
+      padding: 0 28px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .notes-drawer.open {
+      max-height: 220px;
+      padding: 14px 28px 16px;
+      overflow-y: auto;
+    }
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #FF8552;
+    }
+    .notes-time {
+      font-size: 11.5px;
+      color: #9CA3AF;
+      font-weight: 600;
+    }
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #F3F4F6;
+      user-select: text;
+    }
+
+    /* ================= OVERVIEW GRID MODAL ================= */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px;
+    }
+    .overview-modal.open {
+      display: flex;
+    }
+    .ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      color: #FFFFFF;
+    }
+    .ov-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      overflow-y: auto;
+      padding-bottom: 12px;
+    }
+    .ov-card {
+      background: #1F232A;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 18px;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      min-height: 145px;
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--rpb-orange);
+      transform: translateY(-3px);
+      background: #272220;
+    }
+    .ov-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #FF7844;
+      margin-bottom: 8px;
+    }
+    .ov-card strong {
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .ov-card span {
+      font-size: 12px;
+      color: #9CA3AF;
+      margin-top: auto;
+    }
+
+    /* ================= CO-BRANDED THEME HARMONY (RPB + HUYNCHI RED-ORANGE × VGSE GS TEAL) ================= */
+    .app-shell {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(236, 90, 28, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 100%, rgba(43, 117, 146, 0.28) 0%, transparent 50%),
+        #0C1318;
+    }
+    .top-bar, .thanks-top-accent, .progress-fill {
+      background: var(--grad-cobrand);
+    }
+    .hero-stripe {
+      background: linear-gradient(180deg, #F2380F 0%, #EC5A1C 62%, #2B7592 100%);
+    }
+    .partner-badges .p-tag:nth-child(1) { color: #FF945E; }
+    .partner-badges .p-tag:nth-child(3) { color: #FF5533; }
+    .partner-badges .p-tag:nth-child(5) { color: #75CBE8; }
+    .rpb-dots span:nth-child(3n) { background: var(--gs-teal); opacity: 0.72; }
+
+    /* Slide 2: Twin Orange + GS Teal KPI Harmony */
+    .kpi-grid .kpi-card:nth-child(2) {
+      background: var(--grad-gs);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(22, 72, 93, 0.26);
+    }
+    .kpi-grid .kpi-card:nth-child(2) .kpi-val,
+    .kpi-grid .kpi-card:nth-child(2) .kpi-label { color: #FFFFFF; }
+    .kpi-grid .kpi-card:nth-child(2) .kpi-sub { color: rgba(255, 255, 255, 0.86); }
+    .loc-row:not(.hq) .loc-pin { background: var(--gs-teal); }
+    .np-badge {
+      color: var(--gs-teal-dark);
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+    }
+
+    /* Slide 3: Design/OEM (Orange) → Project/Handover (GS Teal) */
+    .process-row .step-card:nth-child(3)::before,
+    .process-row .step-card:nth-child(4)::before { background: var(--grad-gs); }
+    .process-row .step-card:nth-child(3) .step-badge,
+    .process-row .step-card:nth-child(4) .step-badge {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+    }
+    .process-row .step-card:nth-child(3) .step-icon,
+    .process-row .step-card:nth-child(4) .step-icon {
+      background: var(--gs-teal-dark);
+      color: #82D3EE;
+    }
+    .process-row .step-card:nth-child(3) .step-tag,
+    .process-row .step-card:nth-child(4) .step-tag { color: var(--gs-teal-dark); }
+
+    /* Slide 4: ISO 14001 & Clusters Teal Counterpoint */
+    .factory-cards .f-card:not(.main) {
+      border-left: 5px solid var(--gs-teal);
+    }
+    .factory-cards .f-card:not(.main) .f-area { color: var(--gs-teal-dark); }
+    .iso-row .iso-card:nth-child(2) .iso-seal {
+      background: rgba(43, 117, 146, 0.24);
+      border-color: var(--gs-teal-light);
+    }
+    .iso-row .iso-card:nth-child(2) .iso-seal span { color: #7ED0EC; }
+    .clusters-pill {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+      border-color: var(--gs-soft-border);
+    }
+    .cluster-grid .cluster-box:nth-child(even) .c-num { background: var(--grad-gs); }
+    .clusters-note {
+      background: var(--gs-soft);
+      border-left-color: var(--gs-teal);
+    }
+    .clusters-note strong { color: var(--gs-teal-dark); }
+
+    /* Slide 5: Dual Capacity Hero (Orange × GS Teal) */
+    .cap-top .cap-hero-card:not(.orange) {
+      background: var(--grad-gs);
+      box-shadow: 0 14px 32px rgba(22, 72, 93, 0.28);
+    }
+    .cap-top .cap-hero-card:not(.orange) .cap-num {
+      background: none;
+      -webkit-text-fill-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+    .cap-top .cap-hero-card:not(.orange) .cap-graphic svg { stroke: #FFFFFF; }
+    .tech-grid .tech-card:nth-child(even) .tech-icon {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+    }
+
+    /* Slide 6: Fast-Track & QA-QC Dual Accents */
+    .ft-metrics .ft-metric:nth-child(2) { border-left-color: var(--gs-teal); }
+    .ft-metrics .ft-metric:nth-child(2) .big { color: var(--gs-teal-dark); }
+    .qa-title-row span {
+      color: #84D4EE;
+      background: rgba(43, 117, 146, 0.24);
+      border-color: rgba(91, 181, 211, 0.45);
+    }
+    .qa-steps .qa-step:nth-child(even) .qa-num { color: #75CBE8; }
+
+    /* Slide 7: The City (Orange) × The Mia (GS Teal) */
+    .brands-main .brand-card:not(.city) {
+      border: 2px solid var(--gs-teal);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFC 100%);
+    }
+    .brands-main .brand-card:not(.city) .brand-name span { color: var(--gs-teal); }
+    .brands-main .brand-card:not(.city) .brand-pill { background: var(--grad-gs); }
+    .brands-main .brand-card:not(.city) .cat-chip {
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+      color: var(--gs-teal-dark);
+    }
+    .brands-main .brand-card:not(.city) .brand-foot { color: var(--gs-teal-dark); }
+    .edu-link { color: #7FD0EC; }
+
+    /* Slide 8: Split Co-Brand Action Cards */
+    .commit-grid .commit-card:nth-child(2) { border-color: rgba(91, 181, 211, 0.35); }
+    .commit-grid .commit-card:nth-child(2) .commit-num { color: #7FD0EC; }
+    .next-box {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      gap: 18px;
+    }
+    .next-box .next-item:first-child {
+      background: var(--grad-rpb);
+      padding: 24px 26px;
+      border-radius: 16px;
+      box-shadow: 0 16px 34px rgba(217, 56, 30, 0.32);
+    }
+    .next-box .next-item:last-child {
+      background: var(--grad-gs);
+      padding: 24px 26px;
+      border-radius: 16px;
+      box-shadow: 0 16px 34px rgba(22, 72, 93, 0.36);
+    }
+
+    /* Slide 9: Thank You Co-Brand Polish */
+    .thanks-divider {
+      width: 128px;
+      background: var(--grad-cobrand);
+    }
+    .thanks-pill:not(.accent) {
+      background: rgba(43, 117, 146, 0.22);
+      border-color: rgba(91, 181, 211, 0.45);
+      color: #B4E5F6;
+    }
+    .tc-col:nth-child(2) small, .tc-col:nth-child(3) small { color: #7FD0EC; }
+    .ctrl-brand b { color: #FF7844; }
+    .ctrl-btn:hover {
+      background: rgba(43, 117, 146, 0.32);
+      border-color: rgba(91, 181, 211, 0.65);
+    }
+
+    /* Clean TV Fullscreen Mode: hide toolbar & speaker notes completely */
+    :fullscreen .control-bar,
+    :fullscreen .notes-drawer,
+    :-webkit-full-screen .control-bar,
+    :-webkit-full-screen .notes-drawer {
+      display: none !important;
+    }
+    :fullscreen .stage-wrap,
+    :-webkit-full-screen .stage-wrap {
+      padding: 0 !important;
+    }
+
+    @media (max-width: 920px) {
+      .ctrl-brand, .progress-track { display: none; }
+      .control-bar { padding: 0 12px; gap: 6px; }
+      .ctrl-btn { padding: 0 9px; font-size: 11.5px; }
+    }
+
+    /* ================= PRINT / EXPORT PDF ================= */
+    @media print {
+      @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+      }
+      html, body, .app-shell, .stage-wrap {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .control-bar, .notes-drawer, .overview-modal {
+        display: none !important;
+      }
+      .deck-viewport {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 1280px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="deck-viewport" id="deckViewport">
+
+        <!-- ==================== SLIDE 1: WELCOME ==================== -->
+        <section class="slide slide-hero active" data-title="Chào mừng VGSE & HUYNCHI" data-time="~1 phút" data-notes="Dạ em xin kính chào Quý anh/chị đại diện Chủ đầu tư VGSE cùng đội ngũ đối tác HUYNCHI ạ. Rất vinh dự cho Rồng Phương Bắc (RPB) hôm nay được đón tiếp đoàn đến thăm trực tiếp showroom của bên em. Trong khoảng 10–12 phút tới, em xin phép giới thiệu ngắn gọn về năng lực sản xuất nội bộ chuẩn ISO và hệ giải pháp nội thất văn phòng của RPB — với vai trò là hậu phương sản xuất đồng hành cùng HUYNCHI để mang đến không gian làm việc chỉn chu, đúng chuẩn và đúng tiến độ cho VGSE. Trước hết, em xin mời anh/chị xem nhanh một đoạn video ngắn về Rồng Phương Bắc ạ.">
+          <canvas class="hero-canvas" id="heroCanvas" width="1280" height="720"></canvas>
+          <div class="hero-stripe"></div>
+          <div class="hero-inner">
+            <div class="hero-top">
+              <div class="rpb-logo on-dark">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Rồng Phương Bắc</span>
+              </div>
+              <div class="partner-badges">
+                <span class="p-tag rpb">RỒNG PHƯƠNG BẮC</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">HUYNCHI</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">VGSE (Vietnam GS Enterprise)</span>
+              </div>
+            </div>
+
+            <div class="hero-body">
+              <div>
+                <div class="hero-date-pill">
+                  <span class="pulse"></span>
+                  <span>Thứ Ba, 01 Tháng 12, 2026 &nbsp;|&nbsp; Showroom RPB TP.HCM</span>
+                </div>
+                <h1 class="hero-title">
+                  CHÀO MỪNG QUÝ ĐỐI TÁC<br />
+                  <span class="accent">VGSE &amp; HUYNCHI</span>
+                </h1>
+                <p class="hero-desc">
+                  Chuyến thăm &amp; tìm hiểu <strong>Năng lực sản xuất chuẩn ISO</strong> cùng <strong>Giải pháp nội thất văn phòng đồng bộ</strong> — hậu phương sản xuất tin cậy đồng hành cùng HUYNCHI hiện thực hóa không gian làm việc cho VGSE.
+                </p>
+                <div class="hero-cta-row">
+                  <a class="hero-video-btn" href="https://www.youtube.com/watch?v=Ymxc3OdCP-s" target="_blank" rel="noopener">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    Xem Clip Giới Thiệu RPB
+                  </a>
+                  <div class="hero-slogan-chip">MAKING FURNITURE FOR TOMORROW</div>
+                </div>
+              </div>
+
+              <div class="hero-right-card">
+                <div class="hrc-label">Nội dung trao đổi hôm nay</div>
+                <div class="hrc-item">
+                  <div class="hrc-num">01</div>
+                  <div class="hrc-text">
+                    <strong>Nền tảng &amp; Mạng lưới RPB</strong>
+                    <span>Gần 20 năm đồng hành, 5 VP–Showroom Việt Nam &amp; Campuchia</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">02</div>
+                  <div class="hrc-text">
+                    <strong>Nhà máy chuẩn ISO &amp; Công suất cứng</strong>
+                    <span>34.000 m² · 6 phân khu / 23 phân xưởng · ISO 9001 &amp; ISO 14001</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">03</div>
+                  <div class="hrc-text">
+                    <strong>Đáp ứng Tiến độ gấp &amp; QA-QC 4 lớp</strong>
+                    <span>Trình mẫu nhanh, quy mô 1.000–1.500 chỗ ngồi, thi công đa tầng</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">04</div>
+                  <div class="hrc-text">
+                    <strong>Giải pháp Workplace &amp; Showroom Tour</strong>
+                    <span>Hệ sinh thái The City – The Mia &amp; trải nghiệm sản phẩm thực tế</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-bottom">
+              <div><strong>KIẾN TẠO KHÔNG GIAN – NÂNG TẦM TRẢI NGHIỆM</strong> &nbsp;·&nbsp; Tư duy thiết kế &amp; Sản xuất chính xác</div>
+              <div>243 Bến Vân Đồn, P. Vĩnh Hội, TP.HCM &nbsp;|&nbsp; Hotline: <strong>1900 03 24</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: TỔNG QUAN RPB ==================== -->
+        <section class="slide slide-light" data-title="Tổng quan Rồng Phương Bắc" data-time="~1,5 phút" data-notes="Dạ được thành lập từ năm 2008, với gần 20 năm kinh nghiệm, Rồng Phương Bắc định vị mình không chỉ là đơn vị bán sản phẩm, mà là nhà sản xuất và cung cấp giải pháp nội thất tổng thể. Hiện tại, bên em hiện diện tại cả 3 miền Việt Nam gồm TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ và mở rộng sang Campuchia. Với Chủ đầu tư VGSE, mạng lưới này là lời cam kết rõ ràng nhất: RPB là đối tác đồng hành lâu dài trong suốt vòng đời vận hành của công trình, từ giai đoạn triển khai cho đến bảo hành, bảo trì và mở rộng về sau ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">01</div>
+              <div>
+                <div class="kicker">Tổng quan thương hiệu</div>
+                <h2 class="slide-title">Rồng Phương Bắc — Nền Tảng Uy Tín Gần 20 Năm</h2>
+                <p class="slide-subtitle">Kết hợp tư duy thiết kế &amp; sản xuất chính xác — đồng hành cùng đối tác từ ý tưởng đến hoàn thiện</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="overview-grid">
+            <div style="display:flex;flex-direction:column;">
+              <div class="kpi-grid">
+                <div class="kpi-card highlight">
+                  <div class="kpi-val">2008</div>
+                  <div class="kpi-label">Gần 20 năm kinh nghiệm</div>
+                  <div class="kpi-sub">Đơn vị tiên phong cung cấp giải pháp nội thất tổng thể &amp; sản xuất trực tiếp tại Việt Nam</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">34.000 m²</div>
+                  <div class="kpi-label">2 Nhà máy chuẩn ISO</div>
+                  <div class="kpi-sub">Đồng Nai (30.000 m²) &amp; Hà Nội (4.000 m²) đạt ISO 9001:2015 &amp; ISO 14001:2015</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">05</div>
+                  <div class="kpi-label">Văn phòng &amp; Showroom</div>
+                  <div class="kpi-sub">Phủ sóng Bắc – Trung – Nam &amp; Campuchia, chủ động hỗ trợ hậu mãi lâu dài</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">03</div>
+                  <div class="kpi-label">Hệ sinh thái thương hiệu</div>
+                  <div class="kpi-sub">The City · The Mia · RPB Education - Public — linh hoạt mọi phân khúc ngân sách</div>
+                </div>
+              </div>
+
+              <div class="core-values-box" style="margin-top:auto;">
+                <div class="cv-title">6 Giá trị cốt lõi — Kim chỉ nam hợp tác</div>
+                <div class="cv-tags">
+                  <span class="cv-tag">Luôn lắng nghe khách hàng</span>
+                  <span class="cv-tag">Tôn trọng giá trị tập thể</span>
+                  <span class="cv-tag">Hành động trung thực</span>
+                  <span class="cv-tag">Học hỏi không ngừng</span>
+                  <span class="cv-tag">Tạo giá trị thực cho khách hàng</span>
+                  <span class="cv-tag">Hành động vì cộng đồng</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="network-panel">
+              <div class="np-head">
+                <h3>Mạng lưới Văn phòng &amp; Showroom</h3>
+                <span class="np-badge">Hotline: 1900 03 24</span>
+              </div>
+              <div class="loc-list">
+                <div class="loc-row hq">
+                  <div class="loc-pin">HQ</div>
+                  <div class="loc-info">
+                    <strong>Trụ sở chính &amp; Showroom TP.HCM</strong>
+                    <span>243 Bến Vân Đồn, P. Vĩnh Hội, TP. Hồ Chí Minh</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">HN</div>
+                  <div class="loc-info">
+                    <strong>VPĐD &amp; Showroom Hà Nội</strong>
+                    <span>Tầng 2, TTTM V+ Hòa Bình, 505 Minh Khai, Vĩnh Tuy, Hà Nội</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">ĐN</div>
+                  <div class="loc-info">
+                    <strong>VPĐD &amp; Showroom Đà Nẵng</strong>
+                    <span>Tầng 3, Tòa nhà Danabook, 76–78 Bạch Đằng, Hải Châu, Đà Nẵng</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">CT</div>
+                  <div class="loc-info">
+                    <strong>VPĐD &amp; Showroom Cần Thơ</strong>
+                    <span>Tầng 6, 160 Mạc Thiên Tích, Q. Ninh Kiều, TP. Cần Thơ</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">KH</div>
+                  <div class="loc-info">
+                    <strong>VPĐD &amp; Showroom Campuchia</strong>
+                    <span>P. 11B, Tầng 11, Tòa nhà 29, Đại lộ Mao Tse Toung, Phnom Penh</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>02 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: QUY TRÌNH KHÉP KÍN 4 BƯỚC ==================== -->
+        <section class="slide slide-light" data-title="Làm chủ toàn chuỗi 4 bước" data-time="~1,5 phút" data-notes="Điểm khác biệt lớn nhất của RPB nằm ở việc làm chủ trọn vẹn chuỗi 4 bước ngay trong nội bộ ạ. Khi phối hợp cùng đơn vị thiết kế & thi công như HUYNCHI, đội ngũ R&D của bên em sẽ tiếp nhận ý đồ thiết kế của các anh/chị KTS, tinh chỉnh kỹ thuật sản phẩm, trực tiếp sản xuất tại nhà máy của chính mình, rồi lắp đặt và bảo hành trọn gói. Nhờ không phải qua nhiều tầng gia công trung gian, Chủ đầu tư sẽ giảm thiểu tối đa rủi ro lệch mẫu, đứt gãy tiến độ hay khó quy trách nhiệm khi nghiệm thu ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">02</div>
+              <div>
+                <div class="kicker">Dịch vụ cốt lõi &amp; Lợi thế cạnh tranh</div>
+                <h2 class="slide-title">Làm Chủ Toàn Chuỗi 4 Bước — Một Đầu Mối Trọn Gói</h2>
+                <p class="slide-subtitle">Hậu phương sản xuất nội bộ đồng hành cùng HUYNCHI, giúp Chủ đầu tư kiểm soát trọn chất lượng &amp; tiến độ</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="process-row">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Bước 01</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </div>
+              </div>
+              <h3>Phát triển &amp; Tùy chỉnh Kỹ thuật Sản phẩm</h3>
+              <p>R&amp;D kết cấu, chuyển hóa bản vẽ thiết kế từ đội ngũ KTS/HUYNCHI thành sản phẩm chuẩn thẩm mỹ, an toàn và công thái học.</p>
+              <div class="step-tag">Khớp sát ý đồ thiết kế 3D</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Bước 02</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                </div>
+              </div>
+              <h3>Sản xuất theo Mô hình OEM / ODM</h3>
+              <p>Làm chủ công nghệ gia công cơ khí, gỗ, sơn tĩnh điện và bọc nệm theo chuẩn công nghiệp quốc tế ngay trong nhà máy nội bộ.</p>
+              <div class="step-tag">Đồng nhất chất lượng hàng loạt</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Bước 03</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+              </div>
+              <h3>Sản xuất Dự án &amp; Tùy biến Mặt bằng</h3>
+              <p>Đáp ứng đơn hàng dự án với khả năng tùy biến cao về kích thước, màu sắc, chất liệu và tối ưu công năng từng khu vực.</p>
+              <div class="step-tag">Linh hoạt theo ngân sách &amp; mặt bằng</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Bước 04</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+              </div>
+              <h3>Hoàn thiện Lắp đặt &amp; Hậu mãi Trọn gói</h3>
+              <p>Đội ngũ thi công chuyên nghiệp, kiểm định nghiệm thu chặt chẽ và dịch vụ bảo hành – bảo trì định kỳ suốt quá trình vận hành.</p>
+              <div class="step-tag">Chủ động linh kiện &amp; bảo trì lâu dài</div>
+            </div>
+          </div>
+
+          <div class="usp-banner">
+            <div class="usp-left">
+              <h4>Giá trị cốt lõi cho Chủ đầu tư</h4>
+              <p>Ít rủi ro · Không phụ thuộc thầu phụ · Chủ động tiến độ &amp; chất lượng</p>
+            </div>
+            <div class="usp-grid">
+              <div class="usp-item"><span class="usp-check">✓</span>Sản xuất &amp; kiểm soát chất lượng 100% nội bộ</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Trình mẫu (Mock-up) nhanh &amp; dễ dàng tùy chỉnh</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Linh hoạt xử lý đơn hàng dự án quy mô lớn</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Đội ngũ kỹ thuật đa năng &amp; giàu kinh nghiệm</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>03 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: NHÀ MÁY CHUẨN ISO ==================== -->
+        <section class="slide slide-light" data-title="Hệ thống 2 nhà máy chuẩn ISO" data-time="~1,5 phút" data-notes="Toàn bộ lời cam kết về chất lượng của RPB được bảo chứng bằng năng lực thực tế tại 2 nhà máy với tổng diện tích 34.000 m² — trong đó trọng điểm phía Nam là nhà máy 30.000 m² tại KCN An Phước, Đồng Nai, rất thuận tiện cho các dự án tại TP.HCM. Thay vì chỉ lắp ráp đơn thuần, nhà máy của bên em tổ chức thành 6 phân khu với 23 phân xưởng chuyên biệt, làm chủ từ cơ khí, sơn tĩnh điện cho đến xưởng bàn, ghế, sofa và kho vận. Đặc biệt, hệ thống vận hành của RPB đạt đồng thời ISO 9001:2015 về quản lý chất lượng và ISO 14001:2015 về quản lý môi trường — đáp ứng chặt chẽ các tiêu chuẩn kiểm duyệt của các tập đoàn quốc tế ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">03</div>
+              <div>
+                <div class="kicker">Năng lực hạ tầng sản xuất</div>
+                <h2 class="slide-title">Hệ Thống 2 Nhà Máy 34.000 m² Đạt Chuẩn ISO Quốc Tế</h2>
+                <p class="slide-subtitle">Khép kín từ cơ khí, sơn, gỗ đến hoàn thiện ghế &amp; sofa — kiểm soát tiêu chuẩn quốc tế tại từng phân xưởng</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="factory-layout">
+            <div class="factory-cards">
+              <div class="f-card main">
+                <div class="f-meta">
+                  <h3>NHÀ MÁY ĐỒNG NAI (TRỌNG ĐIỂM PHÍA NAM)</h3>
+                  <p>Lô H6–H8, Đường số 6, KCN An Phước, Long Thành, Tỉnh Đồng Nai<br /><em>Vị trí chiến lược, kết nối trực tiếp TP.HCM &amp; khu vực phía Nam</em></p>
+                </div>
+                <div class="f-area">30.000 m²</div>
+              </div>
+
+              <div class="f-card">
+                <div class="f-meta">
+                  <h3>NHÀ MÁY HÀ NỘI (PHỤC VỤ MIỀN BẮC)</h3>
+                  <p>Thôn Bắc Dã, Xã Phù Lỗ, Huyện Sóc Sơn, TP. Hà Nội<br /><em>Đảm bảo năng lực cung ứng &amp; hậu mãi nhanh khu vực phía Bắc</em></p>
+                </div>
+                <div class="f-area">4.000 m²</div>
+              </div>
+
+              <div class="iso-row">
+                <div class="iso-card">
+                  <div class="iso-seal">
+                    <span>ISO</span>
+                    <small>9001:2015</small>
+                  </div>
+                  <div class="iso-info">
+                    <strong>ISO 9001:2015</strong>
+                    <span>Hệ thống Quản lý Chất lượng chuẩn quốc tế, kiểm soát đồng đều từng lô sản xuất.</span>
+                  </div>
+                </div>
+                <div class="iso-card">
+                  <div class="iso-seal">
+                    <span>ISO</span>
+                    <small>14001:2015</small>
+                  </div>
+                  <div class="iso-info">
+                    <strong>ISO 14001:2015</strong>
+                    <span>Hệ thống Quản lý Môi trường — đáp ứng tiêu chuẩn phát triển bền vững &amp; ESG.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="clusters-panel">
+              <div class="clusters-head">
+                <h3>Cấu trúc 6 Phân khu Nhà máy</h3>
+                <span class="clusters-pill">23 Phân xưởng chuyên biệt</span>
+              </div>
+              <div class="cluster-grid">
+                <div class="cluster-box">
+                  <div class="c-num">01</div>
+                  <div class="c-txt">
+                    <strong>Xưởng Bàn</strong>
+                    <span>Desking Factory — Gỗ &amp; mặt bàn</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">02</div>
+                  <div class="c-txt">
+                    <strong>Xưởng Ghế</strong>
+                    <span>Chair Factory — Công thái học &amp; dự án</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">03</div>
+                  <div class="c-txt">
+                    <strong>Xưởng Sofa</strong>
+                    <span>Sofa Factory — Lounge &amp; khu tiếp khách</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">04</div>
+                  <div class="c-txt">
+                    <strong>Xưởng Cơ Khí</strong>
+                    <span>Mechanic Factory — Khung thép, CNC, hàn</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">05</div>
+                  <div class="c-txt">
+                    <strong>Xưởng Sơn</strong>
+                    <span>Paint Factory — Sơn tĩnh điện chuẩn màu</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">06</div>
+                  <div class="c-txt">
+                    <strong>Hệ thống Kho</strong>
+                    <span>Warehouse — Lưu trữ vật tư &amp; giao vận</span>
+                  </div>
+                </div>
+              </div>
+              <div class="clusters-note">
+                <strong>Lợi thế cho dự án của VGSE:</strong> Tự chủ hoàn toàn từ khung cơ khí, sơn đến hoàn thiện bề mặt giúp tùy chỉnh kỹ thuật cực nhanh và chủ động 100% linh kiện thay thế trong dài hạn.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>04 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: CÔNG SUẤT SẢN XUẤT ==================== -->
+        <section class="slide slide-light" data-title="Công suất sản xuất & Công nghệ" data-time="~1 phút" data-notes="Về năng lực đầu ra, hai nhà máy của RPB đạt công suất lên đến 28.000 ghế mỗi tháng và 6.000 m² bàn, tủ, kệ mỗi tháng, vận hành trên hệ thống máy cắt laser/CNC và robot hàn công nghiệp. Nhờ công suất lớn và chủ động linh kiện, bên em vừa đảm bảo độ sắc nét đồng đều trên từng chi tiết, vừa có đủ biên độ năng lực để xử lý các đơn hàng lớn mà không bị nghẽn dây chuyền ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">04</div>
+              <div>
+                <div class="kicker">Công suất thực tế &amp; Công nghệ</div>
+                <h2 class="slide-title">Công Suất Công Nghiệp Lớn &amp; Sản Xuất Chính Xác</h2>
+                <p class="slide-subtitle">Đảm bảo năng lực cung ứng ổn định, đồng nhất chất lượng cho các đơn hàng quy mô lớn &amp; đa hạng mục</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="cap-top">
+            <div class="cap-hero-card orange">
+              <div>
+                <div class="cap-num">28.000</div>
+                <div class="cap-unit">Ghế / tháng</div>
+                <p class="cap-desc">Sản xuất và lắp ráp đồng bộ các dòng ghế văn phòng công thái học, ghế phòng họp, lounge và ghế công cộng.</p>
+              </div>
+              <div class="cap-graphic">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><path d="M7 13V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/><path d="M5 11h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2z"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+              </div>
+            </div>
+
+            <div class="cap-hero-card">
+              <div>
+                <div class="cap-num">6.000 m²</div>
+                <div class="cap-unit">Bàn, Tủ &amp; Kệ / tháng</div>
+                <p class="cap-desc">Gia công chính xác các hệ bàn cụm (workstation), bàn lãnh đạo, bàn họp, tủ lưu trữ, locker và vách ngăn.</p>
+              </div>
+              <div class="cap-graphic">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FF8C5A" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1"/><line x1="5" y1="10" x2="5" y2="20"/><line x1="19" y1="10" x2="19" y2="20"/><rect x="13" y="10" width="6" height="7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-grid">
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+              </div>
+              <h4>Gia công CNC &amp; Cắt Laser</h4>
+              <p>Đảm bảo độ chuẩn xác từng milimet trên chi tiết gỗ, khung thép và các module lắp ghép hiện đại.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h4>Robot Hàn Công nghiệp</h4>
+              <p>Mối hàn sắc nét, kết cấu chịu lực cao và đồng đều tuyệt đối trên toàn bộ sản phẩm của dự án.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h4>Kiểm định QC Tại Xưởng</h4>
+              <p>Mỗi công đoạn từ cơ khí, sơn đến bọc nệm đều được kiểm soát nghiêm ngặt trước khi đóng gói xuất xưởng.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <h4>Kho Vận &amp; Linh kiện Chủ động</h4>
+              <p>Sẵn sàng vật tư tiêu chuẩn để đẩy nhanh tiến độ dự án và cung ứng linh kiện thay thế trong nhiều năm.</p>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>05 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: TIẾN ĐỘ GẤP & QA-QC ==================== -->
+        <section class="slide slide-light" data-title="Năng lực Tiến độ gấp & QA-QC" data-time="~1,5 phút" data-notes="Với các dự án chuẩn bị bước vào giai đoạn đấu thầu và có yêu cầu tiến độ gấp, bên em rất hiểu nỗi lo lớn nhất của Chủ đầu tư và Ban QLDA là làm nhanh nhưng không được đánh đổi chất lượng hay sai lệch so với thiết kế 3D của HUYNCHI. Vì vậy, RPB áp dụng quy trình kiểm soát 4 lớp rất kỷ luật: Làm mẫu mock-up nhanh để anh/chị duyệt trước sản xuất hàng loạt → Kiểm định QC tại xưởng → Chia khu, chia tầng lắp đặt song song → Và có đội QA-QC riêng nghiệm thu độc lập tại công trình. Nhờ vậy, bên em hoàn toàn tự tin đáp ứng các dự án quy mô lớn từ 1.000 đến 1.500 chỗ ngồi ngay cả trong những khung thời gian gắt nhất ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">05</div>
+              <div>
+                <div class="kicker">Năng lực triển khai thực chiến</div>
+                <h2 class="slide-title">Sẵn Sàng Cho Dự Án Quy Mô Lớn — Tiến Độ Gấp</h2>
+                <p class="slide-subtitle">Vận hành bằng quy trình kiểm soát 4 lớp kỷ luật: Đúng thiết kế 3D · Đúng chất lượng mẫu duyệt · Đúng hẹn bàn giao</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="ft-metrics">
+            <div class="ft-metric">
+              <div class="big">1.000 – 1.500</div>
+              <strong>Quy mô chỗ ngồi triển khai đồng loạt</strong>
+              <span>Kinh nghiệm tổ chức sản xuất và bàn giao trọn gói cho các tổ hợp văn phòng quy mô lớn.</span>
+            </div>
+            <div class="ft-metric">
+              <div class="big">Đa tầng · Đa khu</div>
+              <strong>Tổ chức thi công cuốn chiếu song song</strong>
+              <span>Phân chia rõ theo từng khu vực, từng tầng giúp đồng bộ nhịp nhàng với tiến độ tổng thầu D&amp;B.</span>
+            </div>
+            <div class="ft-metric">
+              <div class="big">Timeline Gắt</div>
+              <strong>Đáp ứng cả cao điểm &amp; kỳ nghỉ lễ/Tết</strong>
+              <span>Chủ động năng lực nhà máy và nhân sự lắp đặt để bám sát các mốc bàn giao khắt khe nhất.</span>
+            </div>
+          </div>
+
+          <div class="qa-wrap">
+            <div class="qa-title-row">
+              <h3>Cơ chế Kiểm soát Chất lượng &amp; Tiến độ 4 Lớp (Xóa rủi ro thực tế khác 3D)</h3>
+              <span>Quy trình chuẩn cho dự án Fast-Track</span>
+            </div>
+            <div class="qa-steps">
+              <div class="qa-step">
+                <div class="qa-num">01</div>
+                <h4>Trình mẫu (Mock-up) Nhanh</h4>
+                <p>Sản xuất mẫu thật sớm để VGSE &amp; HUYNCHI trực tiếp kiểm tra kiểu dáng, vật liệu, màu sắc và chốt chuẩn trước khi sản xuất hàng loạt.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">02</div>
+                <h4>QC Nội bộ Theo Phân xưởng</h4>
+                <p>Kiểm định chất lượng từng cấu kiện theo bộ tiêu chuẩn ISO 9001:2015 ngay tại 6 phân khu trước khi đóng kiện giao hàng.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">03</div>
+                <h4>Chia Khu &amp; Chia Tầng Lắp đặt</h4>
+                <p>Đánh mã kiện hàng theo bản vẽ mặt bằng từng khu vực, rút ngắn thời gian lắp đặt tại công trường và hạn chế tối đa sai sót.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">04</div>
+                <h4>QA-QC Riêng Nghiệm thu</h4>
+                <p>Đội QA-QC độc lập kiểm tra chi tiết hoàn thiện tại công trình cùng Ban QLDA và HUYNCHI trước khi bàn giao đưa vào sử dụng.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>06 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: HỆ SINH THÁI THƯƠNG HIỆU ==================== -->
+        <section class="slide slide-light" data-title="Giải pháp Nội thất Văn phòng" data-time="~1,5 phút" data-notes="Về sản phẩm, thay vì ép mọi khu vực vào một mức giá cố định, RPB phát triển hệ sinh thái thương hiệu rõ ràng để VGSE và HUYNCHI dễ dàng tối ưu tổng mức đầu tư. Trọng tâm hàng đầu cho các không gian văn phòng cao cấp là The City — nổi bật với độ hoàn thiện tinh tế, công thái học và giải pháp đồng bộ từ bàn ghế làm việc, quản lý dây cáp, vách ngăn, phòng họp, khu lãnh đạo cho tới khu pantry, cafe-bar. Song song đó, The Mia là phương án tối ưu ngân sách rất hiệu quả cho các khu chức năng tiêu chuẩn hoặc mở rộng về sau — tất cả đều sản xuất đồng bộ tại cùng một hệ thống nhà máy RPB. Ngoài ra, bên em còn có mảng Education – Public cho hội trường và không gian công cộng nếu quý tập đoàn có nhu cầu mở rộng trong các dự án khu đô thị tương lai ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">06</div>
+              <div>
+                <div class="kicker">Hệ sinh thái thương hiệu &amp; Sản phẩm</div>
+                <h2 class="slide-title">Giải Pháp Nội Thất Văn Phòng Linh Hoạt Theo Ngân Sách</h2>
+                <p class="slide-subtitle">Dễ dàng kết hợp khu vực Cao cấp &amp; Tiêu chuẩn ngay trong một đầu mối sản xuất duy nhất tại RPB</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="brands-main">
+            <div class="brand-card city">
+              <div class="brand-top">
+                <div class="brand-name">THE <span>CITY</span></div>
+                <span class="brand-pill">Trọng tâm Văn phòng Cao cấp</span>
+              </div>
+              <p class="brand-lead">
+                Dòng nội thất văn phòng <strong>Hiện đại &amp; Cao cấp</strong> dành cho không gian hạng A/B+, khu lãnh đạo, phòng họp điều hành, sảnh đón tiếp và khu làm việc đòi hỏi độ hoàn thiện tinh tế, công thái học cao.
+              </p>
+              <div class="cat-chips">
+                <span class="cat-chip">The City Chair (Công thái học)</span>
+                <span class="cat-chip">Office Desk &amp; Bench</span>
+                <span class="cat-chip">CEO Series (Lãnh đạo)</span>
+                <span class="cat-chip">Boardroom Series (Phòng họp)</span>
+                <span class="cat-chip">Cable Management</span>
+                <span class="cat-chip">Screen &amp; Mobile Screen</span>
+                <span class="cat-chip">Locker &amp; Mobis Storages</span>
+                <span class="cat-chip">Credenza &amp; Pedestal</span>
+                <span class="cat-chip">Cafe-Bar &amp; Lounge</span>
+              </div>
+              <div class="brand-foot">
+                <span>17 bộ Catalogue chuyên sâu · Đầy đủ thư viện 3D/Sketchup</span>
+                <span>thecity.com.vn</span>
+              </div>
+            </div>
+
+            <div class="brand-card">
+              <div class="brand-top">
+                <div class="brand-name">THE <span>MIA</span></div>
+                <span class="brand-pill dark">Tối ưu Ngân sách</span>
+              </div>
+              <p class="brand-lead">
+                Dòng nội thất văn phòng <strong>Hiện đại &amp; Phổ thông</strong>, thiết kế bền bỉ, dễ tùy chỉnh bố cục — lý tưởng khi cần tối ưu tổng mức đầu tư ở các khu làm việc tiêu chuẩn hoặc mở rộng đồng bộ nhiều chi nhánh.
+              </p>
+              <div class="cat-chips">
+                <span class="cat-chip">The Mia Chair</span>
+                <span class="cat-chip">Desk &amp; Table</span>
+                <span class="cat-chip">Office Cabinet</span>
+              </div>
+              <div class="brand-foot">
+                <span>Đồng bộ cùng The City</span>
+                <span>themia.vn</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-strip">
+            <div class="edu-left">
+              <span class="edu-badge">Năng lực mở rộng</span>
+              <p><strong>RPB EDUCATION – PUBLIC:</strong> Giải pháp chuyên biệt cho <strong>Hội trường (Auditorium), Khu công cộng (Public Seating), Rạp chiếu phim &amp; Trường học công thái học</strong> — sẵn sàng đồng hành cho các tiện ích khu đô thị tương lai.</p>
+            </div>
+            <div class="edu-link">rpb.com.vn</div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>07 / 09</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: CAM KẾT & BƯỚC TIẾP THEO ==================== -->
+        <section class="slide slide-closing" data-title="Cam kết đồng hành & Bước tiếp theo" data-time="~1 phút" data-notes="Tóm lại, với năng lực làm chủ 2 nhà máy chuẩn ISO, công suất sản xuất lớn và hệ sản phẩm đồng bộ, RPB cam kết hỗ trợ sát cánh cùng đội ngũ HUYNCHI từ thư viện 3D, trình mẫu nhanh cho đến kiểm soát tiến độ và bảo hành dài hạn cho VGSE. Ngay sau đây, em xin trân trọng kính mời Quý anh/chị cùng di chuyển ra khu vực Showroom để trực tiếp ngồi thử và kiểm tra chất lượng hoàn thiện trên từng sản phẩm thật. Và nếu anh/chị cần thẩm định sâu hơn về dây chuyền sản xuất, bên em rất hân hạnh kính mời đoàn VGSE và HUYNCHI một buổi tham quan trực tiếp Nhà máy 30.000 m² tại Đồng Nai trong thời gian tới ạ.">
+          <canvas class="closing-canvas" id="closingCanvas" width="1280" height="720"></canvas>
+          <div class="closing-content">
+            <div class="closing-head">
+              <div>
+                <div class="kicker" style="color:#FF8C5A;">Cam kết đồng hành &amp; Kết nối</div>
+                <h2 class="closing-title">Sẵn Sàng Đồng Hành Cùng <span>HUYNCHI &amp; VGSE</span></h2>
+              </div>
+              <div class="rpb-logo on-dark" style="text-align:right;align-items:flex-end;">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Making Furniture For Tomorrow</span>
+              </div>
+            </div>
+
+            <div class="commit-grid">
+              <div class="commit-card">
+                <div class="commit-num">CAM KẾT 01</div>
+                <h3>Hỗ trợ Kỹ thuật cùng HUYNCHI</h3>
+                <p>Cung cấp đầy đủ bộ <strong>thư viện 3D/Sketchup</strong>, hộp mẫu vật liệu và phối hợp tùy chỉnh kỹ thuật sát từng chi tiết bản vẽ thiết kế.</p>
+              </div>
+              <div class="commit-card">
+                <div class="commit-num">CAM KẾT 02</div>
+                <h3>Trình mẫu (Mock-up) &amp; Đề xuất Nhanh</h3>
+                <p>Chủ động dựng mẫu thực tế sớm cho các hạng mục trọng điểm giúp VGSE kiểm chứng trực quan và tối ưu phương án trước giai đoạn thầu.</p>
+              </div>
+              <div class="commit-card">
+                <div class="commit-num">CAM KẾT 03</div>
+                <h3>Bảo hành &amp; Bảo trì Dài hạn</h3>
+                <p>Chủ động nguồn linh kiện sản xuất từ nhà máy, đội ngũ kỹ thuật hỗ trợ bảo trì định kỳ — đồng hành trọn vòng đời không gian làm việc.</p>
+              </div>
+            </div>
+
+            <div class="next-box">
+              <div class="next-item">
+                <div class="next-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div>
+                  <small>Ngay sau bài trình bày</small>
+                  <strong>Showroom Product Experience</strong>
+                  <p>Kính mời Quý đoàn VGSE &amp; HUYNCHI trực tiếp ngồi thử, kiểm tra vật liệu và độ hoàn thiện trên sản phẩm mẫu The City &amp; The Mia.</p>
+                </div>
+              </div>
+              <div class="next-item">
+                <div class="next-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                </div>
+                <div>
+                  <small>Lời mời trân trọng tiếp theo</small>
+                  <strong>Factory Tour — Nhà máy Đồng Nai (30.000 m²)</strong>
+                  <p>Rất hân hạnh đón tiếp đoàn VGSE &amp; HUYNCHI tham quan trực tiếp 6 phân khu dây chuyền sản xuất chuẩn ISO tại KCN An Phước.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="closing-footer">
+              <div><strong>Trụ sở &amp; Showroom TP.HCM:</strong> 243 Bến Vân Đồn, P. Vĩnh Hội, TP.HCM &nbsp;|&nbsp; <strong>Hotline:</strong> 1900 03 24</div>
+              <div class="closing-links">
+                <span>thecity.com.vn</span>
+                <span>themia.vn</span>
+                <span>rpb.com.vn</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: TRÂN TRỌNG CẢM ƠN ==================== -->
+        <section class="slide slide-thanks" data-title="Trân trọng Cảm ơn" data-time="~30 giây" data-notes="Dạ một lần nữa, em xin thay mặt Rồng Phương Bắc trân trọng cảm ơn Quý anh/chị đại diện Chủ đầu tư VGSE và đối tác HUYNCHI đã dành thời gian đến thăm và lắng nghe. Bên em rất mong sẽ có cơ hội đồng hành cùng HUYNCHI và VGSE trong dự án sắp tới. Ngay bây giờ, em xin kính mời Quý anh/chị cùng di chuyển tham quan trực tiếp khu vực Showroom của bên em ạ!">
+          <canvas class="thanks-canvas" id="thanksCanvas" width="1280" height="720"></canvas>
+          <div class="thanks-top-accent"></div>
+          <div class="thanks-inner">
+            <div class="thanks-top">
+              <div class="rpb-logo on-dark">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Rồng Phương Bắc</span>
+              </div>
+              <div class="partner-badges">
+                <span class="p-tag rpb">RỒNG PHƯƠNG BẮC</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">HUYNCHI</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">VGSE</span>
+              </div>
+            </div>
+
+            <div class="thanks-center">
+              <div class="thanks-eyebrow">Rồng Phương Bắc · 01.12.2026</div>
+              <h1 class="thanks-title">TRÂN TRỌNG CẢM ƠN</h1>
+              <div class="thanks-divider"></div>
+              <p class="thanks-desc">
+                Cảm ơn Quý đối tác <strong>VGSE (Vietnam GS Enterprise)</strong> &amp; <strong>HUYNCHI</strong> đã dành thời gian đến thăm và trao đổi cùng <strong>Rồng Phương Bắc</strong>.<br />
+                Rất hân hạnh được đồng hành kiến tạo không gian làm việc đẳng cấp, chuẩn xác và bền vững.
+              </p>
+              <div class="thanks-slogans">
+                <span class="thanks-pill accent">KIẾN TẠO KHÔNG GIAN – NÂNG TẦM TRẢI NGHIỆM</span>
+                <span class="thanks-pill">MAKING FURNITURE FOR TOMORROW</span>
+              </div>
+            </div>
+
+            <div class="thanks-contact-bar">
+              <div class="tc-col">
+                <small>Trụ sở chính &amp; Showroom TP.HCM</small>
+                <strong>243 Bến Vân Đồn, P. Vĩnh Hội, TP. Hồ Chí Minh</strong>
+              </div>
+              <div class="tc-col">
+                <small>Hotline hỗ trợ dự án</small>
+                <strong>1900 03 24</strong>
+              </div>
+              <div class="tc-col">
+                <small>Hệ sinh thái Website</small>
+                <div class="tc-links">
+                  <span>thecity.com.vn</span>
+                  <span>themia.vn</span>
+                  <span>rpb.com.vn</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Speaker Notes Drawer -->
+    <div class="notes-drawer" id="notesDrawer">
+      <div class="notes-header">
+        <span class="notes-label">Gợi ý lời thuyết trình (Speaker Notes)</span>
+        <span class="notes-time" id="notesTime"></span>
+      </div>
+      <div class="notes-text" id="notesText"></div>
+    </div>
+
+    <!-- Bottom Control Bar -->
+    <div class="control-bar">
+      <div class="ctrl-left">
+        <div class="ctrl-brand"><b>RPB</b> × HUYNCHI × VGSE &nbsp;·&nbsp; 01.12.2026</div>
+      </div>
+
+      <div class="ctrl-center">
+        <button class="ctrl-btn" id="prevBtn" title="Slide trước (←)">← Trước</button>
+        <div class="slide-counter" id="slideCounter">01 / 09</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 12.5%;"></div>
+        </div>
+        <button class="ctrl-btn" id="nextBtn" title="Slide tiếp theo (→ hoặc Space)">Tiếp →</button>
+      </div>
+
+      <div class="ctrl-right">
+        <button class="ctrl-btn" id="presenterBtn" title="Mở cửa sổ Người thuyết trình riêng cho Laptop (Phím P)">Màn hình MC (P)</button>
+        <button class="ctrl-btn" id="notesBtn" title="Bật/tắt lời thuyết trình (Phím N)">Lời thoại (N)</button>
+        <button class="ctrl-btn" id="gridBtn" title="Xem tổng quan tất cả slide (Phím G)">Tổng quan (G)</button>
+        <button class="ctrl-btn" id="printBtn" title="In hoặc Xuất PDF">Xuất PDF</button>
+        <button class="ctrl-btn" id="fsBtn" title="Toàn màn hình sạch cho TV (Phím F)">Toàn màn hình (F)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="ov-head">
+      <h2>Danh sách 9 Slide — RPB × HUYNCHI × VGSE</h2>
+      <button class="ctrl-btn" id="closeOverview">Đóng (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stageWrap = document.getElementById('stageWrap');
+      const deckViewport = document.getElementById('deckViewport');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      const notesTime = document.getElementById('notesTime');
+      const notesBtn = document.getElementById('notesBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const ovGrid = document.getElementById('ovGrid');
+
+      let current = 0;
+      let presenterWin = null;
+
+      // Scale 1280x720 viewport cleanly to fit container (always full 16:9, never cropped)
+      function fitDeck() {
+        const rect = stageWrap.getBoundingClientRect();
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const padX = isFs ? 0 : Math.min(36, rect.width * 0.04);
+        const padY = isFs ? 0 : Math.min(24, rect.height * 0.04);
+        const availW = Math.max(200, rect.width - padX);
+        const availH = Math.max(120, rect.height - padY);
+        const scale = Math.min(availW / 1280, availH / 720);
+        deckViewport.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+
+      window.addEventListener('resize', fitDeck);
+      document.addEventListener('fullscreenchange', () => setTimeout(fitDeck, 60));
+      document.addEventListener('webkitfullscreenchange', () => setTimeout(fitDeck, 60));
+      new ResizeObserver(fitDeck).observe(stageWrap);
+
+      function syncPresenter() {
+        if (!presenterWin || presenterWin.closed) return;
+        try {
+          if (typeof presenterWin.__updatePresenter === 'function') {
+            presenterWin.__updatePresenter(current);
+          }
+        } catch (err) {}
+      }
+
+      // Expose slide navigation for Presenter Window direct sync
+      window.__rpbGoTo = function (idx) { goTo(idx); };
+      window.__rpbSlidesData = slides.map((s, i) => ({
+        index: i,
+        num: String(i + 1).padStart(2, '0'),
+        title: s.dataset.title || ('Slide ' + (i + 1)),
+        time: s.dataset.time || '',
+        notes: s.dataset.notes || ''
+      }));
+
+      // Update active slide
+      function goTo(idx) {
+        const next = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'prev');
+          if (i === next) s.classList.add('active');
+          else if (i < next) s.classList.add('prev');
+        });
+        current = next;
+        const numStr = String(current + 1).padStart(2, '0');
+        const totStr = String(slides.length).padStart(2, '0');
+        slideCounter.textContent = `${numStr} / ${totStr}`;
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+        const activeSlide = slides[current];
+        notesText.textContent = activeSlide.dataset.notes || '';
+        notesTime.textContent = `Thời lượng gợi ý: ${activeSlide.dataset.time || ''}`;
+        updateOverviewHighlight();
+        syncPresenter();
+      }
+
+      // Build overview grid
+      slides.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'ov-card';
+        card.innerHTML = `
+          <div class="ov-num">${String(i + 1).padStart(2, '0')}</div>
+          <strong>${s.dataset.title || 'Slide ' + (i + 1)}</strong>
+          <span>Thời lượng: ${s.dataset.time || ''}</span>
+        `;
+        card.addEventListener('click', () => {
+          goTo(i);
+          overviewModal.classList.remove('open');
+        });
+        ovGrid.appendChild(card);
+      });
+
+      function updateOverviewHighlight() {
+        Array.from(ovGrid.children).forEach((el, i) => {
+          el.classList.toggle('current', i === current);
+        });
+      }
+
+      // Controls
+      document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+      // Presenter View (2nd synchronized window for Laptop — works 100% offline on file://)
+      function openPresenterView() {
+        if (presenterWin && !presenterWin.closed) {
+          presenterWin.focus();
+          syncPresenter();
+          return;
+        }
+        presenterWin = window.open('', 'RPB_PRESENTER_VIEW', 'width=980,height=680,menubar=no,toolbar=no,location=no,status=no');
+        if (!presenterWin) {
+          alert('Trình duyệt đang chặn cửa sổ bật lên (Pop-up). Vui lòng cho phép Pop-up cho file này rồi bấm lại nút Màn hình MC (P).');
+          return;
+        }
+        const doc = presenterWin.document;
+        doc.open();
+        doc.write(`<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Màn hình Người thuyết trình (MC) — RPB × HUYNCHI × VGSE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #0D171D;
+    color: #F3F4F6;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .top {
+    background: #13252F;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #D9381E, #F2380F, #F58220, #2B7592) 1;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { font-size: 14px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand b { color: #FF7844; }
+  .brand span { color: #75CBE8; }
+  .timer-box { display: flex; align-items: center; gap: 10px; }
+  .timer {
+    font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums;
+    color: #FFFFFF; background: rgba(255,255,255,0.08);
+    padding: 4px 14px; border-radius: 10px; min-width: 108px; text-align: center;
+  }
+  .btn {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+    color: #FFFFFF; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { background: rgba(43,117,146,0.4); border-color: #5BB5D3; }
+  .btn.primary { background: linear-gradient(135deg, #D9381E, #F58220); border-color: transparent; }
+  .main {
+    flex: 1; display: grid; grid-template-columns: 1.55fr 0.75fr;
+    gap: 20px; padding: 20px 24px; min-height: 0;
+  }
+  .notes-panel {
+    background: #142732; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; min-height: 0;
+  }
+  .np-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .slide-pill {
+    font-size: 13px; font-weight: 900; color: #FFFFFF;
+    background: linear-gradient(135deg, #D9381E, #EC5A1C);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .slide-name { font-size: 18px; font-weight: 800; color: #FFFFFF; margin-top: 8px; }
+  .slide-time { font-size: 12.5px; color: #7FD0EC; font-weight: 700; }
+  .notes-body {
+    flex: 1; overflow-y: auto; font-size: 22px; line-height: 1.72;
+    color: #FFFFFF; padding-right: 8px; font-weight: 500;
+  }
+  .side-panel { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .card {
+    background: #142732; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #7FD0EC; margin-bottom: 8px;
+  }
+  .next-title { font-size: 16px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px; line-height: 1.35; }
+  .next-sub { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.45; }
+  .jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .j-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: #E5E7EB; padding: 10px 8px; border-radius: 8px; font-size: 12px;
+    font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .j-btn.active { background: linear-gradient(135deg, #D9381E, #F58220); color: #FFF; border-color: transparent; }
+  .tip {
+    margin-top: auto; font-size: 12px; color: rgba(255,255,255,0.68);
+    line-height: 1.5; background: rgba(43,117,146,0.18);
+    border: 1px solid rgba(91,181,211,0.3); border-radius: 10px; padding: 12px 14px;
+  }
+  .tip strong { color: #7FD0EC; }
+  .bottom {
+    background: #101D25; border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-group { display: flex; align-items: center; gap: 12px; }
+  .nav-big { padding: 12px 24px; font-size: 15px; border-radius: 10px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><b>RPB</b> × HUYNCHI × <span>VGSE</span> — Màn hình Người thuyết trình</div>
+    <div class="timer-box">
+      <div class="timer" id="pTimer">00:00</div>
+      <button class="btn" id="tToggle">Bắt đầu</button>
+      <button class="btn" id="tReset">Reset</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="notes-panel">
+      <div class="np-head">
+        <div>
+          <span class="slide-pill" id="pNum">SLIDE 01 / 09</span>
+          <div class="slide-name" id="pTitle"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slide-time" id="pTime"></span>
+          <button class="btn" id="fontDown" title="Giảm cỡ chữ">A-</button>
+          <button class="btn" id="fontUp" title="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+      <div class="notes-body" id="pNotes"></div>
+    </div>
+    <div class="side-panel">
+      <div class="card">
+        <div class="card-label">Slide kế tiếp</div>
+        <div class="next-title" id="pNextTitle"></div>
+        <div class="next-sub" id="pNextSub"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Chuyển nhanh Slide</div>
+        <div class="jump-grid" id="pJump"></div>
+      </div>
+      <div class="tip">
+        <strong>Mẹo chiếu TV sạch 100%:</strong> Kéo cửa sổ Slide gốc sang màn hình TV rồi bấm phím <strong>F</strong> (Toàn màn hình). Mọi nút bấm &amp; lời thoại sẽ tự ẩn trên TV — bạn chỉ cần nhìn và điều khiển ngay tại cửa sổ này!
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div style="font-size:12.5px;color:rgba(255,255,255,0.65);">Phím tắt: <b>← / → / Space</b> để chuyển slide đồng bộ lên TV</div>
+    <div class="nav-group">
+      <button class="btn nav-big" id="pPrev">← Slide trước</button>
+      <button class="btn primary nav-big" id="pNext">Slide tiếp theo →</button>
+    </div>
+  </div>
+</body>
+</html>`);
+        doc.close();
+
+        let pFontSize = 22;
+        let sec = 0, running = false, timerId = null;
+        const pTimer = doc.getElementById('pTimer');
+        const tToggle = doc.getElementById('tToggle');
+        const pNotes = doc.getElementById('pNotes');
+        const pJump = doc.getElementById('pJump');
+
+        const data = window.__rpbSlidesData;
+        data.forEach((s) => {
+          const b = doc.createElement('button');
+          b.className = 'j-btn';
+          b.textContent = 'Slide ' + s.num;
+          b.addEventListener('click', () => goTo(s.index));
+          pJump.appendChild(b);
+        });
+
+        function fmt(s) {
+          return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        }
+        tToggle.addEventListener('click', () => {
+          if (!running) {
+            running = true;
+            tToggle.textContent = 'Tạm dừng';
+            timerId = setInterval(() => { sec++; pTimer.textContent = fmt(sec); }, 1000);
+          } else {
+            running = false;
+            tToggle.textContent = 'Tiếp tục';
+            clearInterval(timerId);
+          }
+        });
+        doc.getElementById('tReset').addEventListener('click', () => {
+          running = false; clearInterval(timerId); sec = 0;
+          pTimer.textContent = '00:00'; tToggle.textContent = 'Bắt đầu';
+        });
+        doc.getElementById('fontUp').addEventListener('click', () => {
+          pFontSize = Math.min(34, pFontSize + 2); pNotes.style.fontSize = pFontSize + 'px';
+        });
+        doc.getElementById('fontDown').addEventListener('click', () => {
+          pFontSize = Math.max(15, pFontSize - 2); pNotes.style.fontSize = pFontSize + 'px';
+        });
+        doc.getElementById('pPrev').addEventListener('click', () => goTo(current - 1));
+        doc.getElementById('pNext').addEventListener('click', () => goTo(current + 1));
+
+        presenterWin.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            e.preventDefault(); goTo(current + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault(); goTo(current - 1);
+          }
+        });
+
+        presenterWin.__updatePresenter = function (idx) {
+          const cur = data[idx];
+          const nxt = data[idx + 1];
+          doc.getElementById('pNum').textContent = `SLIDE ${cur.num} / ${String(data.length).padStart(2, '0')}`;
+          doc.getElementById('pTitle').textContent = cur.title;
+          doc.getElementById('pTime').textContent = `Gợi ý: ${cur.time}`;
+          pNotes.textContent = cur.notes;
+          if (nxt) {
+            doc.getElementById('pNextTitle').textContent = `Slide ${nxt.num}: ${nxt.title}`;
+            doc.getElementById('pNextSub').textContent = `Thời lượng dự kiến: ${nxt.time}`;
+          } else {
+            doc.getElementById('pNextTitle').textContent = 'Kết thúc bài trình bày';
+            doc.getElementById('pNextSub').textContent = 'Mời đoàn VGSE & HUYNCHI di chuyển sang khu vực Showroom Tour!';
+          }
+          Array.from(pJump.children).forEach((el, i) => el.classList.toggle('active', i === idx));
+        };
+
+        presenterWin.__updatePresenter(current);
+      }
+
+      document.getElementById('presenterBtn').addEventListener('click', openPresenterView);
+
+      notesBtn.addEventListener('click', () => {
+        notesDrawer.classList.toggle('open');
+        notesBtn.classList.toggle('active', notesDrawer.classList.contains('open'));
+        setTimeout(fitDeck, 320);
+      });
+
+      document.getElementById('gridBtn').addEventListener('click', () => {
+        overviewModal.classList.toggle('open');
+      });
+      document.getElementById('closeOverview').addEventListener('click', () => {
+        overviewModal.classList.remove('open');
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key.toLowerCase() === 'n') {
+          notesBtn.click();
+        } else if (e.key.toLowerCase() === 'p') {
+          openPresenterView();
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.toggle('open');
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+      // Subtle architectural Canvas ambient graphics for Slide 1 & Slide 8
+      function initAmbientCanvas(canvasId, accentShift) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = 1280, H = 720;
+        const nodes = Array.from({ length: 28 }, (_, i) => ({
+          x: (i * 173 + accentShift * 97) % W,
+          y: (i * 119 + accentShift * 61) % H,
+          vx: ((i % 2 === 0 ? 1 : -1) * (0.14 + (i % 4) * 0.05)),
+          vy: ((i % 3 === 0 ? 1 : -1) * (0.1 + (i % 3) * 0.05)),
+          r: 1.8 + (i % 3) * 0.9
+        }));
+
+        function render() {
+          ctx.clearRect(0, 0, W, H);
+
+          // Warm RPB/HUYNCHI red-orange radial glow (top-right / left)
+          const grad1 = ctx.createRadialGradient(
+            accentShift === 1 ? 260 : 960,
+            accentShift === 2 ? 160 : 170,
+            40,
+            accentShift === 1 ? 260 : 960,
+            accentShift === 2 ? 160 : 170,
+            540
+          );
+          grad1.addColorStop(0, 'rgba(242, 56, 15, 0.22)');
+          grad1.addColorStop(0.5, 'rgba(236, 90, 28, 0.08)');
+          grad1.addColorStop(1, 'rgba(13, 23, 29, 0)');
+          ctx.fillStyle = grad1;
+          ctx.fillRect(0, 0, W, H);
+
+          // Cool VGSE / GS Petrol Teal radial glow (counterbalance)
+          const grad2 = ctx.createRadialGradient(
+            accentShift === 1 ? 1040 : 240,
+            accentShift === 2 ? 560 : 580,
+            40,
+            accentShift === 1 ? 1040 : 240,
+            accentShift === 2 ? 560 : 580,
+            560
+          );
+          grad2.addColorStop(0, 'rgba(43, 117, 146, 0.30)');
+          grad2.addColorStop(0.5, 'rgba(22, 72, 93, 0.12)');
+          grad2.addColorStop(1, 'rgba(13, 23, 29, 0)');
+          ctx.fillStyle = grad2;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle architectural grid lines
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+          ctx.lineWidth = 1;
+          for (let x = 80; x < W; x += 80) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+            ctx.stroke();
+          }
+          for (let y = 80; y < H; y += 80) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+          }
+
+          // Connecting lines + floating dual-tone nodes (Orange + GS Teal)
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > W) a.vx *= -1;
+            if (a.y < 0 || a.y > H) a.vy *= -1;
+
+            const isTeal = i % 2 === 1;
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 175) {
+                const alpha = (1 - dist / 175) * 0.17;
+                ctx.strokeStyle = isTeal
+                  ? `rgba(91, 181, 211, ${alpha})`
+                  : `rgba(245, 130, 32, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.fillStyle = isTeal
+              ? 'rgba(117, 203, 232, 0.52)'
+              : 'rgba(255, 118, 64, 0.52)';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+      }
+
+      initAmbientCanvas('heroCanvas', 0);
+      initAmbientCanvas('closingCanvas', 1);
+      initAmbientCanvas('thanksCanvas', 2);
+      goTo(0);
+      fitDeck();
+    })();
+  </script>
+</body>
+</html>

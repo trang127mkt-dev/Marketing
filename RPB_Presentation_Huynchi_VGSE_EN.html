@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rong Phuong Bac (RPB) - Welcome VGSE &amp; HUYNCHI | 01 Dec 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rpb-red: #D9381E;
+      --huynchi-red: #F2380F;
+      --rpb-orange: #EC5A1C;
+      --rpb-amber: #F58220;
+      --rpb-glow: rgba(236, 90, 28, 0.16);
+      --rpb-soft: #FFF4EE;
+      --rpb-soft-border: #FCD9C8;
+      --gs-teal: #2B7592;
+      --gs-teal-dark: #16485D;
+      --gs-teal-light: #5BB5D3;
+      --gs-soft: #EDF6F9;
+      --gs-soft-border: #C4DFEA;
+      --dark-950: #0E181E;
+      --dark-900: #13252F;
+      --dark-800: #1D3745;
+      --dark-700: #334C5A;
+      --ink-900: #162229;
+      --ink-700: #3A4B55;
+      --ink-500: #61727D;
+      --ink-400: #8A9BA5;
+      --bg-warm: #F9F8F6;
+      --bg-card: #FFFFFF;
+      --border-light: #E4E7EA;
+      --grad-rpb: linear-gradient(135deg, #D9381E 0%, #F2380F 48%, #F58220 100%);
+      --grad-gs: linear-gradient(135deg, #16485D 0%, #2B7592 60%, #3A8AA8 100%);
+      --grad-cobrand: linear-gradient(90deg, #D9381E 0%, #F2380F 36%, #F58220 54%, #2B7592 78%, #16485D 100%);
+      --grad-dark: linear-gradient(135deg, #0D171D 0%, #142732 58%, #1A3341 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0F1114;
+      color: var(--ink-900);
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Main App Shell */
+    .app-shell {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 20% 0%, #241916 0%, #101216 60%);
+    }
+
+    /* Viewport Stage */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 18px 24px 12px;
+    }
+
+    /* Fixed 16:9 Logical Canvas (1280 x 720) scaled proportionally - immune to flex shrink */
+    .deck-viewport {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1280px;
+      height: 720px;
+      min-width: 1280px;
+      max-width: 1280px;
+      min-height: 720px;
+      max-height: 720px;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: var(--bg-warm);
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px) scale(0.99);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.99);
+      z-index: 1;
+    }
+
+    /* Signature RPB 4x4 Dot Matrix */
+    .rpb-dots {
+      display: grid;
+      grid-template-columns: repeat(4, 6px);
+      gap: 11px;
+      pointer-events: none;
+    }
+    .rpb-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--rpb-orange);
+      opacity: 0.75;
+    }
+    .rpb-dots.light span {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* RPB Wordmark Logo */
+    .rpb-logo {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .rpb-logo-main {
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -1.5px;
+      background: var(--grad-rpb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .rpb-logo-sub {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--ink-700);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .rpb-logo.on-dark .rpb-logo-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Common Light Slide Header */
+    .slide-light {
+      background: var(--bg-warm);
+      padding: 42px 56px 34px;
+    }
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .sec-num {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -2px;
+      background: var(--grad-rpb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      min-width: 72px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rpb-red);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kicker::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      background: var(--grad-rpb);
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .slide-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.6px;
+      line-height: 1.18;
+    }
+    .slide-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-500);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* Common Slide Footer */
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+    .slide-footer strong {
+      color: var(--ink-900);
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rpb-orange);
+    }
+
+    /* Top Accent Bar on Light Slides */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--grad-rpb);
+    }
+
+    /* ================= SLIDE 1: WELCOME ================= */
+    .slide-hero {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      left: 72px;
+      width: 64px;
+      height: 126px;
+      background: var(--grad-rpb);
+      z-index: 2;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 14px 35px rgba(232, 80, 28, 0.4);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 46px 72px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 92px;
+    }
+    .partner-badges {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 20px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .p-tag {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+    }
+    .p-tag.rpb {
+      color: #FF8C5A;
+    }
+    .p-sep {
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 400;
+    }
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+      margin: auto 0;
+    }
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.45);
+      color: #FFB088;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero-date-pill .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B2B;
+      box-shadow: 0 0 0 4px rgba(255, 107, 43, 0.25);
+    }
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.4px;
+      margin-bottom: 18px;
+    }
+    .hero-title .accent {
+      background: linear-gradient(90deg, #FF7844 0%, #FFB067 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 18px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(217, 56, 30, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .hero-video-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(217, 56, 30, 0.52);
+    }
+    .hero-slogan-chip {
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.4px;
+    }
+    .hero-right-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad-rpb);
+    }
+    .hrc-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #FF8B58;
+      margin-bottom: 16px;
+    }
+    .hrc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hrc-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .hrc-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FF7844;
+      line-height: 1;
+      min-width: 34px;
+    }
+    .hrc-text strong {
+      display: block;
+      font-size: 14px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+    .hrc-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.4;
+      display: block;
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .hero-bottom strong {
+      color: #FFFFFF;
+    }
+
+    /* ================= SLIDE 2: OVERVIEW ================= */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .kpi-card.highlight {
+      background: var(--grad-rpb);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(217, 56, 30, 0.25);
+    }
+    .kpi-val {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      line-height: 1.05;
+      color: var(--rpb-red);
+      margin-bottom: 6px;
+    }
+    .kpi-card.highlight .kpi-val {
+      color: #FFFFFF;
+    }
+    .kpi-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+    }
+    .kpi-card.highlight .kpi-label {
+      color: #FFFFFF;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+    .kpi-card.highlight .kpi-sub {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .core-values-box {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    .cv-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #FF8C5A;
+      margin-bottom: 10px;
+    }
+    .cv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cv-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .network-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .np-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .np-head h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .np-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rpb-red);
+      background: var(--rpb-soft);
+      border: 1px solid var(--rpb-soft-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .loc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .loc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FAF8F5;
+      border: 1px solid #EFEAE3;
+    }
+    .loc-row.hq {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-soft-border);
+    }
+    .loc-pin {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .loc-row:not(.hq) .loc-pin {
+      background: var(--dark-800);
+    }
+    .loc-info strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 2px;
+    }
+    .loc-info span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      line-height: 1.35;
+    }
+
+    /* ================= SLIDE 3: 4-STEP CHAIN ================= */
+    .process-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 20px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(26, 29, 34, 0.045);
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-radius: 16px 16px 0 0;
+      background: var(--grad-rpb);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rpb-red);
+      background: var(--rpb-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--dark-900);
+      color: #FF8C5A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .step-card p {
+      font-size: 13px;
+      color: var(--ink-700);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .step-tag {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rpb-red);
+    }
+
+    .usp-banner {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 2.1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .usp-left h4 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: #FF8C5A;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .usp-left p {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+    }
+    .usp-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .usp-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--grad-rpb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* ================= SLIDE 4: ISO FACTORIES ================= */
+    .factory-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+    }
+    .factory-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .f-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .f-card.main {
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 14px 32px rgba(217, 56, 30, 0.28);
+    }
+    .f-area {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .f-card:not(.main) .f-area {
+      color: var(--rpb-red);
+    }
+    .f-meta h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .f-meta p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
+    .f-card:not(.main) .f-meta p {
+      color: var(--ink-500);
+      opacity: 1;
+    }
+    .iso-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: auto;
+    }
+    .iso-card {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .iso-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 2px solid var(--rpb-orange);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .iso-seal span {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FF8C5A;
+      line-height: 1;
+    }
+    .iso-seal small {
+      font-size: 8px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+    .iso-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .iso-info span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .clusters-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(26, 29, 34, 0.04);
+    }
+    .clusters-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .clusters-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .clusters-pill {
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      border: 1px solid var(--rpb-soft-border);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+    .cluster-box {
+      background: #FAF8F5;
+      border: 1px solid #ECE6DE;
+      border-radius: 12px;
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .c-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-txt strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 2px;
+    }
+    .c-txt span {
+      font-size: 11.5px;
+      color: var(--ink-500);
+    }
+    .clusters-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--rpb-soft);
+      border-left: 4px solid var(--rpb-red);
+      font-size: 12.5px;
+      color: var(--ink-700);
+      line-height: 1.45;
+    }
+    .clusters-note strong {
+      color: var(--rpb-red);
+    }
+
+    /* ================= SLIDE 5: CAPACITY ================= */
+    .cap-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .cap-hero-card {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 28px 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cap-hero-card.orange {
+      background: var(--grad-rpb);
+    }
+    .cap-num {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 0.95;
+      margin-bottom: 8px;
+    }
+    .cap-hero-card:not(.orange) .cap-num {
+      background: linear-gradient(90deg, #FF7B47, #FFB36B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cap-unit {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cap-desc {
+      font-size: 13px;
+      opacity: 0.82;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+    .cap-graphic {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(26, 29, 34, 0.04);
+    }
+    .tech-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tech-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .tech-card p {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.5;
+    }
+
+    /* ================= SLIDE 6: FAST-TRACK & QA-QC ================= */
+    .ft-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .ft-metric {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--rpb-red);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px rgba(26, 29, 34, 0.04);
+    }
+    .ft-metric .big {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rpb-red);
+      letter-spacing: -0.6px;
+      margin-bottom: 5px;
+    }
+    .ft-metric strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-900);
+      margin-bottom: 4px;
+    }
+    .ft-metric span {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .qa-wrap {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 26px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .qa-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .qa-title-row h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .qa-title-row span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF9466;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(236, 90, 28, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .qa-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .qa-step {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+    }
+    .qa-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #FF7844;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .qa-step h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      color: #FFFFFF;
+    }
+    .qa-step p {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    /* ================= SLIDE 7: BRAND ECOSYSTEM ================= */
+    .brands-main {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      margin-bottom: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .brand-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(26, 29, 34, 0.05);
+    }
+    .brand-card.city {
+      border: 2px solid var(--rpb-orange);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F6 100%);
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-name {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      color: var(--ink-900);
+    }
+    .brand-name span {
+      color: var(--rpb-red);
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+    }
+    .brand-pill.dark {
+      background: var(--dark-800);
+    }
+    .brand-lead {
+      font-size: 14px;
+      color: var(--ink-700);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: auto;
+    }
+    .cat-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-900);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      border-radius: 9px;
+    }
+    .brand-card.city .cat-chip {
+      border-color: var(--rpb-soft-border);
+      background: var(--rpb-soft);
+      color: #9A2B12;
+    }
+    .brand-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rpb-red);
+    }
+    .edu-strip {
+      background: var(--dark-900);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .edu-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .edu-badge {
+      background: rgba(236, 90, 28, 0.2);
+      border: 1px solid rgba(236, 90, 28, 0.5);
+      color: #FF9466;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .edu-left p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.4;
+    }
+    .edu-left strong {
+      color: #FFFFFF;
+    }
+    .edu-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: #FF8C5A;
+      white-space: nowrap;
+    }
+
+    /* ================= SLIDE 8: CLOSING & NEXT STEPS ================= */
+    .slide-closing {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      padding: 44px 60px 36px;
+    }
+    .closing-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .closing-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .closing-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .closing-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+    }
+    .closing-title span {
+      color: #FF8552;
+    }
+    .commit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .commit-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .commit-num {
+      font-size: 12px;
+      font-weight: 900;
+      color: #FF8552;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .commit-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .commit-card p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.5;
+    }
+    .next-box {
+      background: var(--grad-rpb);
+      border-radius: 18px;
+      padding: 24px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      box-shadow: 0 18px 40px rgba(217, 56, 30, 0.35);
+      margin-bottom: auto;
+    }
+    .next-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .next-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .next-item small {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+    .next-item strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .next-item p {
+      font-size: 12.5px;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+    .closing-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .closing-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .closing-links span {
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* ================= SLIDE 9 (NEW): COMPLETED PROJECTS ================= */
+    .proj-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .ps-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(22, 34, 41, 0.04);
+    }
+    .ps-val {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--rpb-red);
+      white-space: nowrap;
+    }
+    .ps-box:nth-child(2) .ps-val { color: var(--gs-teal-dark); }
+    .ps-txt strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .ps-txt span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-top: 1px;
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .proj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--rpb-orange);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(22, 34, 41, 0.045);
+    }
+    .proj-card.teal {
+      border-top-color: var(--gs-teal);
+    }
+    .proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .proj-head h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .proj-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      border: 1px solid var(--rpb-soft-border);
+      white-space: nowrap;
+    }
+    .proj-card.teal .proj-badge {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+      border-color: var(--gs-soft-border);
+    }
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: auto;
+    }
+    .p-item {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-900);
+      background: #F6F5F3;
+      border: 1px solid #E5E7EB;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+    .p-item.star {
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .proj-card.teal .p-item.star {
+      background: var(--grad-gs);
+    }
+    .proj-note {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+
+    /* ================= SLIDE 9: THANK YOU ================= */
+    .slide-thanks {
+      background: var(--grad-dark);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .thanks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      z-index: 0;
+    }
+    .thanks-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--grad-rpb);
+      z-index: 3;
+    }
+    .thanks-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 52px 72px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .thanks-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .thanks-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 860px;
+      margin: auto 0;
+    }
+    .thanks-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(236, 90, 28, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.45);
+      color: #FFB088;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .thanks-title {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.06;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFD6C2 42%, #FF7844 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thanks-divider {
+      width: 92px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--grad-rpb);
+      margin-bottom: 24px;
+      box-shadow: 0 6px 22px rgba(236, 90, 28, 0.5);
+    }
+    .thanks-desc {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 28px;
+    }
+    .thanks-desc strong {
+      color: #FFFFFF;
+    }
+    .thanks-slogans {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .thanks-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+    }
+    .thanks-pill.accent {
+      background: var(--grad-rpb);
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(217, 56, 30, 0.36);
+    }
+    .thanks-contact-bar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      backdrop-filter: blur(8px);
+      text-align: left;
+    }
+    .tc-col small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #FF8C5A;
+      margin-bottom: 4px;
+    }
+    .tc-col strong {
+      font-size: 14px;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .tc-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tc-links span {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* ================= CONTROL BAR ================= */
+    .control-bar {
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(18, 20, 24, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #E5E7EB;
+      z-index: 20;
+    }
+    .ctrl-left, .ctrl-center, .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-brand {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-brand b {
+      color: #FF7844;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover {
+      background: rgba(236, 90, 28, 0.24);
+      border-color: rgba(236, 90, 28, 0.6);
+    }
+    .ctrl-btn.active {
+      background: var(--grad-rpb);
+      border-color: transparent;
+    }
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .progress-track {
+      width: 180px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--grad-rpb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ================= SPEAKER NOTES DRAWER ================= */
+    .notes-drawer {
+      background: #171A20;
+      border-top: 2px solid var(--rpb-orange);
+      color: #E5E7EB;
+      padding: 0 28px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .notes-drawer.open {
+      max-height: 220px;
+      padding: 14px 28px 16px;
+      overflow-y: auto;
+    }
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #FF8552;
+    }
+    .notes-time {
+      font-size: 11.5px;
+      color: #9CA3AF;
+      font-weight: 600;
+    }
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #F3F4F6;
+      user-select: text;
+    }
+
+    /* ================= OVERVIEW GRID MODAL ================= */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px;
+    }
+    .overview-modal.open {
+      display: flex;
+    }
+    .ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      color: #FFFFFF;
+    }
+    .ov-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      overflow-y: auto;
+      padding-bottom: 12px;
+    }
+    .ov-card {
+      background: #1F232A;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 18px;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      min-height: 145px;
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--rpb-orange);
+      transform: translateY(-3px);
+      background: #272220;
+    }
+    .ov-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #FF7844;
+      margin-bottom: 8px;
+    }
+    .ov-card strong {
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .ov-card span {
+      font-size: 12px;
+      color: #9CA3AF;
+      margin-top: auto;
+    }
+
+    /* ================= CO-BRANDED THEME HARMONY (RPB + HUYNCHI RED-ORANGE × VGSE GS TEAL) ================= */
+    .app-shell {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(236, 90, 28, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 100%, rgba(43, 117, 146, 0.28) 0%, transparent 50%),
+        #0C1318;
+    }
+    .top-bar, .thanks-top-accent, .progress-fill {
+      background: var(--grad-cobrand);
+    }
+    .hero-stripe {
+      background: linear-gradient(180deg, #F2380F 0%, #EC5A1C 62%, #2B7592 100%);
+    }
+    .partner-badges .p-tag:nth-child(1) { color: #FF945E; }
+    .partner-badges .p-tag:nth-child(3) { color: #FF5533; }
+    .partner-badges .p-tag:nth-child(5) { color: #75CBE8; }
+    .rpb-dots span:nth-child(3n) { background: var(--gs-teal); opacity: 0.72; }
+
+    /* Slide 2: Twin Orange + GS Teal KPI Harmony */
+    .kpi-grid .kpi-card:nth-child(2) {
+      background: var(--grad-gs);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(22, 72, 93, 0.26);
+    }
+    .kpi-grid .kpi-card:nth-child(2) .kpi-val,
+    .kpi-grid .kpi-card:nth-child(2) .kpi-label { color: #FFFFFF; }
+    .kpi-grid .kpi-card:nth-child(2) .kpi-sub { color: rgba(255, 255, 255, 0.86); }
+    .loc-row:not(.hq) .loc-pin { background: var(--gs-teal); }
+    .np-badge {
+      color: var(--gs-teal-dark);
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+    }
+
+    /* Slide 3: Design/OEM (Orange) → Project/Handover (GS Teal) */
+    .process-row .step-card:nth-child(3)::before,
+    .process-row .step-card:nth-child(4)::before { background: var(--grad-gs); }
+    .process-row .step-card:nth-child(3) .step-badge,
+    .process-row .step-card:nth-child(4) .step-badge {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+    }
+    .process-row .step-card:nth-child(3) .step-icon,
+    .process-row .step-card:nth-child(4) .step-icon {
+      background: var(--gs-teal-dark);
+      color: #82D3EE;
+    }
+    .process-row .step-card:nth-child(3) .step-tag,
+    .process-row .step-card:nth-child(4) .step-tag { color: var(--gs-teal-dark); }
+
+    /* Slide 4: ISO 14001 & Clusters Teal Counterpoint */
+    .factory-cards .f-card:not(.main) {
+      border-left: 5px solid var(--gs-teal);
+    }
+    .factory-cards .f-card:not(.main) .f-area { color: var(--gs-teal-dark); }
+    .iso-row .iso-card:nth-child(2) .iso-seal {
+      background: rgba(43, 117, 146, 0.24);
+      border-color: var(--gs-teal-light);
+    }
+    .iso-row .iso-card:nth-child(2) .iso-seal span { color: #7ED0EC; }
+    .clusters-pill {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+      border-color: var(--gs-soft-border);
+    }
+    .cluster-grid .cluster-box:nth-child(even) .c-num { background: var(--grad-gs); }
+    .clusters-note {
+      background: var(--gs-soft);
+      border-left-color: var(--gs-teal);
+    }
+    .clusters-note strong { color: var(--gs-teal-dark); }
+
+    /* Slide 5: Dual Capacity Hero (Orange × GS Teal) */
+    .cap-top .cap-hero-card:not(.orange) {
+      background: var(--grad-gs);
+      box-shadow: 0 14px 32px rgba(22, 72, 93, 0.28);
+    }
+    .cap-top .cap-hero-card:not(.orange) .cap-num {
+      background: none;
+      -webkit-text-fill-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+    .cap-top .cap-hero-card:not(.orange) .cap-graphic svg { stroke: #FFFFFF; }
+    .tech-grid .tech-card:nth-child(even) .tech-icon {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+    }
+
+    /* Slide 6: Fast-Track & QA-QC Dual Accents */
+    .ft-metrics .ft-metric:nth-child(2) { border-left-color: var(--gs-teal); }
+    .ft-metrics .ft-metric:nth-child(2) .big { color: var(--gs-teal-dark); }
+    .qa-title-row span {
+      color: #84D4EE;
+      background: rgba(43, 117, 146, 0.24);
+      border-color: rgba(91, 181, 211, 0.45);
+    }
+    .qa-steps .qa-step:nth-child(even) .qa-num { color: #75CBE8; }
+
+    /* Slide 7: The City (Orange) × The Mia (GS Teal) */
+    .brands-main .brand-card:not(.city) {
+      border: 2px solid var(--gs-teal);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFC 100%);
+    }
+    .brands-main .brand-card:not(.city) .brand-name span { color: var(--gs-teal); }
+    .brands-main .brand-card:not(.city) .brand-pill { background: var(--grad-gs); }
+    .brands-main .brand-card:not(.city) .cat-chip {
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+      color: var(--gs-teal-dark);
+    }
+    .brands-main .brand-card:not(.city) .brand-foot { color: var(--gs-teal-dark); }
+    .edu-link { color: #7FD0EC; }
+
+    /* Slide 8: Split Co-Brand Action Cards */
+    .commit-grid .commit-card:nth-child(2) { border-color: rgba(91, 181, 211, 0.35); }
+    .commit-grid .commit-card:nth-child(2) .commit-num { color: #7FD0EC; }
+    .next-box {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      gap: 18px;
+    }
+    .next-box .next-item:first-child {
+      background: var(--grad-rpb);
+      padding: 24px 26px;
+      border-radius: 16px;
+      box-shadow: 0 16px 34px rgba(217, 56, 30, 0.32);
+    }
+    .next-box .next-item:last-child {
+      background: var(--grad-gs);
+      padding: 24px 26px;
+      border-radius: 16px;
+      box-shadow: 0 16px 34px rgba(22, 72, 93, 0.36);
+    }
+
+    /* Slide 9: Thank You Co-Brand Polish */
+    .thanks-divider {
+      width: 128px;
+      background: var(--grad-cobrand);
+    }
+    .thanks-pill:not(.accent) {
+      background: rgba(43, 117, 146, 0.22);
+      border-color: rgba(91, 181, 211, 0.45);
+      color: #B4E5F6;
+    }
+    .tc-col:nth-child(2) small, .tc-col:nth-child(3) small { color: #7FD0EC; }
+    .ctrl-brand b { color: #FF7844; }
+    .ctrl-btn:hover {
+      background: rgba(43, 117, 146, 0.32);
+      border-color: rgba(91, 181, 211, 0.65);
+    }
+
+    /* Montserrat optical sizing tweaks (Montserrat is slightly wider than SF Pro) */
+    .slide-title { font-size: 27px; letter-spacing: -0.5px; }
+    .hero-title { font-size: 46px; letter-spacing: -1.2px; }
+    .thanks-title { font-size: 60px; letter-spacing: -1.6px; }
+    .closing-title { font-size: 33px; }
+    .f-area { font-size: 35px; }
+    .cap-num { font-size: 54px; }
+    .kpi-val { font-size: 32px; }
+    .ft-metric .big { font-size: 25px; }
+
+    /* ================= LUXURY ARCHITECTURAL BRIGHT THEME (INTERIOR SHOWROOM) ================= */
+    .app-shell {
+      background:
+        radial-gradient(circle at 14% 8%, rgba(236, 90, 28, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 92%, rgba(43, 117, 146, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #F5F1EA 0%, #E7E0D5 100%);
+    }
+    .deck-viewport {
+      box-shadow: 0 24px 70px rgba(38, 30, 22, 0.16), 0 0 0 1px rgba(184, 146, 90, 0.28);
+      background: #FCFBF8;
+    }
+    .slide-light {
+      background: linear-gradient(155deg, #FDFCF9 0%, #F7F3EC 65%, #F2F6F8 100%);
+    }
+
+    /* Bright Luxury Hero, Closing & Thank You Slides */
+    .slide-hero,
+    .slide-closing,
+    .slide-thanks {
+      background: linear-gradient(140deg, #FEFDFB 0%, #F7F1E7 52%, #EFF5F8 100%);
+      color: #182229;
+    }
+    .rpb-logo.on-dark .rpb-logo-sub { color: #5C6772; }
+    .partner-badges {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(184, 146, 90, 0.34);
+      box-shadow: 0 8px 24px rgba(35, 28, 20, 0.06);
+    }
+    .partner-badges .p-tag:nth-child(1) { color: #D9381E; }
+    .partner-badges .p-tag:nth-child(3) { color: #F2380F; }
+    .partner-badges .p-tag:nth-child(5) { color: #1C5F7A; }
+    .partner-badges .p-sep { color: #C2A06B; font-weight: 700; }
+
+    .hero-stripe {
+      background: linear-gradient(180deg, #D9381E 0%, #EC5A1C 58%, #C69B5B 82%, #2B7592 100%);
+      box-shadow: 0 14px 32px rgba(217, 56, 30, 0.22);
+    }
+    .hero-date-pill, .thanks-eyebrow {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(217, 56, 30, 0.28);
+      color: #C43318;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.05);
+    }
+    .hero-title { color: #162028; }
+    .hero-title .accent {
+      background: linear-gradient(90deg, #C92A18 0%, #EC5A1C 58%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { color: #4A5763; }
+    .hero-desc strong { color: #162028; }
+    .hero-slogan-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #DFD4C3;
+      color: #5A4B38;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.04);
+    }
+    .hero-right-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.30);
+      box-shadow: 0 20px 50px rgba(36, 28, 20, 0.08);
+    }
+    .hero-right-card::before { background: var(--grad-cobrand); }
+    .hrc-label { color: #B07C3A; }
+    .hrc-item { border-bottom: 1px solid rgba(184, 146, 90, 0.18); }
+    .hrc-num { color: #D9381E; }
+    .hrc-item:nth-child(even) .hrc-num { color: #2B7592; }
+    .hrc-text strong { color: #162028; }
+    .hrc-text span { color: #5C6874; }
+    .hero-bottom {
+      border-top: 1px solid rgba(184, 146, 90, 0.28);
+      color: #5C6772;
+    }
+    .hero-bottom strong { color: #162028; }
+
+    /* Luminous Luxury Panels (replacing heavy dark boxes on Slides 2, 3, 4, 6, 7) */
+    .core-values-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7F2E9 55%, #EEF6F9 100%);
+      border: 1px solid #E4DACB;
+      color: #182229;
+      box-shadow: 0 8px 24px rgba(35, 28, 20, 0.04);
+    }
+    .cv-title { color: #B07C3A; }
+    .cv-tag {
+      background: #FFFFFF;
+      border: 1px solid #E2D9CB;
+      color: #22303A;
+    }
+
+    .usp-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F3EB 55%, #EFF6F9 100%);
+      border: 1px solid #E3D9C9;
+      color: #182229;
+      box-shadow: 0 10px 28px rgba(35, 28, 20, 0.05);
+    }
+    .usp-left h4 { color: #C92A18; }
+    .usp-left p { color: #162028; }
+    .usp-item { color: #23303B; }
+    .usp-check { color: #FFFFFF; }
+
+    .iso-card {
+      background: #FFFFFF;
+      border: 1px solid #E4DACB;
+      color: #182229;
+      box-shadow: 0 8px 22px rgba(35, 28, 20, 0.045);
+    }
+    .iso-seal {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-orange);
+    }
+    .iso-seal span { color: var(--rpb-red); }
+    .iso-seal small { color: #7C2D12; }
+    .iso-info strong { color: #162028; }
+    .iso-info span { color: #5A6773; }
+    .iso-row .iso-card:nth-child(2) .iso-seal {
+      background: var(--gs-soft);
+      border-color: var(--gs-teal);
+    }
+    .iso-row .iso-card:nth-child(2) .iso-seal span { color: var(--gs-teal-dark); }
+    .iso-row .iso-card:nth-child(2) .iso-seal small { color: var(--gs-teal); }
+
+    .qa-wrap {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F3EB 55%, #EFF6F9 100%);
+      border: 1px solid #E3D9C9;
+      color: #182229;
+      box-shadow: 0 12px 30px rgba(35, 28, 20, 0.05);
+    }
+    .qa-title-row h3 { color: #162028; }
+    .qa-title-row span {
+      color: var(--gs-teal-dark);
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+    }
+    .qa-step {
+      background: #FFFFFF;
+      border: 1px solid #E8DFD2;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.035);
+    }
+    .qa-num { color: var(--rpb-red); }
+    .qa-steps .qa-step:nth-child(even) .qa-num { color: var(--gs-teal); }
+    .qa-step h4 { color: #162028; }
+    .qa-step p { color: #54626E; }
+
+    .edu-strip {
+      background: linear-gradient(90deg, #FFFFFF 0%, #F7F2E9 45%, #EEF6F9 100%);
+      border: 1px solid #E0D8CA;
+      color: #182229;
+      box-shadow: 0 6px 18px rgba(35, 28, 20, 0.04);
+    }
+    .edu-badge {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-soft-border);
+      color: var(--rpb-red);
+    }
+    .edu-left p { color: #4A5763; }
+    .edu-left strong { color: #162028; }
+    .edu-link { color: var(--gs-teal-dark); }
+
+    /* Slide 8: Bright Luxury Commitments */
+    .closing-head .kicker { color: #C92A18 !important; }
+    .closing-title { color: #162028; }
+    .closing-title span {
+      background: linear-gradient(90deg, #D9381E 0%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .commit-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.30);
+      box-shadow: 0 12px 30px rgba(35, 28, 20, 0.06);
+    }
+    .commit-num { color: #D9381E; }
+    .commit-grid .commit-card:nth-child(2) { border-color: rgba(43, 117, 146, 0.32); }
+    .commit-grid .commit-card:nth-child(2) .commit-num { color: #2B7592; }
+    .commit-card h3 { color: #162028; }
+    .commit-card p { color: #4D5B67; }
+    .next-box .next-item { color: #FFFFFF; }
+    .closing-footer {
+      border-top: 1px solid rgba(184, 146, 90, 0.28);
+      color: #5C6772;
+    }
+    .closing-footer strong { color: #162028; }
+    .closing-links span {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #DFD5C6;
+      color: #1B2832;
+    }
+
+    /* Slide 10: Bright Luxury Thank You Finale */
+    .thanks-title {
+      background: linear-gradient(90deg, #1B262E 0%, #C92A18 48%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thanks-desc { color: #465460; }
+    .thanks-desc strong { color: #162028; }
+    .thanks-pill:not(.accent) {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: var(--gs-soft-border);
+      color: var(--gs-teal-dark);
+      box-shadow: 0 6px 18px rgba(35, 28, 20, 0.05);
+    }
+    .thanks-contact-bar {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.32);
+      box-shadow: 0 14px 36px rgba(35, 28, 20, 0.07);
+    }
+    .tc-col small { color: #D9381E; }
+    .tc-col:nth-child(2) small, .tc-col:nth-child(3) small { color: #2B7592; }
+    .tc-col strong { color: #162028; }
+    .tc-links span {
+      background: #F6F2EB;
+      border: 1px solid #E3D9CA;
+      color: #18242C;
+    }
+
+    /* Light Luxury Control Bar & Notes Drawer */
+    .control-bar {
+      background: rgba(252, 250, 246, 0.95);
+      border-top: 1px solid #E2D9CB;
+      color: #243039;
+    }
+    .ctrl-brand { color: #55616D; }
+    .ctrl-brand b { color: #D9381E; }
+    .ctrl-btn {
+      background: #FFFFFF;
+      border: 1px solid #DFD6C7;
+      color: #1D2830;
+    }
+    .ctrl-btn:hover {
+      background: var(--gs-soft);
+      border-color: var(--gs-teal);
+      color: var(--gs-teal-dark);
+    }
+    .ctrl-btn.active { color: #FFFFFF; }
+    .slide-counter { color: #182229; }
+    .progress-track { background: #E4DDD2; }
+    .notes-drawer {
+      background: #FBF8F3;
+      border-top: 2px solid #D9381E;
+      color: #1E2830;
+    }
+    .notes-label { color: #C92A18; }
+    .notes-time { color: #2B7592; }
+    .notes-text { color: #1A242B; }
+    .overview-modal {
+      background: rgba(246, 242, 235, 0.96);
+    }
+    .ov-head { color: #162028; }
+    .ov-card {
+      background: #FFFFFF;
+      border: 2px solid #E3DACB;
+      color: #162028;
+      box-shadow: 0 8px 22px rgba(35, 28, 20, 0.05);
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--rpb-orange);
+      background: #FFF9F5;
+    }
+    .ov-num { color: var(--rpb-red); }
+    .ov-card span { color: #5C6874; }
+
+    /* Typography polish: clean 1.5 line-height across slides with balanced spacing */
+    .slide-light { padding: 38px 56px 30px; }
+    .loc-list { gap: 8px; }
+    .loc-row { padding: 8px 12px; }
+    .f-card { padding: 19px 24px; }
+    .proj-card { padding: 15px 18px; }
+    .hero-desc, .slide-subtitle, .kpi-sub, .loc-info span,
+    .step-card p, .f-meta p, .iso-info span, .clusters-note,
+    .cap-desc, .tech-card p, .ft-metric span, .qa-step p,
+    .brand-lead, .edu-left p, .commit-card p, .next-item p,
+    .proj-note, .thanks-desc, .hrc-text span, .ps-txt span,
+    .notes-text {
+      line-height: 1.5 !important;
+    }
+    .slide-title, .closing-title { line-height: 1.3; }
+    .hero-title { line-height: 1.24; }
+    .step-card h3, .tech-card h4, .qa-step h4, .commit-card h3, .usp-left p { line-height: 1.4; }
+
+    /* Clean TV Fullscreen Mode: hide toolbar & speaker notes completely */
+    :fullscreen .control-bar,
+    :fullscreen .notes-drawer,
+    :-webkit-full-screen .control-bar,
+    :-webkit-full-screen .notes-drawer {
+      display: none !important;
+    }
+    :fullscreen .stage-wrap,
+    :-webkit-full-screen .stage-wrap {
+      padding: 0 !important;
+    }
+
+    @media (max-width: 920px) {
+      .ctrl-brand, .progress-track { display: none; }
+      .control-bar { padding: 0 12px; gap: 6px; }
+      .ctrl-btn { padding: 0 9px; font-size: 11.5px; }
+    }
+
+    /* ================= PRINT / EXPORT PDF ================= */
+    @media print {
+      @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+      }
+      html, body, .app-shell, .stage-wrap {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .control-bar, .notes-drawer, .overview-modal {
+        display: none !important;
+      }
+      .deck-viewport {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 1280px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="deck-viewport" id="deckViewport">
+
+        <!-- ==================== SLIDE 1: WELCOME ==================== -->
+        <section class="slide slide-hero active" data-title="Welcome VGSE & HUYNCHI" data-time="~1 min" data-notes="Good afternoon everyone, and a very warm welcome to our distinguished guests from Vietnam GS Enterprise (VGSE) and our valued partner HUYNCHI. It is our great honor to host you at the Rong Phuong Bac (RPB) showroom today. Over the next 10 to 12 minutes, I would like to briefly introduce RPB's ISO-certified in-house manufacturing capabilities and workplace furniture solutions - serving as a reliable manufacturing backbone alongside HUYNCHI to bring VGSE's workspace vision to life on time and to the highest standard.">
+          <canvas class="hero-canvas" id="heroCanvas" width="1280" height="720"></canvas>
+          <div class="hero-stripe"></div>
+          <div class="hero-inner">
+            <div class="hero-top">
+              <div class="rpb-logo on-dark">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Rong Phuong Bac</span>
+              </div>
+              <div class="partner-badges">
+                <span class="p-tag rpb">RONG PHUONG BAC</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">HUYNCHI</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">VGSE (Vietnam GS Enterprise)</span>
+              </div>
+            </div>
+
+            <div class="hero-body">
+              <div>
+                <div class="hero-date-pill">
+                  <span class="pulse"></span>
+                  <span>Tuesday, 01 December 2026 &nbsp;|&nbsp; RPB HCMC Showroom</span>
+                </div>
+                <h1 class="hero-title">
+                  WARM WELCOME TO<br />
+                  <span class="accent">VGSE &amp; HUYNCHI</span>
+                </h1>
+                <p class="hero-desc">
+                  Explore RPB's <strong>ISO-Certified Manufacturing Capabilities</strong> &amp; <strong>Integrated Workplace Furniture Solutions</strong> - your trusted production partner working alongside HUYNCHI to deliver excellence for VGSE.
+                </p>
+                <div class="hero-cta-row">
+                  <a class="hero-video-btn" href="https://www.youtube.com/watch?v=Ymxc3OdCP-s" target="_blank" rel="noopener">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                    Watch RPB Corporate Film
+                  </a>
+                  <div class="hero-slogan-chip">MAKING FURNITURE FOR TOMORROW</div>
+                </div>
+              </div>
+
+              <div class="hero-right-card">
+                <div class="hrc-label">Today's Presentation Agenda</div>
+                <div class="hrc-item">
+                  <div class="hrc-num">01</div>
+                  <div class="hrc-text">
+                    <strong>RPB Overview &amp; Regional Network</strong>
+                    <span>Nearly 20 years of heritage, 5 offices &amp; showrooms across Vietnam &amp; Cambodia</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">02</div>
+                  <div class="hrc-text">
+                    <strong>ISO Factories &amp; Production Capacity</strong>
+                    <span>34,000 m² · 6 factory clusters / 23 workshops · ISO 9001 &amp; ISO 14001</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">03</div>
+                  <div class="hrc-text">
+                    <strong>Fast-Track Execution &amp; 4-Layer QA-QC</strong>
+                    <span>Rapid mock-ups, 1,000-1,500 seat scale, multi-floor deployment</span>
+                  </div>
+                </div>
+                <div class="hrc-item">
+                  <div class="hrc-num">04</div>
+                  <div class="hrc-text">
+                    <strong>Workplace Ecosystem &amp; Showroom Tour</strong>
+                    <span>The City &amp; The Mia solutions, completed projects &amp; hands-on product tour</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-bottom">
+              <div><strong>CREATING SPACES - ELEVATING EXPERIENCES</strong> &nbsp;·&nbsp; Design Thinking &amp; Precision Manufacturing</div>
+              <div>243 Ben Van Don, Vinh Hoi Ward, Ho Chi Minh City &nbsp;|&nbsp; Hotline: <strong>1900 03 24</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: COMPANY OVERVIEW ==================== -->
+        <section class="slide slide-light" data-title="RPB Company Overview" data-time="~1.5 min" data-notes="Founded in 2008 with nearly 20 years of experience, Rong Phuong Bac positions itself not merely as a furniture vendor, but as a full-scale manufacturer and one-stop interior solutions provider. With 5 offices and showrooms spanning Ho Chi Minh City, Hanoi, Da Nang, Can Tho, and Phnom Penh, we offer VGSE the assurance of a long-term partner throughout the entire project lifecycle - from initial production and handover to long-term maintenance and future expansion.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">01</div>
+              <div>
+                <div class="kicker">Company Overview</div>
+                <h2 class="slide-title">Rong Phuong Bac - Nearly 20 Years of Proven Trust</h2>
+                <p class="slide-subtitle">Combining design thinking with precision manufacturing - partnering from concept to completion</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="overview-grid">
+            <div style="display:flex;flex-direction:column;">
+              <div class="kpi-grid">
+                <div class="kpi-card highlight">
+                  <div class="kpi-val">2008</div>
+                  <div class="kpi-label">Nearly 20 Years of Heritage</div>
+                  <div class="kpi-sub">Pioneer in one-stop interior furniture manufacturing &amp; turnkey workplace solutions in Vietnam</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">34,000 m²</div>
+                  <div class="kpi-label">2 ISO-Certified Factories</div>
+                  <div class="kpi-sub">Dong Nai (30,000 m²) &amp; Hanoi (4,000 m²) certified to ISO 9001:2015 &amp; ISO 14001:2015</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">05</div>
+                  <div class="kpi-label">Offices &amp; Showrooms</div>
+                  <div class="kpi-sub">Nationwide coverage across Vietnam &amp; Cambodia for responsive project &amp; after-sales support</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val">03</div>
+                  <div class="kpi-label">Specialized Brand Ecosystem</div>
+                  <div class="kpi-sub">The City · The Mia · RPB Education - Public - flexible across every space &amp; budget tier</div>
+                </div>
+              </div>
+
+              <div class="core-values-box" style="margin-top:auto;">
+                <div class="cv-title">6 Core Values - Guiding Every Partnership</div>
+                <div class="cv-tags">
+                  <span class="cv-tag">Always listen to customers</span>
+                  <span class="cv-tag">Respect collective values</span>
+                  <span class="cv-tag">Act honestly</span>
+                  <span class="cv-tag">Learn constantly</span>
+                  <span class="cv-tag">Creating real value for customers</span>
+                  <span class="cv-tag">Acting for the community</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="network-panel">
+              <div class="np-head">
+                <h3>Office &amp; Showroom Network</h3>
+                <span class="np-badge">Hotline: 1900 03 24</span>
+              </div>
+              <div class="loc-list">
+                <div class="loc-row hq">
+                  <div class="loc-pin">HQ</div>
+                  <div class="loc-info">
+                    <strong>Ho Chi Minh Head Office &amp; Showroom</strong>
+                    <span>243 Ben Van Don, Vinh Hoi Ward, Ho Chi Minh City, Vietnam</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">HN</div>
+                  <div class="loc-info">
+                    <strong>Hanoi Rep Office &amp; Showroom</strong>
+                    <span>2nd Floor, V+ Shopping Center, 505 Minh Khai, Vinh Tuy, Hanoi</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">DN</div>
+                  <div class="loc-info">
+                    <strong>Da Nang Rep Office &amp; Showroom</strong>
+                    <span>3rd Floor, Danabook Building, 76-78 Bach Dang, Hai Chau, Da Nang</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">CT</div>
+                  <div class="loc-info">
+                    <strong>Can Tho Rep Office &amp; Showroom</strong>
+                    <span>6th Floor, 160 Mac Thien Tich, Ninh Kieu District, Can Tho City</span>
+                  </div>
+                </div>
+                <div class="loc-row">
+                  <div class="loc-pin">KH</div>
+                  <div class="loc-info">
+                    <strong>Cambodia Rep Office &amp; Showroom</strong>
+                    <span>Room 11B, 11th Floor, Building No. 29, Mao Tse Toung Blvd, Phnom Penh</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>02 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: 4-STEP VALUE CHAIN ==================== -->
+        <section class="slide slide-light" data-title="End-to-End 4-Step Value Chain" data-time="~1.5 min" data-notes="RPB's core advantage lies in owning the entire 4-step value chain in-house. Working alongside a premier Design and Build partner like HUYNCHI, our R&D and engineering teams translate architectural concepts into precision-engineered furniture, manufacture directly inside our own factories, and handle installation and after-sales care. Eliminating multiple subcontracting layers minimizes risk, ensures 100 percent consistency with 3D designs, and keeps schedules strictly under control for VGSE.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">02</div>
+              <div>
+                <div class="kicker">Core Services &amp; Competitive Edge</div>
+                <h2 class="slide-title">End-to-End 4-Step Value Chain - Single-Point Accountability</h2>
+                <p class="slide-subtitle">In-house manufacturing backbone supporting HUYNCHI to guarantee quality, precision &amp; schedule certainty</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="process-row">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Step 01</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </div>
+              </div>
+              <h3>Product R&amp;D &amp; Technical Engineering</h3>
+              <p>Translating architectural drawings from HUYNCHI designers into ergonomic, durable and technically accurate furniture systems.</p>
+              <div class="step-tag">Faithful to 3D Design Intent</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Step 02</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                </div>
+              </div>
+              <h3>OEM / ODM Manufacturing</h3>
+              <p>Mastering metal fabrication, woodworking, powder coating and upholstery to international standards inside our own factories.</p>
+              <div class="step-tag">Consistent Mass-Production Quality</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Step 03</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+              </div>
+              <h3>Project-Based Custom Production</h3>
+              <p>High customization flexibility in dimensions, finishes, materials and spatial layouts tailored to exact site floorplans.</p>
+              <div class="step-tag">Tailored to Site &amp; Budget</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-badge">Step 04</span>
+                <div class="step-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+              </div>
+              <h3>Turnkey Installation &amp; After-Sales Care</h3>
+              <p>Dedicated on-site installation teams, disciplined handover inspection and proactive long-term warranty &amp; maintenance.</p>
+              <div class="step-tag">Guaranteed Spare Parts &amp; Support</div>
+            </div>
+          </div>
+
+          <div class="usp-banner">
+            <div class="usp-left">
+              <h4>Key Value for Investors</h4>
+              <p>Lower Risk · Zero Subcontractor Bottlenecks · Full Schedule &amp; Quality Control</p>
+            </div>
+            <div class="usp-grid">
+              <div class="usp-item"><span class="usp-check">✓</span>100% in-house production &amp; internal quality control</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Rapid physical mock-ups &amp; seamless customization</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Flexible capacity for large-scale project orders</div>
+              <div class="usp-item"><span class="usp-check">✓</span>Multidisciplinary, highly experienced engineering team</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>03 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: ISO FACTORIES ==================== -->
+        <section class="slide slide-light" data-title="ISO-Certified Manufacturing Scale" data-time="~1.5 min" data-notes="Our quality commitments are backed by two large-scale factories totaling 34,000 square meters - led by our flagship 30,000 square meter Dong Nai facility in An Phuoc Industrial Park, strategically close to Ho Chi Minh City. Organized into 6 specialized factory clusters and 23 workshop blocks, we control every stage from steel mechanics and powder coating to desking, seating, sofa upholstery and logistics. Both operations are certified to ISO 9001:2015 for Quality Management and ISO 14001:2015 for Environmental Management, meeting international corporate and ESG standards.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">03</div>
+              <div>
+                <div class="kicker">Manufacturing Infrastructure</div>
+                <h2 class="slide-title">34,000 m² Dual ISO-Certified Factory Ecosystem</h2>
+                <p class="slide-subtitle">Vertically integrated from steel fabrication &amp; powder coating to wood, seating &amp; sofa finishing</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="factory-layout">
+            <div class="factory-cards">
+              <div class="f-card main">
+                <div class="f-meta">
+                  <h3>DONG NAI FACTORY (SOUTHERN FLAGSHIP)</h3>
+                  <p>Lots H6-H8, Street No. 6, An Phuoc Industrial Park, Dong Nai Province<br /><em>Strategic location with direct logistics access to Ho Chi Minh City</em></p>
+                </div>
+                <div class="f-area">30,000 m²</div>
+              </div>
+
+              <div class="f-card">
+                <div class="f-meta">
+                  <h3>HANOI FACTORY (NORTHERN HUB)</h3>
+                  <p>Bac Da, Soc Son Commune, Hanoi, Vietnam<br /><em>Ensuring fast supply &amp; nationwide after-sales coverage in the North</em></p>
+                </div>
+                <div class="f-area">4,000 m²</div>
+              </div>
+
+              <div class="iso-row">
+                <div class="iso-card">
+                  <div class="iso-seal">
+                    <span>ISO</span>
+                    <small>9001:2015</small>
+                  </div>
+                  <div class="iso-info">
+                    <strong>ISO 9001:2015</strong>
+                    <span>International Quality Management System ensuring batch-to-batch precision.</span>
+                  </div>
+                </div>
+                <div class="iso-card">
+                  <div class="iso-seal">
+                    <span>ISO</span>
+                    <small>14001:2015</small>
+                  </div>
+                  <div class="iso-info">
+                    <strong>ISO 14001:2015</strong>
+                    <span>Environmental Management System aligned with global ESG &amp; sustainability standards.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="clusters-panel">
+              <div class="clusters-head">
+                <h3>06 Specialized Factory Clusters</h3>
+                <span class="clusters-pill">23 Workshop Blocks</span>
+              </div>
+              <div class="cluster-grid">
+                <div class="cluster-box">
+                  <div class="c-num">01</div>
+                  <div class="c-txt">
+                    <strong>Desking Factory</strong>
+                    <span>Precision wood, laminates &amp; workstations</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">02</div>
+                  <div class="c-txt">
+                    <strong>Chair Factory</strong>
+                    <span>Ergonomic, executive &amp; project seating</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">03</div>
+                  <div class="c-txt">
+                    <strong>Sofa Factory</strong>
+                    <span>Lounge, reception &amp; soft seating</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">04</div>
+                  <div class="c-txt">
+                    <strong>Mechanic Factory</strong>
+                    <span>Steel frames, CNC, laser &amp; robotic welding</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">05</div>
+                  <div class="c-txt">
+                    <strong>Paint Factory</strong>
+                    <span>Automated color-matched powder coating</span>
+                  </div>
+                </div>
+                <div class="cluster-box">
+                  <div class="c-num">06</div>
+                  <div class="c-txt">
+                    <strong>Warehouse</strong>
+                    <span>Raw material stock, components &amp; dispatch</span>
+                  </div>
+                </div>
+              </div>
+              <div class="clusters-note">
+                <strong>Advantage for VGSE:</strong> Full vertical control from raw steel frames and paint finishes to upholstery enables rapid technical customization and guaranteed spare parts availability for years to come.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>04 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: PRODUCTION CAPACITY ==================== -->
+        <section class="slide slide-light" data-title="Production Capacity & Technology" data-time="~1 min" data-notes="In terms of monthly output, our factories deliver up to 28,000 chairs and 6,000 square meters of tables, cabinets and shelving every month, powered by CNC, laser cutting and industrial robotic welding lines. This industrial scale ensures crisp finishing consistency while giving us the capacity buffer to handle high-volume orders without production bottlenecks.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">04</div>
+              <div>
+                <div class="kicker">Production Capacity &amp; Technology</div>
+                <h2 class="slide-title">High-Volume Output &amp; Precision Industrial Lines</h2>
+                <p class="slide-subtitle">Reliable capacity and automated accuracy built to scale effortlessly for major corporate fit-outs</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="cap-top">
+            <div class="cap-hero-card orange">
+              <div>
+                <div class="cap-num">28,000</div>
+                <div class="cap-unit">Chairs / month</div>
+                <p class="cap-desc">Full in-house production and assembly of ergonomic task chairs, executive, meeting, lounge and public seating.</p>
+              </div>
+              <div class="cap-graphic">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><path d="M7 13V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/><path d="M5 11h14a2 2 0 0 1 2 2v2H3v-2a2 2 0 0 1 2-2z"/><line x1="12" y1="15" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+              </div>
+            </div>
+
+            <div class="cap-hero-card">
+              <div>
+                <div class="cap-num">6,000 m²</div>
+                <div class="cap-unit">Tables, Cabinets &amp; Shelves / month</div>
+                <p class="cap-desc">Precision manufacturing of modular workstations, executive desks, boardroom tables, lockers, cabinets and screens.</p>
+              </div>
+              <div class="cap-graphic">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1"/><line x1="5" y1="10" x2="5" y2="20"/><line x1="19" y1="10" x2="19" y2="20"/><rect x="13" y="10" width="6" height="7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-grid">
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+              </div>
+              <h4>CNC &amp; Laser Precision</h4>
+              <p>Millimeter-level cutting accuracy across wood panels, steel frames and modular connection systems.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h4>Robotic Welding Lines</h4>
+              <p>Clean, high-strength structural welds delivering uniform durability across thousands of units.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h4>In-Factory Stage QC</h4>
+              <p>Strict checkpoint inspections at every workshop stage from steel fabrication to upholstery before dispatch.</p>
+            </div>
+
+            <div class="tech-card">
+              <div class="tech-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <h4>Proactive Stock &amp; Logistics</h4>
+              <p>Ready material buffers to accelerate tight schedules and support seamless long-term part replacement.</p>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>05 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: FAST-TRACK & QA-QC ==================== -->
+        <section class="slide slide-light" data-title="Fast-Track Execution & QA-QC" data-time="~1.5 min" data-notes="For projects heading into tender with demanding timelines, we understand the top priority for both VGSE and HUYNCHI: moving fast without ever compromising craftsmanship or deviating from the 3D design. That is why we enforce a disciplined 4-layer control system - rapid physical mock-ups approved before mass production, ISO workshop QC at each cluster, zone-by-zone and floor-by-floor installation coding, and an independent QA-QC team for final on-site sign-off. This has enabled us to successfully deliver large complexes of 1,000 to 1,500 seats even during peak holiday periods.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">05</div>
+              <div>
+                <div class="kicker">Proven Execution Capability</div>
+                <h2 class="slide-title">Built for Large-Scale &amp; Fast-Track Projects</h2>
+                <p class="slide-subtitle">Disciplined 4-layer execution control: True to 3D Design · Verified Mock-up Quality · On-Time Handover</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="ft-metrics">
+            <div class="ft-metric">
+              <div class="big">1,000 - 1,500</div>
+              <strong>Seats Deployed Simultaneously</strong>
+              <span>Proven track record executing high-volume corporate headquarters and multi-zone complexes.</span>
+            </div>
+            <div class="ft-metric">
+              <div class="big">Multi-Floor</div>
+              <strong>Parallel Zone-by-Zone Installation</strong>
+              <span>Structured floor-level sequencing aligned smoothly with the D&amp;B general contractor's site program.</span>
+            </div>
+            <div class="ft-metric">
+              <div class="big">Tight Deadlines</div>
+              <strong>Peak Season &amp; Holiday Readiness</strong>
+              <span>Agile factory shift scheduling and dedicated site crews capable of delivering even through Tet holidays.</span>
+            </div>
+          </div>
+
+          <div class="qa-wrap">
+            <div class="qa-title-row">
+              <h3>4-Layer Quality &amp; Schedule Control System (Eliminating Reality vs. 3D Gaps)</h3>
+              <span>Standard Fast-Track Protocol</span>
+            </div>
+            <div class="qa-steps">
+              <div class="qa-step">
+                <div class="qa-num">01</div>
+                <h4>Rapid Physical Mock-ups</h4>
+                <p>Early prototypes allow VGSE &amp; HUYNCHI to inspect ergonomics, fabrics, finishes and detailing before mass production starts.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">02</div>
+                <h4>Workshop-Level ISO QC</h4>
+                <p>Every component undergoes ISO 9001:2015 inspection across all 6 factory clusters prior to protective packaging.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">03</div>
+                <h4>Coded Zone &amp; Floor Delivery</h4>
+                <p>Packages are coded directly to floorplan zones, dramatically accelerating on-site assembly and minimizing errors.</p>
+              </div>
+              <div class="qa-step">
+                <div class="qa-num">04</div>
+                <h4>Dedicated Site QA-QC Sign-off</h4>
+                <p>An independent QA-QC team conducts joint defect-free walkthroughs with VGSE PMs &amp; HUYNCHI before handover.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>06 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: BRAND ECOSYSTEM ==================== -->
+        <section class="slide slide-light" data-title="Workplace Furniture Ecosystem" data-time="~1.5 min" data-notes="Rather than forcing every zone into one rigid price tier, RPB offers a clear multi-brand ecosystem that helps VGSE and HUYNCHI optimize total project value. Our flagship brand, The City, delivers refined, ergonomic, Grade-A office furniture across executive suites, boardrooms, workstations, acoustic screens and lounge areas. Alongside it, The Mia provides smart budget-optimized solutions for standard zones or future branch rollouts - all manufactured under one unified RPB roof. Additionally, RPB Education and Public stands ready for auditoriums and public amenities in future urban developments.">
+          <div class="top-bar"></div>
+          <div class="slide-header">
+            <div class="header-left">
+              <div class="sec-num">06</div>
+              <div>
+                <div class="kicker">Brand Ecosystem &amp; Solutions</div>
+                <h2 class="slide-title">Flexible Workplace Solutions Across Every Budget Tier</h2>
+                <p class="slide-subtitle">Seamlessly blend Executive Premium &amp; Value-Engineered zones under one single manufacturing partner</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="brands-main">
+            <div class="brand-card city">
+              <div class="brand-top">
+                <div class="brand-name">THE <span>CITY</span></div>
+                <span class="brand-pill">Premium Grade-A Workplace</span>
+              </div>
+              <p class="brand-lead">
+                <strong>Modern &amp; Premium Office Furniture</strong> crafted for Grade A/B+ corporate headquarters, executive suites, boardrooms, reception lounges and ergonomic workzones demanding refined aesthetics.
+              </p>
+              <div class="cat-chips">
+                <span class="cat-chip">The City Chair (Ergonomic)</span>
+                <span class="cat-chip">Office Desk &amp; Bench</span>
+                <span class="cat-chip">CEO Series (Executive)</span>
+                <span class="cat-chip">Boardroom Series</span>
+                <span class="cat-chip">Cable Management</span>
+                <span class="cat-chip">Screen &amp; Mobile Screen</span>
+                <span class="cat-chip">Locker &amp; Mobis Storages</span>
+                <span class="cat-chip">Credenza &amp; Pedestal</span>
+                <span class="cat-chip">Cafe-Bar &amp; Lounge</span>
+              </div>
+              <div class="brand-foot">
+                <span>17 Specialized Catalogues · Full 3D / SketchUp Library</span>
+                <span>thecity.com.vn</span>
+              </div>
+            </div>
+
+            <div class="brand-card">
+              <div class="brand-top">
+                <div class="brand-name">THE <span>MIA</span></div>
+                <span class="brand-pill dark">Smart Budget Optimization</span>
+              </div>
+              <p class="brand-lead">
+                <strong>Modern &amp; Cost-Optimized Office Furniture</strong> featuring durable modular layouts - ideal for value engineering standard work zones or scaling consistently across multiple branches.
+              </p>
+              <div class="cat-chips">
+                <span class="cat-chip">The Mia Chair</span>
+                <span class="cat-chip">Desk &amp; Table</span>
+                <span class="cat-chip">Office Cabinet</span>
+              </div>
+              <div class="brand-foot">
+                <span>Unified Production with The City</span>
+                <span>themia.vn</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-strip">
+            <div class="edu-left">
+              <span class="edu-badge">Extended Capability</span>
+              <p><strong>RPB EDUCATION - PUBLIC:</strong> Specialized solutions for <strong>Auditorium Seating, Public Waiting Areas, Cinemas &amp; Ergonomic Education Spaces</strong> - ready to support community amenities across future urban developments.</p>
+            </div>
+            <div class="edu-link">rpb.com.vn</div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>07 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: PARTNERSHIP COMMITMENT ==================== -->
+        <section class="slide slide-closing" data-title="Partnership Commitment & Next Steps" data-time="~1 min" data-notes="In summary, backed by two ISO-certified factories, strong monthly capacity and a cohesive workplace product range, RPB is fully committed to supporting HUYNCHI and VGSE - from complete 3D libraries and rapid mock-ups to disciplined site execution and long-term maintenance. Right after this presentation, we would love to invite you to experience our The City and The Mia products firsthand in the showroom, and we warmly extend an invitation for a private Factory Tour at our 30,000 square meter Dong Nai facility.">
+          <canvas class="closing-canvas" id="closingCanvas" width="1280" height="720"></canvas>
+          <div class="closing-content">
+            <div class="closing-head">
+              <div>
+                <div class="kicker" style="color:#C92A18;">Partnership Commitment</div>
+                <h2 class="closing-title">Ready to Partner with <span>HUYNCHI &amp; VGSE</span></h2>
+              </div>
+              <div class="rpb-logo on-dark" style="text-align:right;align-items:flex-end;">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Making Furniture For Tomorrow</span>
+              </div>
+            </div>
+
+            <div class="commit-grid">
+              <div class="commit-card">
+                <div class="commit-num">COMMITMENT 01</div>
+                <h3>Technical Alignment with HUYNCHI</h3>
+                <p>Full access to our <strong>3D / SketchUp library</strong>, curated material swatch boxes and dedicated shop-drawing customization.</p>
+              </div>
+              <div class="commit-card">
+                <div class="commit-num">COMMITMENT 02</div>
+                <h3>Rapid Mock-ups &amp; Value Proposals</h3>
+                <p>Early physical prototypes for key workspace items so VGSE can verify comfort, quality and finishes ahead of tender milestones.</p>
+              </div>
+              <div class="commit-card">
+                <div class="commit-num">COMMITMENT 03</div>
+                <h3>Long-Term Warranty &amp; Maintenance</h3>
+                <p>Factory-direct spare parts supply and scheduled preventive maintenance supporting the entire lifecycle of your workplace.</p>
+              </div>
+            </div>
+
+            <div class="next-box">
+              <div class="next-item">
+                <div class="next-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div>
+                  <small>Immediately Following</small>
+                  <strong>Showroom Product Experience</strong>
+                  <p>We invite VGSE &amp; HUYNCHI to test ergonomics, materials and craftsmanship firsthand across our The City &amp; The Mia collections.</p>
+                </div>
+              </div>
+              <div class="next-item">
+                <div class="next-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                </div>
+                <div>
+                  <small>Special Invitation</small>
+                  <strong>Factory Tour - Dong Nai (30,000 m²)</strong>
+                  <p>We warmly welcome VGSE &amp; HUYNCHI to visit our 6 ISO-certified production clusters in An Phuoc Industrial Park at your convenience.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="closing-footer">
+              <div><strong>HCMC Head Office &amp; Showroom:</strong> 243 Ben Van Don, Vinh Hoi Ward, HCMC &nbsp;|&nbsp; <strong>Hotline:</strong> 1900 03 24</div>
+              <div class="closing-links">
+                <span>thecity.com.vn</span>
+                <span>themia.vn</span>
+                <span>rpb.com.vn</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: COMPLETED PROJECTS ==================== -->
+        <section class="slide slide-light" data-title="Selected Completed Projects" data-time="~1.5 min" data-notes="To further illustrate our real-world delivery record, since 2008 RPB has completed more than 10,000 projects nationwide across 5 core sectors. Within the multinational corporate and banking segments - which share the exact high standards of VGSE - we have delivered complete workspace solutions for Shinhan in Thu Thiem, Siemens Hanoi, Lacoste Vietnam, FPT Software, UOB, Sacombank Head Office, BIDV, OCB and VietinBank. Beyond corporate offices, we have supplied nearly 900 auditorium seats for the iconic Ho Guom Opera House, as well as landmark projects for VinUni, UNIS Hanoi, VAS, Citadines Marina Ha Long and leading international hospitals.">
+          <div class="top-bar"></div>
+          <div class="slide-header" style="margin-bottom:16px;">
+            <div class="header-left">
+              <div class="sec-num">08</div>
+              <div>
+                <div class="kicker">Proven Track Record</div>
+                <h2 class="slide-title">10,000+ Completed Projects Across Vietnam</h2>
+                <p class="slide-subtitle">Trusted by global FDI enterprises, leading financial institutions, international universities &amp; national landmarks</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="proj-stats">
+            <div class="ps-box">
+              <div class="ps-val">10,000+</div>
+              <div class="ps-txt">
+                <strong>Projects Delivered Since 2008</strong>
+                <span>Proven reliability across corporate &amp; public sectors</span>
+              </div>
+            </div>
+            <div class="ps-box">
+              <div class="ps-val">05 Sectors</div>
+              <div class="ps-txt">
+                <strong>One-Stop Interior Solutions</strong>
+                <span>Office · Cafe-Bar · Education · Auditorium · Public</span>
+              </div>
+            </div>
+            <div class="ps-box">
+              <div class="ps-val">1,500+</div>
+              <div class="ps-txt">
+                <strong>Seats per Large-Scale Project</strong>
+                <span>Multi-floor execution with dedicated QA-QC sign-off</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-grid">
+            <div class="proj-card">
+              <div class="proj-head">
+                <h3>Multinational (FDI) &amp; Leading Corporations</h3>
+                <span class="proj-badge">Grade-A Workplaces</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Shinhan - Thu Thiem Urban Area</span>
+                <span class="p-item">Siemens Hanoi</span>
+                <span class="p-item">Lacoste Vietnam</span>
+                <span class="p-item">FPT Software</span>
+                <span class="p-item">Sabeco</span>
+                <span class="p-item">Yeah1</span>
+                <span class="p-item">Shingi Vietnam</span>
+              </div>
+              <div class="proj-note">Turnkey workstations, executive offices, boardrooms, filing systems and modern lockers crafted to Grade-A corporate standards.</div>
+            </div>
+
+            <div class="proj-card teal">
+              <div class="proj-head">
+                <h3>Banking, Finance &amp; Multi-Branch Networks</h3>
+                <span class="proj-badge">Nationwide Rollouts</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">UOB Bank</span>
+                <span class="p-item">Sacombank Head Office</span>
+                <span class="p-item">OCB Bank</span>
+                <span class="p-item">BIDV</span>
+                <span class="p-item">VietinBank Binh Duong</span>
+                <span class="p-item">ACB Learning Hub</span>
+              </div>
+              <div class="proj-note">Delivering strict brand consistency, rapid multi-branch rollouts and dependable long-term maintenance support.</div>
+            </div>
+
+            <div class="proj-card teal">
+              <div class="proj-head">
+                <h3>National Landmarks, Healthcare &amp; Hospitality</h3>
+                <span class="proj-badge">Auditorium &amp; Public</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Ho Guom Opera House (~900 seats)</span>
+                <span class="p-item">Citadines Marina Ha Long</span>
+                <span class="p-item">Phuong Nam Hospital</span>
+                <span class="p-item">Thai Nguyen Int'l Hospital</span>
+              </div>
+              <div class="proj-note">Precision auditorium seating, public waiting zones, healthcare environments and resort hospitality furnishings.</div>
+            </div>
+
+            <div class="proj-card">
+              <div class="proj-head">
+                <h3>International Schools &amp; Universities</h3>
+                <span class="proj-badge">RPB Education</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">VinUni University</span>
+                <span class="p-item">UNIS Hanoi</span>
+                <span class="p-item">Vietnam Australia Int'l School (VAS)</span>
+                <span class="p-item">Vietnam National University</span>
+                <span class="p-item">Dong Nai Tech University</span>
+              </div>
+              <div class="proj-note">Ergonomic, certified-safe classroom, laboratory and lecture hall furniture designed for modern learning ecosystems.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rong Phuong Bac (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>09 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: THANK YOU ==================== -->
+        <section class="slide slide-thanks" data-title="Thank You" data-time="~30 sec" data-notes="Once again, on behalf of Rong Phuong Bac, thank you very much to our guests from VGSE and our partner HUYNCHI for visiting us today. We truly look forward to the opportunity to collaborate with HUYNCHI and VGSE on your upcoming project. Now, please allow us to guide you through our showroom to experience the products directly. Thank you!">
+          <canvas class="thanks-canvas" id="thanksCanvas" width="1280" height="720"></canvas>
+          <div class="thanks-top-accent"></div>
+          <div class="thanks-inner">
+            <div class="thanks-top">
+              <div class="rpb-logo on-dark">
+                <span class="rpb-logo-main">RPB</span>
+                <span class="rpb-logo-sub">Rong Phuong Bac</span>
+              </div>
+              <div class="partner-badges">
+                <span class="p-tag rpb">RONG PHUONG BAC</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">HUYNCHI</span>
+                <span class="p-sep">×</span>
+                <span class="p-tag">VGSE</span>
+              </div>
+            </div>
+
+            <div class="thanks-center">
+              <div class="thanks-eyebrow">Rong Phuong Bac · 01 December 2026</div>
+              <h1 class="thanks-title">THANK YOU</h1>
+              <div class="thanks-divider"></div>
+              <p class="thanks-desc">
+                Thank you to our esteemed guests from <strong>VGSE (Vietnam GS Enterprise)</strong> &amp; <strong>HUYNCHI</strong> for visiting <strong>Rong Phuong Bac</strong>.<br />
+                We look forward to partnering with you in crafting refined, precise and enduring workplaces.
+              </p>
+              <div class="thanks-slogans">
+                <span class="thanks-pill accent">CREATING SPACES - ELEVATING EXPERIENCES</span>
+                <span class="thanks-pill">MAKING FURNITURE FOR TOMORROW</span>
+              </div>
+            </div>
+
+            <div class="thanks-contact-bar">
+              <div class="tc-col">
+                <small>Ho Chi Minh Head Office &amp; Showroom</small>
+                <strong>243 Ben Van Don, Vinh Hoi Ward, Ho Chi Minh City</strong>
+              </div>
+              <div class="tc-col">
+                <small>Project Support Hotline</small>
+                <strong>1900 03 24</strong>
+              </div>
+              <div class="tc-col">
+                <small>Brand Websites</small>
+                <div class="tc-links">
+                  <span>thecity.com.vn</span>
+                  <span>themia.vn</span>
+                  <span>rpb.com.vn</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Speaker Notes Drawer -->
+    <div class="notes-drawer" id="notesDrawer">
+      <div class="notes-header">
+        <span class="notes-label">Speaker Notes</span>
+        <span class="notes-time" id="notesTime"></span>
+      </div>
+      <div class="notes-text" id="notesText"></div>
+    </div>
+
+    <!-- Bottom Control Bar -->
+    <div class="control-bar">
+      <div class="ctrl-left">
+        <div class="ctrl-brand"><b>RPB</b> × HUYNCHI × VGSE &nbsp;·&nbsp; 01 Dec 2026</div>
+      </div>
+
+      <div class="ctrl-center">
+        <button class="ctrl-btn" id="prevBtn" title="Previous Slide (←)">← Prev</button>
+        <div class="slide-counter" id="slideCounter">01 / 10</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+        </div>
+        <button class="ctrl-btn" id="nextBtn" title="Next Slide (→ or Space)">Next →</button>
+      </div>
+
+      <div class="ctrl-right">
+        <button class="ctrl-btn" id="presenterBtn" title="Open Synchronized Presenter Window for Laptop (Key P)">Presenter View (P)</button>
+        <button class="ctrl-btn" id="notesBtn" title="Toggle Speaker Notes (Key N)">Notes (N)</button>
+        <button class="ctrl-btn" id="gridBtn" title="Slide Overview Grid (Key G)">Overview (G)</button>
+        <button class="ctrl-btn" id="printBtn" title="Print or Save as PDF">Export PDF</button>
+        <button class="ctrl-btn" id="fsBtn" title="Clean Fullscreen for TV (Key F)">Fullscreen (F)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="ov-head">
+      <h2>Slide Overview (10 Slides) - RPB × HUYNCHI × VGSE</h2>
+      <button class="ctrl-btn" id="closeOverview">Close (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stageWrap = document.getElementById('stageWrap');
+      const deckViewport = document.getElementById('deckViewport');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      const notesTime = document.getElementById('notesTime');
+      const notesBtn = document.getElementById('notesBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const ovGrid = document.getElementById('ovGrid');
+
+      let current = 0;
+      let presenterWin = null;
+
+      // Scale 1280x720 viewport cleanly to fit container (always full 16:9, never cropped)
+      function fitDeck() {
+        const rect = stageWrap.getBoundingClientRect();
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const padX = isFs ? 0 : Math.min(36, rect.width * 0.04);
+        const padY = isFs ? 0 : Math.min(24, rect.height * 0.04);
+        const availW = Math.max(200, rect.width - padX);
+        const availH = Math.max(120, rect.height - padY);
+        const scale = Math.min(availW / 1280, availH / 720);
+        deckViewport.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+
+      window.addEventListener('resize', fitDeck);
+      document.addEventListener('fullscreenchange', () => setTimeout(fitDeck, 60));
+      document.addEventListener('webkitfullscreenchange', () => setTimeout(fitDeck, 60));
+      new ResizeObserver(fitDeck).observe(stageWrap);
+
+      function syncPresenter() {
+        if (!presenterWin || presenterWin.closed) return;
+        try {
+          if (typeof presenterWin.__updatePresenter === 'function') {
+            presenterWin.__updatePresenter(current);
+          }
+        } catch (err) {}
+      }
+
+      // Expose slide navigation for Presenter Window direct sync
+      window.__rpbGoTo = function (idx) { goTo(idx); };
+      window.__rpbSlidesData = slides.map((s, i) => ({
+        index: i,
+        num: String(i + 1).padStart(2, '0'),
+        title: s.dataset.title || ('Slide ' + (i + 1)),
+        time: s.dataset.time || '',
+        notes: s.dataset.notes || ''
+      }));
+
+      // Update active slide
+      function goTo(idx) {
+        const next = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'prev');
+          if (i === next) s.classList.add('active');
+          else if (i < next) s.classList.add('prev');
+        });
+        current = next;
+        const numStr = String(current + 1).padStart(2, '0');
+        const totStr = String(slides.length).padStart(2, '0');
+        slideCounter.textContent = `${numStr} / ${totStr}`;
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+        const activeSlide = slides[current];
+        notesText.textContent = activeSlide.dataset.notes || '';
+        notesTime.textContent = `Suggested pacing: ${activeSlide.dataset.time || ''}`;
+        updateOverviewHighlight();
+        syncPresenter();
+      }
+
+      // Build overview grid
+      slides.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'ov-card';
+        card.innerHTML = `
+          <div class="ov-num">${String(i + 1).padStart(2, '0')}</div>
+          <strong>${s.dataset.title || 'Slide ' + (i + 1)}</strong>
+          <span>Pacing: ${s.dataset.time || ''}</span>
+        `;
+        card.addEventListener('click', () => {
+          goTo(i);
+          overviewModal.classList.remove('open');
+        });
+        ovGrid.appendChild(card);
+      });
+
+      function updateOverviewHighlight() {
+        Array.from(ovGrid.children).forEach((el, i) => {
+          el.classList.toggle('current', i === current);
+        });
+      }
+
+      // Controls
+      document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+      // Presenter View (2nd synchronized window for Laptop - works 100% offline on file://)
+      function openPresenterView() {
+        if (presenterWin && !presenterWin.closed) {
+          presenterWin.focus();
+          syncPresenter();
+          return;
+        }
+        presenterWin = window.open('', 'RPB_PRESENTER_VIEW', 'width=980,height=680,menubar=no,toolbar=no,location=no,status=no');
+        if (!presenterWin) {
+          alert('Pop-up blocked by your browser. Please allow pop-ups for this file and click Presenter View (P) again.');
+          return;
+        }
+        const doc = presenterWin.document;
+        doc.open();
+        doc.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Presenter View - RPB × HUYNCHI × VGSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #0D171D;
+    color: #F3F4F6;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .top {
+    background: #13252F;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #D9381E, #F2380F, #F58220, #2B7592) 1;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { font-size: 14px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand b { color: #FF7844; }
+  .brand span { color: #75CBE8; }
+  .timer-box { display: flex; align-items: center; gap: 10px; }
+  .timer {
+    font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums;
+    color: #FFFFFF; background: rgba(255,255,255,0.08);
+    padding: 4px 14px; border-radius: 10px; min-width: 108px; text-align: center;
+  }
+  .btn {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+    color: #FFFFFF; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { background: rgba(43,117,146,0.4); border-color: #5BB5D3; }
+  .btn.primary { background: linear-gradient(135deg, #D9381E, #F58220); border-color: transparent; }
+  .main {
+    flex: 1; display: grid; grid-template-columns: 1.55fr 0.75fr;
+    gap: 20px; padding: 20px 24px; min-height: 0;
+  }
+  .notes-panel {
+    background: #142732; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; min-height: 0;
+  }
+  .np-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .slide-pill {
+    font-size: 13px; font-weight: 900; color: #FFFFFF;
+    background: linear-gradient(135deg, #D9381E, #EC5A1C);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .slide-name { font-size: 18px; font-weight: 800; color: #FFFFFF; margin-top: 8px; }
+  .slide-time { font-size: 12.5px; color: #7FD0EC; font-weight: 700; }
+  .notes-body {
+    flex: 1; overflow-y: auto; font-size: 22px; line-height: 1.72;
+    color: #FFFFFF; padding-right: 8px; font-weight: 500;
+  }
+  .side-panel { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .card {
+    background: #142732; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #7FD0EC; margin-bottom: 8px;
+  }
+  .next-title { font-size: 16px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px; line-height: 1.35; }
+  .next-sub { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.45; }
+  .jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .j-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: #E5E7EB; padding: 10px 8px; border-radius: 8px; font-size: 12px;
+    font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .j-btn.active { background: linear-gradient(135deg, #D9381E, #F58220); color: #FFF; border-color: transparent; }
+  .tip {
+    margin-top: auto; font-size: 12px; color: rgba(255,255,255,0.68);
+    line-height: 1.5; background: rgba(43,117,146,0.18);
+    border: 1px solid rgba(91,181,211,0.3); border-radius: 10px; padding: 12px 14px;
+  }
+  .tip strong { color: #7FD0EC; }
+  .bottom {
+    background: #101D25; border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-group { display: flex; align-items: center; gap: 12px; }
+  .nav-big { padding: 12px 24px; font-size: 15px; border-radius: 10px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><b>RPB</b> × HUYNCHI × <span>VGSE</span> - Presenter View</div>
+    <div class="timer-box">
+      <div class="timer" id="pTimer">00:00</div>
+      <button class="btn" id="tToggle">Start</button>
+      <button class="btn" id="tReset">Reset</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="notes-panel">
+      <div class="np-head">
+        <div>
+          <span class="slide-pill" id="pNum">SLIDE 01 / 10</span>
+          <div class="slide-name" id="pTitle"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slide-time" id="pTime"></span>
+          <button class="btn" id="fontDown" title="Decrease font size">A-</button>
+          <button class="btn" id="fontUp" title="Increase font size">A+</button>
+        </div>
+      </div>
+      <div class="notes-body" id="pNotes"></div>
+    </div>
+    <div class="side-panel">
+      <div class="card">
+        <div class="card-label">Up Next</div>
+        <div class="next-title" id="pNextTitle"></div>
+        <div class="next-sub" id="pNextSub"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Jump to Slide</div>
+        <div class="jump-grid" id="pJump"></div>
+      </div>
+      <div class="tip">
+        <strong>Clean TV Tip:</strong> Drag the main Slide window onto the TV screen and press <strong>F</strong> (Fullscreen). All toolbars and notes automatically hide on the TV while you control everything privately here.
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div style="font-size:12.5px;color:rgba(255,255,255,0.65);">Shortcuts: <b>← / → / Space</b> to sync slides directly to the TV</div>
+    <div class="nav-group">
+      <button class="btn nav-big" id="pPrev">← Previous</button>
+      <button class="btn primary nav-big" id="pNext">Next Slide →</button>
+    </div>
+  </div>
+</body>
+</html>`);
+        doc.close();
+
+        let pFontSize = 22;
+        let sec = 0, running = false, timerId = null;
+        const pTimer = doc.getElementById('pTimer');
+        const tToggle = doc.getElementById('tToggle');
+        const pNotes = doc.getElementById('pNotes');
+        const pJump = doc.getElementById('pJump');
+
+        const data = window.__rpbSlidesData;
+        data.forEach((s) => {
+          const b = doc.createElement('button');
+          b.className = 'j-btn';
+          b.textContent = 'Slide ' + s.num;
+          b.addEventListener('click', () => goTo(s.index));
+          pJump.appendChild(b);
+        });
+
+        function fmt(s) {
+          return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        }
+        tToggle.addEventListener('click', () => {
+          if (!running) {
+            running = true;
+            tToggle.textContent = 'Pause';
+            timerId = setInterval(() => { sec++; pTimer.textContent = fmt(sec); }, 1000);
+          } else {
+            running = false;
+            tToggle.textContent = 'Resume';
+            clearInterval(timerId);
+          }
+        });
+        doc.getElementById('tReset').addEventListener('click', () => {
+          running = false; clearInterval(timerId); sec = 0;
+          pTimer.textContent = '00:00'; tToggle.textContent = 'Start';
+        });
+        doc.getElementById('fontUp').addEventListener('click', () => {
+          pFontSize = Math.min(34, pFontSize + 2); pNotes.style.fontSize = pFontSize + 'px';
+        });
+        doc.getElementById('fontDown').addEventListener('click', () => {
+          pFontSize = Math.max(15, pFontSize - 2); pNotes.style.fontSize = pFontSize + 'px';
+        });
+        doc.getElementById('pPrev').addEventListener('click', () => goTo(current - 1));
+        doc.getElementById('pNext').addEventListener('click', () => goTo(current + 1));
+
+        presenterWin.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            e.preventDefault(); goTo(current + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault(); goTo(current - 1);
+          }
+        });
+
+        presenterWin.__updatePresenter = function (idx) {
+          const cur = data[idx];
+          const nxt = data[idx + 1];
+          doc.getElementById('pNum').textContent = `SLIDE ${cur.num} / ${String(data.length).padStart(2, '0')}`;
+          doc.getElementById('pTitle').textContent = cur.title;
+          doc.getElementById('pTime').textContent = `Pacing: ${cur.time}`;
+          pNotes.textContent = cur.notes;
+          if (nxt) {
+            doc.getElementById('pNextTitle').textContent = `Slide ${nxt.num}: ${nxt.title}`;
+            doc.getElementById('pNextSub').textContent = `Suggested pacing: ${nxt.time}`;
+          } else {
+            doc.getElementById('pNextTitle').textContent = 'End of Presentation';
+            doc.getElementById('pNextSub').textContent = 'Invite VGSE & HUYNCHI guests to begin the Showroom Product Tour!';
+          }
+          Array.from(pJump.children).forEach((el, i) => el.classList.toggle('active', i === idx));
+        };
+
+        presenterWin.__updatePresenter(current);
+      }
+
+      document.getElementById('presenterBtn').addEventListener('click', openPresenterView);
+
+      notesBtn.addEventListener('click', () => {
+        notesDrawer.classList.toggle('open');
+        notesBtn.classList.toggle('active', notesDrawer.classList.contains('open'));
+        setTimeout(fitDeck, 320);
+      });
+
+      document.getElementById('gridBtn').addEventListener('click', () => {
+        overviewModal.classList.toggle('open');
+      });
+      document.getElementById('closeOverview').addEventListener('click', () => {
+        overviewModal.classList.remove('open');
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key.toLowerCase() === 'n') {
+          notesBtn.click();
+        } else if (e.key.toLowerCase() === 'p') {
+          openPresenterView();
+        } else if (e.key.toLowerCase() === 'g') {
+          overviewModal.classList.toggle('open');
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+      // Luxury Architectural Silk Waves, Brass Arcs & Sunlit Showroom Light Canvas
+      function initAmbientCanvas(canvasId, accentShift) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = 1280, H = 720;
+        let t = accentShift * 1.9;
+
+        const motes = Array.from({ length: 24 }, (_, i) => ({
+          x: ((i * 197 + accentShift * 131) % W),
+          y: ((i * 113 + accentShift * 89) % H),
+          r: 1.5 + (i % 4) * 1.1,
+          speedY: 0.12 + (i % 4) * 0.06,
+          drift: (i % 5) * 0.35 + 0.4,
+          phase: i * 0.7,
+          tone: i % 3
+        }));
+
+        function drawSilkRibbon(baseY, amp, freq, speed, phase, colorStops, thickness) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, baseY);
+          for (let x = 0; x <= W; x += 24) {
+            const y = baseY
+              + Math.sin(x * freq + t * speed + phase) * amp
+              + Math.cos(x * freq * 0.55 - t * speed * 0.65 + phase) * (amp * 0.48);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, baseY + thickness);
+          for (let x = W; x >= 0; x -= 24) {
+            const y = baseY + thickness
+              + Math.sin(x * freq + t * speed + phase + 0.55) * (amp * 0.85)
+              + Math.cos(x * freq * 0.5 - t * speed * 0.6 + phase) * (amp * 0.4);
+            ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          const g = ctx.createLinearGradient(0, baseY - amp, W, baseY + thickness + amp);
+          colorStops.forEach(([stop, col]) => g.addColorStop(stop, col));
+          ctx.fillStyle = g;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function render() {
+          t += 0.008;
+          ctx.clearRect(0, 0, W, H);
+
+          // 1. Soft Sunlit Architectural Glows (Champagne Gold + Warm Terracotta + Airy GS Teal)
+          const glowGold = ctx.createRadialGradient(
+            accentShift === 1 ? 300 : 940, 150, 30,
+            accentShift === 1 ? 300 : 940, 150, 560
+          );
+          glowGold.addColorStop(0, 'rgba(218, 178, 118, 0.22)');
+          glowGold.addColorStop(0.5, 'rgba(236, 120, 62, 0.08)');
+          glowGold.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          ctx.fillStyle = glowGold;
+          ctx.fillRect(0, 0, W, H);
+
+          const glowTeal = ctx.createRadialGradient(
+            accentShift === 1 ? 1040 : 220, 580, 30,
+            accentShift === 1 ? 1040 : 220, 580, 520
+          );
+          glowTeal.addColorStop(0, 'rgba(43, 117, 146, 0.14)');
+          glowTeal.addColorStop(0.55, 'rgba(130, 190, 210, 0.06)');
+          glowTeal.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          ctx.fillStyle = glowTeal;
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Flowing Luxury Silk Ribbons (Champagne Gold, Soft Terracotta, Petrol Mist)
+          drawSilkRibbon(470, 34, 0.0032, 0.9, 0.4, [
+            [0, 'rgba(217, 56, 30, 0.05)'],
+            [0.45, 'rgba(204, 162, 102, 0.12)'],
+            [1, 'rgba(43, 117, 146, 0.08)']
+          ], 145);
+
+          drawSilkRibbon(240, 26, 0.0026, -0.75, 2.1, [
+            [0, 'rgba(43, 117, 146, 0.06)'],
+            [0.5, 'rgba(212, 173, 116, 0.10)'],
+            [1, 'rgba(236, 90, 28, 0.06)']
+          ], 110);
+
+          drawSilkRibbon(565, 22, 0.0040, 0.6, 4.2, [
+            [0, 'rgba(196, 157, 99, 0.09)'],
+            [0.6, 'rgba(255, 255, 255, 0.28)'],
+            [1, 'rgba(43, 117, 146, 0.09)']
+          ], 120);
+
+          // 3. Ultra-fine Architectural Brass Arcs (Luxury Interior Geometry)
+          ctx.save();
+          const cx = accentShift === 2 ? 640 : 980;
+          const cy = accentShift === 2 ? 360 : 350;
+          [210, 310, 420].forEach((rad, idx) => {
+            ctx.beginPath();
+            const start = t * (idx % 2 === 0 ? 0.18 : -0.14) + idx * 1.4;
+            ctx.arc(cx, cy, rad, start, start + Math.PI * 1.15);
+            ctx.strokeStyle = idx === 1
+              ? 'rgba(43, 117, 146, 0.16)'
+              : 'rgba(186, 146, 86, 0.22)';
+            ctx.lineWidth = idx === 0 ? 1.2 : 0.9;
+            ctx.stroke();
+          });
+          ctx.restore();
+
+          // 4. Fine Silk Highlight Curve Line
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 20) {
+            const y = 470 + Math.sin(x * 0.0032 + t * 0.9 + 0.4) * 34
+              + Math.cos(x * 0.00176 - t * 0.585 + 0.4) * 16;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = 'rgba(196, 154, 92, 0.28)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // 5. Floating Golden Showroom Sunbeam Motes
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            m.y -= m.speedY;
+            if (m.y < -10) m.y = H + 10;
+            const mx = m.x + Math.sin(t * m.drift + m.phase) * 18;
+            ctx.fillStyle = m.tone === 0
+              ? 'rgba(198, 156, 94, 0.42)'
+              : (m.tone === 1 ? 'rgba(232, 80, 28, 0.28)' : 'rgba(43, 117, 146, 0.30)');
+            ctx.beginPath();
+            ctx.arc(mx, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(render);
+        }
+        render();
+      }
+
+      initAmbientCanvas('heroCanvas', 0);
+      initAmbientCanvas('closingCanvas', 1);
+      initAmbientCanvas('thanksCanvas', 2);
+      goTo(0);
+      fitDeck();
+    })();
+  </script>
+</body>
+</html>

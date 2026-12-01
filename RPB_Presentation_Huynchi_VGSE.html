@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rồng Phương Bắc (RPB) — Chào Mừng VGSE &amp; HUYNCHI | 01.12.2026</title>
+  <title>Rồng Phương Bắc (RPB) - Chào Mừng VGSE &amp; HUYNCHI | 01.12.2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet" />
@@ -78,7 +78,7 @@
       padding: 18px 24px 12px;
     }
 
-    /* Fixed 16:9 Logical Canvas (1280 x 720) scaled proportionally — immune to flex shrink */
+    /* Fixed 16:9 Logical Canvas (1280 x 720) scaled proportionally - immune to flex shrink */
     .deck-viewport {
       position: absolute;
       top: 50%;
@@ -1417,6 +1417,122 @@
       color: #FFFFFF;
     }
 
+    /* ================= SLIDE 9 (NEW): COMPLETED PROJECTS ================= */
+    .proj-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .ps-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 14px rgba(22, 34, 41, 0.04);
+    }
+    .ps-val {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--rpb-red);
+      white-space: nowrap;
+    }
+    .ps-box:nth-child(2) .ps-val { color: var(--gs-teal-dark); }
+    .ps-txt strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .ps-txt span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-top: 1px;
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+    .proj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--rpb-orange);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(22, 34, 41, 0.045);
+    }
+    .proj-card.teal {
+      border-top-color: var(--gs-teal);
+    }
+    .proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .proj-head h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .proj-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rpb-soft);
+      color: var(--rpb-red);
+      border: 1px solid var(--rpb-soft-border);
+      white-space: nowrap;
+    }
+    .proj-card.teal .proj-badge {
+      background: var(--gs-soft);
+      color: var(--gs-teal-dark);
+      border-color: var(--gs-soft-border);
+    }
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: auto;
+    }
+    .p-item {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-900);
+      background: #F6F5F3;
+      border: 1px solid #E5E7EB;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+    .p-item.star {
+      background: var(--grad-rpb);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .proj-card.teal .p-item.star {
+      background: var(--grad-gs);
+    }
+    .proj-note {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+
     /* ================= SLIDE 9: THANK YOU ================= */
     .slide-thanks {
       background: var(--grad-dark);
@@ -1910,6 +2026,286 @@
     .kpi-val { font-size: 32px; }
     .ft-metric .big { font-size: 25px; }
 
+    /* ================= LUXURY ARCHITECTURAL BRIGHT THEME (INTERIOR SHOWROOM) ================= */
+    .app-shell {
+      background:
+        radial-gradient(circle at 14% 8%, rgba(236, 90, 28, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 92%, rgba(43, 117, 146, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #F5F1EA 0%, #E7E0D5 100%);
+    }
+    .deck-viewport {
+      box-shadow: 0 24px 70px rgba(38, 30, 22, 0.16), 0 0 0 1px rgba(184, 146, 90, 0.28);
+      background: #FCFBF8;
+    }
+    .slide-light {
+      background: linear-gradient(155deg, #FDFCF9 0%, #F7F3EC 65%, #F2F6F8 100%);
+    }
+
+    /* Bright Luxury Hero, Closing & Thank You Slides */
+    .slide-hero,
+    .slide-closing,
+    .slide-thanks {
+      background: linear-gradient(140deg, #FEFDFB 0%, #F7F1E7 52%, #EFF5F8 100%);
+      color: #182229;
+    }
+    .rpb-logo.on-dark .rpb-logo-sub { color: #5C6772; }
+    .partner-badges {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(184, 146, 90, 0.34);
+      box-shadow: 0 8px 24px rgba(35, 28, 20, 0.06);
+    }
+    .partner-badges .p-tag:nth-child(1) { color: #D9381E; }
+    .partner-badges .p-tag:nth-child(3) { color: #F2380F; }
+    .partner-badges .p-tag:nth-child(5) { color: #1C5F7A; }
+    .partner-badges .p-sep { color: #C2A06B; font-weight: 700; }
+
+    .hero-stripe {
+      background: linear-gradient(180deg, #D9381E 0%, #EC5A1C 58%, #C69B5B 82%, #2B7592 100%);
+      box-shadow: 0 14px 32px rgba(217, 56, 30, 0.22);
+    }
+    .hero-date-pill, .thanks-eyebrow {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(217, 56, 30, 0.28);
+      color: #C43318;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.05);
+    }
+    .hero-title { color: #162028; }
+    .hero-title .accent {
+      background: linear-gradient(90deg, #C92A18 0%, #EC5A1C 58%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { color: #4A5763; }
+    .hero-desc strong { color: #162028; }
+    .hero-slogan-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #DFD4C3;
+      color: #5A4B38;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.04);
+    }
+    .hero-right-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.30);
+      box-shadow: 0 20px 50px rgba(36, 28, 20, 0.08);
+    }
+    .hero-right-card::before { background: var(--grad-cobrand); }
+    .hrc-label { color: #B07C3A; }
+    .hrc-item { border-bottom: 1px solid rgba(184, 146, 90, 0.18); }
+    .hrc-num { color: #D9381E; }
+    .hrc-item:nth-child(even) .hrc-num { color: #2B7592; }
+    .hrc-text strong { color: #162028; }
+    .hrc-text span { color: #5C6874; }
+    .hero-bottom {
+      border-top: 1px solid rgba(184, 146, 90, 0.28);
+      color: #5C6772;
+    }
+    .hero-bottom strong { color: #162028; }
+
+    /* Luminous Luxury Panels (replacing heavy dark boxes on Slides 2, 3, 4, 6, 7) */
+    .core-values-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7F2E9 55%, #EEF6F9 100%);
+      border: 1px solid #E4DACB;
+      color: #182229;
+      box-shadow: 0 8px 24px rgba(35, 28, 20, 0.04);
+    }
+    .cv-title { color: #B07C3A; }
+    .cv-tag {
+      background: #FFFFFF;
+      border: 1px solid #E2D9CB;
+      color: #22303A;
+    }
+
+    .usp-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F3EB 55%, #EFF6F9 100%);
+      border: 1px solid #E3D9C9;
+      color: #182229;
+      box-shadow: 0 10px 28px rgba(35, 28, 20, 0.05);
+    }
+    .usp-left h4 { color: #C92A18; }
+    .usp-left p { color: #162028; }
+    .usp-item { color: #23303B; }
+    .usp-check { color: #FFFFFF; }
+
+    .iso-card {
+      background: #FFFFFF;
+      border: 1px solid #E4DACB;
+      color: #182229;
+      box-shadow: 0 8px 22px rgba(35, 28, 20, 0.045);
+    }
+    .iso-seal {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-orange);
+    }
+    .iso-seal span { color: var(--rpb-red); }
+    .iso-seal small { color: #7C2D12; }
+    .iso-info strong { color: #162028; }
+    .iso-info span { color: #5A6773; }
+    .iso-row .iso-card:nth-child(2) .iso-seal {
+      background: var(--gs-soft);
+      border-color: var(--gs-teal);
+    }
+    .iso-row .iso-card:nth-child(2) .iso-seal span { color: var(--gs-teal-dark); }
+    .iso-row .iso-card:nth-child(2) .iso-seal small { color: var(--gs-teal); }
+
+    .qa-wrap {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8F3EB 55%, #EFF6F9 100%);
+      border: 1px solid #E3D9C9;
+      color: #182229;
+      box-shadow: 0 12px 30px rgba(35, 28, 20, 0.05);
+    }
+    .qa-title-row h3 { color: #162028; }
+    .qa-title-row span {
+      color: var(--gs-teal-dark);
+      background: var(--gs-soft);
+      border-color: var(--gs-soft-border);
+    }
+    .qa-step {
+      background: #FFFFFF;
+      border: 1px solid #E8DFD2;
+      box-shadow: 0 4px 14px rgba(35, 28, 20, 0.035);
+    }
+    .qa-num { color: var(--rpb-red); }
+    .qa-steps .qa-step:nth-child(even) .qa-num { color: var(--gs-teal); }
+    .qa-step h4 { color: #162028; }
+    .qa-step p { color: #54626E; }
+
+    .edu-strip {
+      background: linear-gradient(90deg, #FFFFFF 0%, #F7F2E9 45%, #EEF6F9 100%);
+      border: 1px solid #E0D8CA;
+      color: #182229;
+      box-shadow: 0 6px 18px rgba(35, 28, 20, 0.04);
+    }
+    .edu-badge {
+      background: var(--rpb-soft);
+      border-color: var(--rpb-soft-border);
+      color: var(--rpb-red);
+    }
+    .edu-left p { color: #4A5763; }
+    .edu-left strong { color: #162028; }
+    .edu-link { color: var(--gs-teal-dark); }
+
+    /* Slide 8: Bright Luxury Commitments */
+    .closing-head .kicker { color: #C92A18 !important; }
+    .closing-title { color: #162028; }
+    .closing-title span {
+      background: linear-gradient(90deg, #D9381E 0%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .commit-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.30);
+      box-shadow: 0 12px 30px rgba(35, 28, 20, 0.06);
+    }
+    .commit-num { color: #D9381E; }
+    .commit-grid .commit-card:nth-child(2) { border-color: rgba(43, 117, 146, 0.32); }
+    .commit-grid .commit-card:nth-child(2) .commit-num { color: #2B7592; }
+    .commit-card h3 { color: #162028; }
+    .commit-card p { color: #4D5B67; }
+    .next-box .next-item { color: #FFFFFF; }
+    .closing-footer {
+      border-top: 1px solid rgba(184, 146, 90, 0.28);
+      color: #5C6772;
+    }
+    .closing-footer strong { color: #162028; }
+    .closing-links span {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #DFD5C6;
+      color: #1B2832;
+    }
+
+    /* Slide 10: Bright Luxury Thank You Finale */
+    .thanks-title {
+      background: linear-gradient(90deg, #1B262E 0%, #C92A18 48%, #2B7592 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thanks-desc { color: #465460; }
+    .thanks-desc strong { color: #162028; }
+    .thanks-pill:not(.accent) {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: var(--gs-soft-border);
+      color: var(--gs-teal-dark);
+      box-shadow: 0 6px 18px rgba(35, 28, 20, 0.05);
+    }
+    .thanks-contact-bar {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(184, 146, 90, 0.32);
+      box-shadow: 0 14px 36px rgba(35, 28, 20, 0.07);
+    }
+    .tc-col small { color: #D9381E; }
+    .tc-col:nth-child(2) small, .tc-col:nth-child(3) small { color: #2B7592; }
+    .tc-col strong { color: #162028; }
+    .tc-links span {
+      background: #F6F2EB;
+      border: 1px solid #E3D9CA;
+      color: #18242C;
+    }
+
+    /* Light Luxury Control Bar & Notes Drawer */
+    .control-bar {
+      background: rgba(252, 250, 246, 0.95);
+      border-top: 1px solid #E2D9CB;
+      color: #243039;
+    }
+    .ctrl-brand { color: #55616D; }
+    .ctrl-brand b { color: #D9381E; }
+    .ctrl-btn {
+      background: #FFFFFF;
+      border: 1px solid #DFD6C7;
+      color: #1D2830;
+    }
+    .ctrl-btn:hover {
+      background: var(--gs-soft);
+      border-color: var(--gs-teal);
+      color: var(--gs-teal-dark);
+    }
+    .ctrl-btn.active { color: #FFFFFF; }
+    .slide-counter { color: #182229; }
+    .progress-track { background: #E4DDD2; }
+    .notes-drawer {
+      background: #FBF8F3;
+      border-top: 2px solid #D9381E;
+      color: #1E2830;
+    }
+    .notes-label { color: #C92A18; }
+    .notes-time { color: #2B7592; }
+    .notes-text { color: #1A242B; }
+    .overview-modal {
+      background: rgba(246, 242, 235, 0.96);
+    }
+    .ov-head { color: #162028; }
+    .ov-card {
+      background: #FFFFFF;
+      border: 2px solid #E3DACB;
+      color: #162028;
+      box-shadow: 0 8px 22px rgba(35, 28, 20, 0.05);
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--rpb-orange);
+      background: #FFF9F5;
+    }
+    .ov-num { color: var(--rpb-red); }
+    .ov-card span { color: #5C6874; }
+
+    /* Typography polish: clean 1.5 line-height across slides with balanced spacing */
+    .slide-light { padding: 38px 56px 30px; }
+    .loc-list { gap: 8px; }
+    .loc-row { padding: 8px 12px; }
+    .f-card { padding: 19px 24px; }
+    .proj-card { padding: 15px 18px; }
+    .hero-desc, .slide-subtitle, .kpi-sub, .loc-info span,
+    .step-card p, .f-meta p, .iso-info span, .clusters-note,
+    .cap-desc, .tech-card p, .ft-metric span, .qa-step p,
+    .brand-lead, .edu-left p, .commit-card p, .next-item p,
+    .proj-note, .thanks-desc, .hrc-text span, .ps-txt span,
+    .notes-text {
+      line-height: 1.5 !important;
+    }
+    .slide-title, .closing-title { line-height: 1.3; }
+    .hero-title { line-height: 1.24; }
+    .step-card h3, .tech-card h4, .qa-step h4, .commit-card h3, .usp-left p { line-height: 1.4; }
+
     /* Clean TV Fullscreen Mode: hide toolbar & speaker notes completely */
     :fullscreen .control-bar,
     :fullscreen .notes-drawer,
@@ -1974,7 +2370,7 @@
       <div class="deck-viewport" id="deckViewport">
 
         <!-- ==================== SLIDE 1: WELCOME ==================== -->
-        <section class="slide slide-hero active" data-title="Chào mừng VGSE & HUYNCHI" data-time="~1 phút" data-notes="Dạ em xin kính chào Quý anh/chị đại diện Chủ đầu tư VGSE cùng đội ngũ đối tác HUYNCHI ạ. Rất vinh dự cho Rồng Phương Bắc (RPB) hôm nay được đón tiếp đoàn đến thăm trực tiếp showroom của bên em. Trong khoảng 10–12 phút tới, em xin phép giới thiệu ngắn gọn về năng lực sản xuất nội bộ chuẩn ISO và hệ giải pháp nội thất văn phòng của RPB — với vai trò là hậu phương sản xuất đồng hành cùng HUYNCHI để mang đến không gian làm việc chỉn chu, đúng chuẩn và đúng tiến độ cho VGSE. Trước hết, em xin mời anh/chị xem nhanh một đoạn video ngắn về Rồng Phương Bắc ạ.">
+        <section class="slide slide-hero active" data-title="Chào mừng VGSE & HUYNCHI" data-time="~1 phút" data-notes="Dạ em xin kính chào Quý anh/chị đại diện Chủ đầu tư VGSE cùng đội ngũ đối tác HUYNCHI ạ. Rất vinh dự cho Rồng Phương Bắc (RPB) hôm nay được đón tiếp đoàn đến thăm trực tiếp showroom của bên em. Trong khoảng 10-12 phút tới, em xin phép giới thiệu ngắn gọn về năng lực sản xuất nội bộ chuẩn ISO và hệ giải pháp nội thất văn phòng của RPB - với vai trò là hậu phương sản xuất đồng hành cùng HUYNCHI để mang đến không gian làm việc chỉn chu, đúng chuẩn và đúng tiến độ cho VGSE. Trước hết, em xin mời anh/chị xem nhanh một đoạn video ngắn về Rồng Phương Bắc ạ.">
           <canvas class="hero-canvas" id="heroCanvas" width="1280" height="720"></canvas>
           <div class="hero-stripe"></div>
           <div class="hero-inner">
@@ -2003,7 +2399,7 @@
                   <span class="accent">VGSE &amp; HUYNCHI</span>
                 </h1>
                 <p class="hero-desc">
-                  Chuyến thăm &amp; tìm hiểu <strong>Năng lực sản xuất chuẩn ISO</strong> cùng <strong>Giải pháp nội thất văn phòng đồng bộ</strong> — hậu phương sản xuất tin cậy đồng hành cùng HUYNCHI hiện thực hóa không gian làm việc cho VGSE.
+                  Chuyến thăm &amp; tìm hiểu <strong>Năng lực sản xuất chuẩn ISO</strong> cùng <strong>Giải pháp nội thất văn phòng đồng bộ</strong> - hậu phương sản xuất tin cậy đồng hành cùng HUYNCHI hiện thực hóa không gian làm việc cho VGSE.
                 </p>
                 <div class="hero-cta-row">
                   <a class="hero-video-btn" href="https://www.youtube.com/watch?v=Ymxc3OdCP-s" target="_blank" rel="noopener">
@@ -2020,7 +2416,7 @@
                   <div class="hrc-num">01</div>
                   <div class="hrc-text">
                     <strong>Nền tảng &amp; Mạng lưới RPB</strong>
-                    <span>Gần 20 năm đồng hành, 5 VP–Showroom Việt Nam &amp; Campuchia</span>
+                    <span>Gần 20 năm đồng hành, 5 VP-Showroom Việt Nam &amp; Campuchia</span>
                   </div>
                 </div>
                 <div class="hrc-item">
@@ -2034,21 +2430,21 @@
                   <div class="hrc-num">03</div>
                   <div class="hrc-text">
                     <strong>Đáp ứng Tiến độ gấp &amp; QA-QC 4 lớp</strong>
-                    <span>Trình mẫu nhanh, quy mô 1.000–1.500 chỗ ngồi, thi công đa tầng</span>
+                    <span>Trình mẫu nhanh, quy mô 1.000-1.500 chỗ ngồi, thi công đa tầng</span>
                   </div>
                 </div>
                 <div class="hrc-item">
                   <div class="hrc-num">04</div>
                   <div class="hrc-text">
                     <strong>Giải pháp Workplace &amp; Showroom Tour</strong>
-                    <span>Hệ sinh thái The City – The Mia &amp; trải nghiệm sản phẩm thực tế</span>
+                    <span>Hệ sinh thái The City - The Mia &amp; trải nghiệm sản phẩm thực tế</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="hero-bottom">
-              <div><strong>KIẾN TẠO KHÔNG GIAN – NÂNG TẦM TRẢI NGHIỆM</strong> &nbsp;·&nbsp; Tư duy thiết kế &amp; Sản xuất chính xác</div>
+              <div><strong>KIẾN TẠO KHÔNG GIAN - NÂNG TẦM TRẢI NGHIỆM</strong> &nbsp;·&nbsp; Tư duy thiết kế &amp; Sản xuất chính xác</div>
               <div>243 Bến Vân Đồn, P. Vĩnh Hội, TP.HCM &nbsp;|&nbsp; Hotline: <strong>1900 03 24</strong></div>
             </div>
           </div>
@@ -2062,8 +2458,8 @@
               <div class="sec-num">01</div>
               <div>
                 <div class="kicker">Tổng quan thương hiệu</div>
-                <h2 class="slide-title">Rồng Phương Bắc — Nền Tảng Uy Tín Gần 20 Năm</h2>
-                <p class="slide-subtitle">Kết hợp tư duy thiết kế &amp; sản xuất chính xác — đồng hành cùng đối tác từ ý tưởng đến hoàn thiện</p>
+                <h2 class="slide-title">Rồng Phương Bắc - Nền Tảng Uy Tín Gần 20 Năm</h2>
+                <p class="slide-subtitle">Kết hợp tư duy thiết kế &amp; sản xuất chính xác - đồng hành cùng đối tác từ ý tưởng đến hoàn thiện</p>
               </div>
             </div>
             <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -2085,17 +2481,17 @@
                 <div class="kpi-card">
                   <div class="kpi-val">05</div>
                   <div class="kpi-label">Văn phòng &amp; Showroom</div>
-                  <div class="kpi-sub">Phủ sóng Bắc – Trung – Nam &amp; Campuchia, chủ động hỗ trợ hậu mãi lâu dài</div>
+                  <div class="kpi-sub">Phủ sóng Bắc - Trung - Nam &amp; Campuchia, chủ động hỗ trợ hậu mãi lâu dài</div>
                 </div>
                 <div class="kpi-card">
                   <div class="kpi-val">03</div>
                   <div class="kpi-label">Hệ sinh thái thương hiệu</div>
-                  <div class="kpi-sub">The City · The Mia · RPB Education - Public — linh hoạt mọi phân khúc ngân sách</div>
+                  <div class="kpi-sub">The City · The Mia · RPB Education - Public - linh hoạt mọi phân khúc ngân sách</div>
                 </div>
               </div>
 
               <div class="core-values-box" style="margin-top:auto;">
-                <div class="cv-title">6 Giá trị cốt lõi — Kim chỉ nam hợp tác</div>
+                <div class="cv-title">6 Giá trị cốt lõi - Kim chỉ nam hợp tác</div>
                 <div class="cv-tags">
                   <span class="cv-tag">Luôn lắng nghe khách hàng</span>
                   <span class="cv-tag">Tôn trọng giá trị tập thể</span>
@@ -2131,7 +2527,7 @@
                   <div class="loc-pin">ĐN</div>
                   <div class="loc-info">
                     <strong>VPĐD &amp; Showroom Đà Nẵng</strong>
-                    <span>Tầng 3, Tòa nhà Danabook, 76–78 Bạch Đằng, Hải Châu, Đà Nẵng</span>
+                    <span>Tầng 3, Tòa nhà Danabook, 76-78 Bạch Đằng, Hải Châu, Đà Nẵng</span>
                   </div>
                 </div>
                 <div class="loc-row">
@@ -2154,7 +2550,7 @@
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>02 / 09</div>
+            <div>02 / 10</div>
           </div>
         </section>
 
@@ -2166,7 +2562,7 @@
               <div class="sec-num">02</div>
               <div>
                 <div class="kicker">Dịch vụ cốt lõi &amp; Lợi thế cạnh tranh</div>
-                <h2 class="slide-title">Làm Chủ Toàn Chuỗi 4 Bước — Một Đầu Mối Trọn Gói</h2>
+                <h2 class="slide-title">Làm Chủ Toàn Chuỗi 4 Bước - Một Đầu Mối Trọn Gói</h2>
                 <p class="slide-subtitle">Hậu phương sản xuất nội bộ đồng hành cùng HUYNCHI, giúp Chủ đầu tư kiểm soát trọn chất lượng &amp; tiến độ</p>
               </div>
             </div>
@@ -2218,7 +2614,7 @@
                 </div>
               </div>
               <h3>Hoàn thiện Lắp đặt &amp; Hậu mãi Trọn gói</h3>
-              <p>Đội ngũ thi công chuyên nghiệp, kiểm định nghiệm thu chặt chẽ và dịch vụ bảo hành – bảo trì định kỳ suốt quá trình vận hành.</p>
+              <p>Đội ngũ thi công chuyên nghiệp, kiểm định nghiệm thu chặt chẽ và dịch vụ bảo hành - bảo trì định kỳ suốt quá trình vận hành.</p>
               <div class="step-tag">Chủ động linh kiện &amp; bảo trì lâu dài</div>
             </div>
           </div>
@@ -2238,12 +2634,12 @@
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>03 / 09</div>
+            <div>03 / 10</div>
           </div>
         </section>
 
         <!-- ==================== SLIDE 4: NHÀ MÁY CHUẨN ISO ==================== -->
-        <section class="slide slide-light" data-title="Hệ thống 2 nhà máy chuẩn ISO" data-time="~1,5 phút" data-notes="Toàn bộ lời cam kết về chất lượng của RPB được bảo chứng bằng năng lực thực tế tại 2 nhà máy với tổng diện tích 34.000 m² — trong đó trọng điểm phía Nam là nhà máy 30.000 m² tại KCN An Phước, Đồng Nai, rất thuận tiện cho các dự án tại TP.HCM. Thay vì chỉ lắp ráp đơn thuần, nhà máy của bên em tổ chức thành 6 phân khu với 23 phân xưởng chuyên biệt, làm chủ từ cơ khí, sơn tĩnh điện cho đến xưởng bàn, ghế, sofa và kho vận. Đặc biệt, hệ thống vận hành của RPB đạt đồng thời ISO 9001:2015 về quản lý chất lượng và ISO 14001:2015 về quản lý môi trường — đáp ứng chặt chẽ các tiêu chuẩn kiểm duyệt của các tập đoàn quốc tế ạ.">
+        <section class="slide slide-light" data-title="Hệ thống 2 nhà máy chuẩn ISO" data-time="~1,5 phút" data-notes="Toàn bộ lời cam kết về chất lượng của RPB được bảo chứng bằng năng lực thực tế tại 2 nhà máy với tổng diện tích 34.000 m² - trong đó trọng điểm phía Nam là nhà máy 30.000 m² tại KCN An Phước, Đồng Nai, rất thuận tiện cho các dự án tại TP.HCM. Thay vì chỉ lắp ráp đơn thuần, nhà máy của bên em tổ chức thành 6 phân khu với 23 phân xưởng chuyên biệt, làm chủ từ cơ khí, sơn tĩnh điện cho đến xưởng bàn, ghế, sofa và kho vận. Đặc biệt, hệ thống vận hành của RPB đạt đồng thời ISO 9001:2015 về quản lý chất lượng và ISO 14001:2015 về quản lý môi trường - đáp ứng chặt chẽ các tiêu chuẩn kiểm duyệt của các tập đoàn quốc tế ạ.">
           <div class="top-bar"></div>
           <div class="slide-header">
             <div class="header-left">
@@ -2251,7 +2647,7 @@
               <div>
                 <div class="kicker">Năng lực hạ tầng sản xuất</div>
                 <h2 class="slide-title">Hệ Thống 2 Nhà Máy 34.000 m² Đạt Chuẩn ISO Quốc Tế</h2>
-                <p class="slide-subtitle">Khép kín từ cơ khí, sơn, gỗ đến hoàn thiện ghế &amp; sofa — kiểm soát tiêu chuẩn quốc tế tại từng phân xưởng</p>
+                <p class="slide-subtitle">Khép kín từ cơ khí, sơn, gỗ đến hoàn thiện ghế &amp; sofa - kiểm soát tiêu chuẩn quốc tế tại từng phân xưởng</p>
               </div>
             </div>
             <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -2262,7 +2658,7 @@
               <div class="f-card main">
                 <div class="f-meta">
                   <h3>NHÀ MÁY ĐỒNG NAI (TRỌNG ĐIỂM PHÍA NAM)</h3>
-                  <p>Lô H6–H8, Đường số 6, KCN An Phước, Long Thành, Tỉnh Đồng Nai<br /><em>Vị trí chiến lược, kết nối trực tiếp TP.HCM &amp; khu vực phía Nam</em></p>
+                  <p>Lô H6-H8, Đường số 6, KCN An Phước, Long Thành, Tỉnh Đồng Nai<br /><em>Vị trí chiến lược, kết nối trực tiếp TP.HCM &amp; khu vực phía Nam</em></p>
                 </div>
                 <div class="f-area">30.000 m²</div>
               </div>
@@ -2293,7 +2689,7 @@
                   </div>
                   <div class="iso-info">
                     <strong>ISO 14001:2015</strong>
-                    <span>Hệ thống Quản lý Môi trường — đáp ứng tiêu chuẩn phát triển bền vững &amp; ESG.</span>
+                    <span>Hệ thống Quản lý Môi trường - đáp ứng tiêu chuẩn phát triển bền vững &amp; ESG.</span>
                   </div>
                 </div>
               </div>
@@ -2309,42 +2705,42 @@
                   <div class="c-num">01</div>
                   <div class="c-txt">
                     <strong>Xưởng Bàn</strong>
-                    <span>Desking Factory — Gỗ &amp; mặt bàn</span>
+                    <span>Desking Factory - Gỗ &amp; mặt bàn</span>
                   </div>
                 </div>
                 <div class="cluster-box">
                   <div class="c-num">02</div>
                   <div class="c-txt">
                     <strong>Xưởng Ghế</strong>
-                    <span>Chair Factory — Công thái học &amp; dự án</span>
+                    <span>Chair Factory - Công thái học &amp; dự án</span>
                   </div>
                 </div>
                 <div class="cluster-box">
                   <div class="c-num">03</div>
                   <div class="c-txt">
                     <strong>Xưởng Sofa</strong>
-                    <span>Sofa Factory — Lounge &amp; khu tiếp khách</span>
+                    <span>Sofa Factory - Lounge &amp; khu tiếp khách</span>
                   </div>
                 </div>
                 <div class="cluster-box">
                   <div class="c-num">04</div>
                   <div class="c-txt">
                     <strong>Xưởng Cơ Khí</strong>
-                    <span>Mechanic Factory — Khung thép, CNC, hàn</span>
+                    <span>Mechanic Factory - Khung thép, CNC, hàn</span>
                   </div>
                 </div>
                 <div class="cluster-box">
                   <div class="c-num">05</div>
                   <div class="c-txt">
                     <strong>Xưởng Sơn</strong>
-                    <span>Paint Factory — Sơn tĩnh điện chuẩn màu</span>
+                    <span>Paint Factory - Sơn tĩnh điện chuẩn màu</span>
                   </div>
                 </div>
                 <div class="cluster-box">
                   <div class="c-num">06</div>
                   <div class="c-txt">
                     <strong>Hệ thống Kho</strong>
-                    <span>Warehouse — Lưu trữ vật tư &amp; giao vận</span>
+                    <span>Warehouse - Lưu trữ vật tư &amp; giao vận</span>
                   </div>
                 </div>
               </div>
@@ -2356,7 +2752,7 @@
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>04 / 09</div>
+            <div>04 / 10</div>
           </div>
         </section>
 
@@ -2435,7 +2831,7 @@
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>05 / 09</div>
+            <div>05 / 10</div>
           </div>
         </section>
 
@@ -2447,7 +2843,7 @@
               <div class="sec-num">05</div>
               <div>
                 <div class="kicker">Năng lực triển khai thực chiến</div>
-                <h2 class="slide-title">Sẵn Sàng Cho Dự Án Quy Mô Lớn — Tiến Độ Gấp</h2>
+                <h2 class="slide-title">Sẵn Sàng Cho Dự Án Quy Mô Lớn - Tiến Độ Gấp</h2>
                 <p class="slide-subtitle">Vận hành bằng quy trình kiểm soát 4 lớp kỷ luật: Đúng thiết kế 3D · Đúng chất lượng mẫu duyệt · Đúng hẹn bàn giao</p>
               </div>
             </div>
@@ -2456,7 +2852,7 @@
 
           <div class="ft-metrics">
             <div class="ft-metric">
-              <div class="big">1.000 – 1.500</div>
+              <div class="big">1.000 - 1.500</div>
               <strong>Quy mô chỗ ngồi triển khai đồng loạt</strong>
               <span>Kinh nghiệm tổ chức sản xuất và bàn giao trọn gói cho các tổ hợp văn phòng quy mô lớn.</span>
             </div>
@@ -2503,12 +2899,12 @@
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>06 / 09</div>
+            <div>06 / 10</div>
           </div>
         </section>
 
         <!-- ==================== SLIDE 7: HỆ SINH THÁI THƯƠNG HIỆU ==================== -->
-        <section class="slide slide-light" data-title="Giải pháp Nội thất Văn phòng" data-time="~1,5 phút" data-notes="Về sản phẩm, thay vì ép mọi khu vực vào một mức giá cố định, RPB phát triển hệ sinh thái thương hiệu rõ ràng để VGSE và HUYNCHI dễ dàng tối ưu tổng mức đầu tư. Trọng tâm hàng đầu cho các không gian văn phòng cao cấp là The City — nổi bật với độ hoàn thiện tinh tế, công thái học và giải pháp đồng bộ từ bàn ghế làm việc, quản lý dây cáp, vách ngăn, phòng họp, khu lãnh đạo cho tới khu pantry, cafe-bar. Song song đó, The Mia là phương án tối ưu ngân sách rất hiệu quả cho các khu chức năng tiêu chuẩn hoặc mở rộng về sau — tất cả đều sản xuất đồng bộ tại cùng một hệ thống nhà máy RPB. Ngoài ra, bên em còn có mảng Education – Public cho hội trường và không gian công cộng nếu quý tập đoàn có nhu cầu mở rộng trong các dự án khu đô thị tương lai ạ.">
+        <section class="slide slide-light" data-title="Giải pháp Nội thất Văn phòng" data-time="~1,5 phút" data-notes="Về sản phẩm, thay vì ép mọi khu vực vào một mức giá cố định, RPB phát triển hệ sinh thái thương hiệu rõ ràng để VGSE và HUYNCHI dễ dàng tối ưu tổng mức đầu tư. Trọng tâm hàng đầu cho các không gian văn phòng cao cấp là The City - nổi bật với độ hoàn thiện tinh tế, công thái học và giải pháp đồng bộ từ bàn ghế làm việc, quản lý dây cáp, vách ngăn, phòng họp, khu lãnh đạo cho tới khu pantry, cafe-bar. Song song đó, The Mia là phương án tối ưu ngân sách rất hiệu quả cho các khu chức năng tiêu chuẩn hoặc mở rộng về sau - tất cả đều sản xuất đồng bộ tại cùng một hệ thống nhà máy RPB. Ngoài ra, bên em còn có mảng Education - Public cho hội trường và không gian công cộng nếu quý tập đoàn có nhu cầu mở rộng trong các dự án khu đô thị tương lai ạ.">
           <div class="top-bar"></div>
           <div class="slide-header">
             <div class="header-left">
@@ -2554,7 +2950,7 @@
                 <span class="brand-pill dark">Tối ưu Ngân sách</span>
               </div>
               <p class="brand-lead">
-                Dòng nội thất văn phòng <strong>Hiện đại &amp; Phổ thông</strong>, thiết kế bền bỉ, dễ tùy chỉnh bố cục — lý tưởng khi cần tối ưu tổng mức đầu tư ở các khu làm việc tiêu chuẩn hoặc mở rộng đồng bộ nhiều chi nhánh.
+                Dòng nội thất văn phòng <strong>Hiện đại &amp; Phổ thông</strong>, thiết kế bền bỉ, dễ tùy chỉnh bố cục - lý tưởng khi cần tối ưu tổng mức đầu tư ở các khu làm việc tiêu chuẩn hoặc mở rộng đồng bộ nhiều chi nhánh.
               </p>
               <div class="cat-chips">
                 <span class="cat-chip">The Mia Chair</span>
@@ -2571,14 +2967,14 @@
           <div class="edu-strip">
             <div class="edu-left">
               <span class="edu-badge">Năng lực mở rộng</span>
-              <p><strong>RPB EDUCATION – PUBLIC:</strong> Giải pháp chuyên biệt cho <strong>Hội trường (Auditorium), Khu công cộng (Public Seating), Rạp chiếu phim &amp; Trường học công thái học</strong> — sẵn sàng đồng hành cho các tiện ích khu đô thị tương lai.</p>
+              <p><strong>RPB EDUCATION - PUBLIC:</strong> Giải pháp chuyên biệt cho <strong>Hội trường (Auditorium), Khu công cộng (Public Seating), Rạp chiếu phim &amp; Trường học công thái học</strong> - sẵn sàng đồng hành cho các tiện ích khu đô thị tương lai.</p>
             </div>
             <div class="edu-link">rpb.com.vn</div>
           </div>
 
           <div class="slide-footer">
             <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
-            <div>07 / 09</div>
+            <div>07 / 10</div>
           </div>
         </section>
 
@@ -2611,7 +3007,7 @@
               <div class="commit-card">
                 <div class="commit-num">CAM KẾT 03</div>
                 <h3>Bảo hành &amp; Bảo trì Dài hạn</h3>
-                <p>Chủ động nguồn linh kiện sản xuất từ nhà máy, đội ngũ kỹ thuật hỗ trợ bảo trì định kỳ — đồng hành trọn vòng đời không gian làm việc.</p>
+                <p>Chủ động nguồn linh kiện sản xuất từ nhà máy, đội ngũ kỹ thuật hỗ trợ bảo trì định kỳ - đồng hành trọn vòng đời không gian làm việc.</p>
               </div>
             </div>
 
@@ -2632,7 +3028,7 @@
                 </div>
                 <div>
                   <small>Lời mời trân trọng tiếp theo</small>
-                  <strong>Factory Tour — Nhà máy Đồng Nai (30.000 m²)</strong>
+                  <strong>Factory Tour - Nhà máy Đồng Nai (30.000 m²)</strong>
                   <p>Rất hân hạnh đón tiếp đoàn VGSE &amp; HUYNCHI tham quan trực tiếp 6 phân khu dây chuyền sản xuất chuẩn ISO tại KCN An Phước.</p>
                 </div>
               </div>
@@ -2649,7 +3045,116 @@
           </div>
         </section>
 
-        <!-- ==================== SLIDE 9: TRÂN TRỌNG CẢM ƠN ==================== -->
+        <!-- ==================== SLIDE 9: DỰ ÁN TIÊU BIỂU ĐÃ THI CÔNG HOÀN THÀNH ==================== -->
+        <section class="slide slide-light" data-title="Các dự án tiêu biểu đã hoàn thành" data-time="~1,5 phút" data-notes="Dạ để anh/chị có thêm cơ sở về năng lực thực chiến, từ năm 2008 đến nay RPB đã thi công hoàn thiện hơn 10.000 dự án trên toàn quốc thuộc 5 nhóm không gian cốt lõi. Ở mảng văn phòng khối tập đoàn quốc tế và ngân hàng - nhóm có tiêu chuẩn rất tương đồng với VGSE - bên em đã đồng hành cùng Shinhan tại Thủ Thiêm, Siemens Hà Nội, Lacoste, FPT Software, UOB, Sacombank Hội sở, BIDV, OCB và VietinBank. Bên cạnh đó, ở các công trình biểu tượng và tiện ích công cộng, RPB tự hào cung cấp gần 900 ghế hội trường cho Nhà hát Hồ Gươm, cũng như triển khai cho VinUni, UNIS Hà Nội, trường quốc tế VAS và nhiều bệnh viện, tổ hợp nghỉ dưỡng lớn ạ.">
+          <div class="top-bar"></div>
+          <div class="slide-header" style="margin-bottom:16px;">
+            <div class="header-left">
+              <div class="sec-num">08</div>
+              <div>
+                <div class="kicker">Dấu ấn dự án đã thi công hoàn thành</div>
+                <h2 class="slide-title">Hơn 10.000 Dự Án Thực Tế Trên Toàn Quốc</h2>
+                <p class="slide-subtitle">Được tin chọn bởi tập đoàn FDI, hệ thống ngân hàng, trường quốc tế &amp; các công trình trọng điểm</p>
+              </div>
+            </div>
+            <div class="rpb-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="proj-stats">
+            <div class="ps-box">
+              <div class="ps-val">10.000+</div>
+              <div class="ps-txt">
+                <strong>Dự án đã bàn giao từ 2008</strong>
+                <span>Khẳng định uy tín &amp; năng lực thi công thực chiến</span>
+              </div>
+            </div>
+            <div class="ps-box">
+              <div class="ps-val">05 Nhóm</div>
+              <div class="ps-txt">
+                <strong>Giải pháp Không gian Tổng thể</strong>
+                <span>Văn phòng · Cafe-Bar · Giáo dục · Hội trường · Công cộng</span>
+              </div>
+            </div>
+            <div class="ps-box">
+              <div class="ps-val">1.500+</div>
+              <div class="ps-txt">
+                <strong>Quy mô chỗ ngồi / dự án lớn</strong>
+                <span>Thi công đa tầng, kiểm soát QA-QC nghiêm ngặt</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-grid">
+            <div class="proj-card">
+              <div class="proj-head">
+                <h3>Tập đoàn Quốc tế (FDI) &amp; Doanh nghiệp lớn</h3>
+                <span class="proj-badge">Văn phòng Cao cấp</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Shinhan - KĐT mới Thủ Thiêm</span>
+                <span class="p-item">Siemens Hà Nội</span>
+                <span class="p-item">Lacoste Việt Nam</span>
+                <span class="p-item">FPT Software</span>
+                <span class="p-item">Sabeco</span>
+                <span class="p-item">Yeah1</span>
+                <span class="p-item">Shingi Việt Nam</span>
+              </div>
+              <div class="proj-note">Thi công đồng bộ bàn ghế làm việc, phòng lãnh đạo, phòng họp, tủ hồ sơ &amp; hệ locker tiêu chuẩn hạng A.</div>
+            </div>
+
+            <div class="proj-card teal">
+              <div class="proj-head">
+                <h3>Hệ thống Tài chính - Ngân hàng &amp; Chuỗi</h3>
+                <span class="proj-badge">Đồng bộ đa chi nhánh</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Ngân hàng UOB</span>
+                <span class="p-item">Sacombank Hội sở</span>
+                <span class="p-item">Ngân hàng OCB</span>
+                <span class="p-item">BIDV</span>
+                <span class="p-item">VietinBank Bình Dương</span>
+                <span class="p-item">ACB Learning Hub</span>
+              </div>
+              <div class="proj-note">Đáp ứng yêu cầu khắt khe về tính đồng bộ thương hiệu, tiến độ nhanh và chính sách bảo trì dài hạn.</div>
+            </div>
+
+            <div class="proj-card teal">
+              <div class="proj-head">
+                <h3>Công trình Trọng điểm, Y tế &amp; Nghỉ dưỡng</h3>
+                <span class="proj-badge">Hội trường &amp; Công cộng</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Nhà hát Hồ Gươm (~900 ghế)</span>
+                <span class="p-item">Citadines Marina Hạ Long</span>
+                <span class="p-item">BV Phương Nam</span>
+                <span class="p-item">BV Quốc tế Thái Nguyên</span>
+              </div>
+              <div class="proj-note">Cung cấp ghế hội trường The City, khu vực công cộng, y tế và khách sạn - nghỉ dưỡng đạt chuẩn quốc tế.</div>
+            </div>
+
+            <div class="proj-card">
+              <div class="proj-head">
+                <h3>Hệ thống Trường Quốc tế &amp; Đại học</h3>
+                <span class="proj-badge">RPB Education</span>
+              </div>
+              <div class="proj-tags">
+                <span class="p-item star">Đại học VinUni</span>
+                <span class="p-item">UNIS Hà Nội</span>
+                <span class="p-item">Trường Quốc tế Việt Úc (VAS)</span>
+                <span class="p-item">Đại học Quốc gia</span>
+                <span class="p-item">ĐH Công nghệ Đồng Nai</span>
+              </div>
+              <div class="proj-note">Giải pháp nội thất giáo dục công thái học, phòng học, phòng Lab và giảng đường an toàn - bền vững.</div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <div class="footer-pill"><span class="footer-dot"></span><strong>Rồng Phương Bắc (RPB)</strong> &nbsp;|&nbsp; HUYNCHI × VGSE Visit</div>
+            <div>09 / 10</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: TRÂN TRỌNG CẢM ƠN ==================== -->
         <section class="slide slide-thanks" data-title="Trân trọng Cảm ơn" data-time="~30 giây" data-notes="Dạ một lần nữa, em xin thay mặt Rồng Phương Bắc trân trọng cảm ơn Quý anh/chị đại diện Chủ đầu tư VGSE và đối tác HUYNCHI đã dành thời gian đến thăm và lắng nghe. Bên em rất mong sẽ có cơ hội đồng hành cùng HUYNCHI và VGSE trong dự án sắp tới. Ngay bây giờ, em xin kính mời Quý anh/chị cùng di chuyển tham quan trực tiếp khu vực Showroom của bên em ạ!">
           <canvas class="thanks-canvas" id="thanksCanvas" width="1280" height="720"></canvas>
           <div class="thanks-top-accent"></div>
@@ -2677,7 +3182,7 @@
                 Rất hân hạnh được đồng hành kiến tạo không gian làm việc đẳng cấp, chuẩn xác và bền vững.
               </p>
               <div class="thanks-slogans">
-                <span class="thanks-pill accent">KIẾN TẠO KHÔNG GIAN – NÂNG TẦM TRẢI NGHIỆM</span>
+                <span class="thanks-pill accent">KIẾN TẠO KHÔNG GIAN - NÂNG TẦM TRẢI NGHIỆM</span>
                 <span class="thanks-pill">MAKING FURNITURE FOR TOMORROW</span>
               </div>
             </div>
@@ -2723,7 +3228,7 @@
 
       <div class="ctrl-center">
         <button class="ctrl-btn" id="prevBtn" title="Slide trước (←)">← Trước</button>
-        <div class="slide-counter" id="slideCounter">01 / 09</div>
+        <div class="slide-counter" id="slideCounter">01 / 10</div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill" style="width: 12.5%;"></div>
         </div>
@@ -2743,7 +3248,7 @@
   <!-- Overview Grid Modal -->
   <div class="overview-modal" id="overviewModal">
     <div class="ov-head">
-      <h2>Danh sách 9 Slide — RPB × HUYNCHI × VGSE</h2>
+      <h2>Danh sách 10 Slide - RPB × HUYNCHI × VGSE</h2>
       <button class="ctrl-btn" id="closeOverview">Đóng (Esc)</button>
     </div>
     <div class="ov-grid" id="ovGrid"></div>
@@ -2849,7 +3354,7 @@
       document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
       document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
 
-      // Presenter View (2nd synchronized window for Laptop — works 100% offline on file://)
+      // Presenter View (2nd synchronized window for Laptop - works 100% offline on file://)
       function openPresenterView() {
         if (presenterWin && !presenterWin.closed) {
           presenterWin.focus();
@@ -2867,7 +3372,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<title>Màn hình Người thuyết trình (MC) — RPB × HUYNCHI × VGSE</title>
+<title>Màn hình Người thuyết trình (MC) - RPB × HUYNCHI × VGSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -2965,7 +3470,7 @@
 </head>
 <body>
   <div class="top">
-    <div class="brand"><b>RPB</b> × HUYNCHI × <span>VGSE</span> — Màn hình Người thuyết trình</div>
+    <div class="brand"><b>RPB</b> × HUYNCHI × <span>VGSE</span> - Màn hình Người thuyết trình</div>
     <div class="timer-box">
       <div class="timer" id="pTimer">00:00</div>
       <button class="btn" id="tToggle">Bắt đầu</button>
@@ -2976,7 +3481,7 @@
     <div class="notes-panel">
       <div class="np-head">
         <div>
-          <span class="slide-pill" id="pNum">SLIDE 01 / 09</span>
+          <span class="slide-pill" id="pNum">SLIDE 01 / 10</span>
           <div class="slide-name" id="pTitle"></div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
@@ -2998,7 +3503,7 @@
         <div class="jump-grid" id="pJump"></div>
       </div>
       <div class="tip">
-        <strong>Mẹo chiếu TV sạch 100%:</strong> Kéo cửa sổ Slide gốc sang màn hình TV rồi bấm phím <strong>F</strong> (Toàn màn hình). Mọi nút bấm &amp; lời thoại sẽ tự ẩn trên TV — bạn chỉ cần nhìn và điều khiển ngay tại cửa sổ này!
+        <strong>Mẹo chiếu TV sạch 100%:</strong> Kéo cửa sổ Slide gốc sang màn hình TV rồi bấm phím <strong>F</strong> (Toàn màn hình). Mọi nút bấm &amp; lời thoại sẽ tự ẩn trên TV - bạn chỉ cần nhìn và điều khiển ngay tại cửa sổ này!
       </div>
     </div>
   </div>
@@ -3134,103 +3639,135 @@
         }
       });
 
-      // Subtle architectural Canvas ambient graphics for Slide 1 & Slide 8
+      // Luxury Architectural Silk Waves, Brass Arcs & Sunlit Showroom Light Canvas
       function initAmbientCanvas(canvasId, accentShift) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         const W = 1280, H = 720;
-        const nodes = Array.from({ length: 28 }, (_, i) => ({
-          x: (i * 173 + accentShift * 97) % W,
-          y: (i * 119 + accentShift * 61) % H,
-          vx: ((i % 2 === 0 ? 1 : -1) * (0.14 + (i % 4) * 0.05)),
-          vy: ((i % 3 === 0 ? 1 : -1) * (0.1 + (i % 3) * 0.05)),
-          r: 1.8 + (i % 3) * 0.9
+        let t = accentShift * 1.9;
+
+        const motes = Array.from({ length: 24 }, (_, i) => ({
+          x: ((i * 197 + accentShift * 131) % W),
+          y: ((i * 113 + accentShift * 89) % H),
+          r: 1.5 + (i % 4) * 1.1,
+          speedY: 0.12 + (i % 4) * 0.06,
+          drift: (i % 5) * 0.35 + 0.4,
+          phase: i * 0.7,
+          tone: i % 3
         }));
 
+        function drawSilkRibbon(baseY, amp, freq, speed, phase, colorStops, thickness) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, baseY);
+          for (let x = 0; x <= W; x += 24) {
+            const y = baseY
+              + Math.sin(x * freq + t * speed + phase) * amp
+              + Math.cos(x * freq * 0.55 - t * speed * 0.65 + phase) * (amp * 0.48);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, baseY + thickness);
+          for (let x = W; x >= 0; x -= 24) {
+            const y = baseY + thickness
+              + Math.sin(x * freq + t * speed + phase + 0.55) * (amp * 0.85)
+              + Math.cos(x * freq * 0.5 - t * speed * 0.6 + phase) * (amp * 0.4);
+            ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          const g = ctx.createLinearGradient(0, baseY - amp, W, baseY + thickness + amp);
+          colorStops.forEach(([stop, col]) => g.addColorStop(stop, col));
+          ctx.fillStyle = g;
+          ctx.fill();
+          ctx.restore();
+        }
+
         function render() {
+          t += 0.008;
           ctx.clearRect(0, 0, W, H);
 
-          // Warm RPB/HUYNCHI red-orange radial glow (top-right / left)
-          const grad1 = ctx.createRadialGradient(
-            accentShift === 1 ? 260 : 960,
-            accentShift === 2 ? 160 : 170,
-            40,
-            accentShift === 1 ? 260 : 960,
-            accentShift === 2 ? 160 : 170,
-            540
+          // 1. Soft Sunlit Architectural Glows (Champagne Gold + Warm Terracotta + Airy GS Teal)
+          const glowGold = ctx.createRadialGradient(
+            accentShift === 1 ? 300 : 940, 150, 30,
+            accentShift === 1 ? 300 : 940, 150, 560
           );
-          grad1.addColorStop(0, 'rgba(242, 56, 15, 0.22)');
-          grad1.addColorStop(0.5, 'rgba(236, 90, 28, 0.08)');
-          grad1.addColorStop(1, 'rgba(13, 23, 29, 0)');
-          ctx.fillStyle = grad1;
+          glowGold.addColorStop(0, 'rgba(218, 178, 118, 0.22)');
+          glowGold.addColorStop(0.5, 'rgba(236, 120, 62, 0.08)');
+          glowGold.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          ctx.fillStyle = glowGold;
           ctx.fillRect(0, 0, W, H);
 
-          // Cool VGSE / GS Petrol Teal radial glow (counterbalance)
-          const grad2 = ctx.createRadialGradient(
-            accentShift === 1 ? 1040 : 240,
-            accentShift === 2 ? 560 : 580,
-            40,
-            accentShift === 1 ? 1040 : 240,
-            accentShift === 2 ? 560 : 580,
-            560
+          const glowTeal = ctx.createRadialGradient(
+            accentShift === 1 ? 1040 : 220, 580, 30,
+            accentShift === 1 ? 1040 : 220, 580, 520
           );
-          grad2.addColorStop(0, 'rgba(43, 117, 146, 0.30)');
-          grad2.addColorStop(0.5, 'rgba(22, 72, 93, 0.12)');
-          grad2.addColorStop(1, 'rgba(13, 23, 29, 0)');
-          ctx.fillStyle = grad2;
+          glowTeal.addColorStop(0, 'rgba(43, 117, 146, 0.14)');
+          glowTeal.addColorStop(0.55, 'rgba(130, 190, 210, 0.06)');
+          glowTeal.addColorStop(1, 'rgba(253, 251, 247, 0)');
+          ctx.fillStyle = glowTeal;
           ctx.fillRect(0, 0, W, H);
 
-          // Subtle architectural grid lines
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-          ctx.lineWidth = 1;
-          for (let x = 80; x < W; x += 80) {
+          // 2. Flowing Luxury Silk Ribbons (Champagne Gold, Soft Terracotta, Petrol Mist)
+          drawSilkRibbon(470, 34, 0.0032, 0.9, 0.4, [
+            [0, 'rgba(217, 56, 30, 0.05)'],
+            [0.45, 'rgba(204, 162, 102, 0.12)'],
+            [1, 'rgba(43, 117, 146, 0.08)']
+          ], 145);
+
+          drawSilkRibbon(240, 26, 0.0026, -0.75, 2.1, [
+            [0, 'rgba(43, 117, 146, 0.06)'],
+            [0.5, 'rgba(212, 173, 116, 0.10)'],
+            [1, 'rgba(236, 90, 28, 0.06)']
+          ], 110);
+
+          drawSilkRibbon(565, 22, 0.0040, 0.6, 4.2, [
+            [0, 'rgba(196, 157, 99, 0.09)'],
+            [0.6, 'rgba(255, 255, 255, 0.28)'],
+            [1, 'rgba(43, 117, 146, 0.09)']
+          ], 120);
+
+          // 3. Ultra-fine Architectural Brass Arcs (Luxury Interior Geometry)
+          ctx.save();
+          const cx = accentShift === 2 ? 640 : 980;
+          const cy = accentShift === 2 ? 360 : 350;
+          [210, 310, 420].forEach((rad, idx) => {
             ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, H);
+            const start = t * (idx % 2 === 0 ? 0.18 : -0.14) + idx * 1.4;
+            ctx.arc(cx, cy, rad, start, start + Math.PI * 1.15);
+            ctx.strokeStyle = idx === 1
+              ? 'rgba(43, 117, 146, 0.16)'
+              : 'rgba(186, 146, 86, 0.22)';
+            ctx.lineWidth = idx === 0 ? 1.2 : 0.9;
             ctx.stroke();
+          });
+          ctx.restore();
+
+          // 4. Fine Silk Highlight Curve Line
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 20) {
+            const y = 470 + Math.sin(x * 0.0032 + t * 0.9 + 0.4) * 34
+              + Math.cos(x * 0.00176 - t * 0.585 + 0.4) * 16;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
           }
-          for (let y = 80; y < H; y += 80) {
+          ctx.strokeStyle = 'rgba(196, 154, 92, 0.28)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // 5. Floating Golden Showroom Sunbeam Motes
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            m.y -= m.speedY;
+            if (m.y < -10) m.y = H + 10;
+            const mx = m.x + Math.sin(t * m.drift + m.phase) * 18;
+            ctx.fillStyle = m.tone === 0
+              ? 'rgba(198, 156, 94, 0.42)'
+              : (m.tone === 1 ? 'rgba(232, 80, 28, 0.28)' : 'rgba(43, 117, 146, 0.30)');
             ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(W, y);
-            ctx.stroke();
-          }
-
-          // Connecting lines + floating dual-tone nodes (Orange + GS Teal)
-          for (let i = 0; i < nodes.length; i++) {
-            const a = nodes[i];
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x < 0 || a.x > W) a.vx *= -1;
-            if (a.y < 0 || a.y > H) a.vy *= -1;
-
-            const isTeal = i % 2 === 1;
-            for (let j = i + 1; j < nodes.length; j++) {
-              const b = nodes[j];
-              const dx = a.x - b.x;
-              const dy = a.y - b.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 175) {
-                const alpha = (1 - dist / 175) * 0.17;
-                ctx.strokeStyle = isTeal
-                  ? `rgba(91, 181, 211, ${alpha})`
-                  : `rgba(245, 130, 32, ${alpha})`;
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-                ctx.stroke();
-              }
-            }
-
-            ctx.fillStyle = isTeal
-              ? 'rgba(117, 203, 232, 0.52)'
-              : 'rgba(255, 118, 64, 0.52)';
-            ctx.beginPath();
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.arc(mx, m.y, m.r, 0, Math.PI * 2);
             ctx.fill();
           }
+
           requestAnimationFrame(render);
         }
         render();

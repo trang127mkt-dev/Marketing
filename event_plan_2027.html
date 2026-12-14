@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Xuất Marketing Offline & Sự Kiện 2027 — THE CITY & THE MIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #F7F7F2;
+      color: #222222;
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .brand-red { color: #ED1C24; }
+    .bg-brand-red { background-color: #ED1C24; }
+    .bg-deep-red { background-color: #98131D; }
+    .bg-butter { background-color: #F5DF83; }
+    .bg-lime-accent { background-color: #C9DC79; }
+    .bg-coral-accent { background-color: #F3A99B; }
+    .bg-cloud { background-color: #F7F7F2; }
+    .border-warm { border-color: #E3E0D5; }
+    .tab-active {
+      background-color: #222222;
+      color: #FFFFFF;
+    }
+    .tab-idle {
+      background-color: #FFFFFF;
+      color: #222222;
+      border: 1px solid #E3E0D5;
+    }
+    .tab-idle:hover {
+      background-color: #F5DF83;
+      border-color: #E3CE6B;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #FFFFFF !important; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="bg-cloud text-[#222222] antialiased">
+
+  <!-- TOP STICKY NAVIGATION & COMMENT CONTROL BAR -->
+  <header class="no-print sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur border-b border-warm shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5">
+          <span class="px-2.5 py-1 rounded-md bg-[#222222] text-white text-xs font-extrabold tracking-wider">THE CITY</span>
+          <span class="text-[#999488] font-bold">×</span>
+          <span class="px-2.5 py-1 rounded-md bg-deep-red text-white text-xs font-extrabold tracking-wider">THE MIA</span>
+        </div>
+        <span class="hidden md:inline text-xs font-semibold text-[#555550] border-l border-warm pl-3">
+          Kế Hoạch Offline & Event TP.HCM 2027
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleDrawer(true)" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-butter text-[#222222] font-bold text-xs border border-[#DFC760] hover:brightness-95 transition cursor-pointer">
+          <span>💬 Tổng hợp nhận xét</span>
+          <span id="total-comment-badge" class="px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[11px] leading-none">0</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#222222] font-semibold text-xs border border-warm hover:bg-[#F7F7F2] transition cursor-pointer">
+          <span>🖨️ In / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Filter Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
+      <button onclick="filterSection('all')" id="tab-all" class="tab-active px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">Tất cả nội dung</button>
+      <button onclick="filterSection('page1')" id="tab-page1" class="tab-idle px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">Trang 1: Tổng quan trình Sếp</button>
+      <button onclick="filterSection('sec12')" id="tab-sec12" class="tab-idle px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">1–2. Định hướng & Idea số 1 (YEP)</button>
+      <button onclick="filterSection('sec3')" id="tab-sec3" class="tab-idle px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">3. Triển lãm 2027 & VMARK</button>
+      <button onclick="filterSection('sec4')" id="tab-sec4" class="tab-idle px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">4. Tài trợ HR & Doanh nghiệp</button>
+      <button onclick="filterSection('sec5')" id="tab-sec5" class="tab-idle px-3 py-1.5 rounded-full whitespace-nowrap transition cursor-pointer">5. Showroom, Đại học & D&B</button>
+    </div>
+  </header>
+
+  <!-- MAIN CANVAS -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- HERO COVER BANNER -->
+    <section data-group="page1" class="rounded-2xl overflow-hidden border border-warm bg-white shadow-sm">
+      <div class="bg-[#222222] text-white px-6 sm:px-8 py-7 relative overflow-hidden">
+        <div class="absolute right-0 top-0 bottom-0 w-3 bg-brand-red"></div>
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded bg-deep-red text-white text-[11px] font-bold tracking-wider uppercase">Bản trình Ban Giám Đốc</span>
+          <span class="px-2.5 py-1 rounded bg-butter text-[#222222] text-[11px] font-bold">TP. Hồ Chí Minh · T12/2026 – 2027</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug">
+          ĐỀ XUẤT Ý TƯỞNG MARKETING OFFLINE &amp; SỰ KIỆN 2027 TẠI TP.HCM
+        </h1>
+        <p class="mt-3 text-sm text-[#E3E0D5] max-w-4xl leading-relaxed">
+          <strong class="text-white">Thương hiệu:</strong> THE CITY &amp; THE MIA &nbsp;·&nbsp; <strong class="text-white">Người trình bày:</strong> Marketing Lead<br/>
+          <strong class="text-white">Mục tiêu cuộc họp:</strong> Trình bày tổng quan các hướng hoạt động Event &amp; Offline trọng tâm từ <strong class="text-[#F5DF83]">Tháng 12/2026 đến hết năm 2027</strong> (sắp xếp theo <strong class="text-[#F5DF83]">thời gian triển khai</strong> và <strong class="text-[#F5DF83]">tính khả thi</strong>) để <strong class="text-[#F5DF83]">xin ý kiến góp ý và định hướng từ Ban Giám đốc</strong> trước khi lên kế hoạch chi tiết &amp; dự toán.
+        </p>
+      </div>
+
+      <!-- TRANG 1: EXECUTIVE SUMMARY -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider brand-red">Trang 1 — Executive Summary</span>
+            <h2 class="text-xl font-extrabold text-[#222222] mt-0.5">Tổng quan các ý tưởng &amp; Xin ý kiến Ban Giám đốc</h2>
+            <p class="text-xs text-[#555550] mt-1">Sắp xếp theo thứ tự thời gian triển khai và tính khả thi từ cao xuống thấp. Bấm nút <strong>💬 Nhận xét</strong> trên từng ý tưởng để ghi góp ý trực tiếp.</p>
+          </div>
+        </div>
+
+        <!-- 6 IDEA CARDS (Preserving every detail of Trang 1 Table, styled cleanly with Comment Buttons!) -->
+        <div class="space-y-4">
+
+          <!-- IDEA 1 -->
+          <div class="commentable-block rounded-xl border-2 border-[#ED1C24]/30 bg-[#FFFDF7] p-5 transition hover:border-[#ED1C24]" data-block-id="p1-idea1" data-block-title="Trang 1 — STT 1: Tài trợ Quà Lucky Draw YEP/Tân niên Đối tác D&B">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-brand-red text-white font-extrabold text-xs flex items-center justify-center">1</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-deep-red text-white text-[11px] font-bold">LÀM NGAY · T12/2026 – T1/2027</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐⭐ Khả thi rất cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">The City &amp; The Mia</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea1')" class="no-print comment-btn px-3 py-1 rounded-lg bg-white border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Tài trợ Quà Lucky Draw Tiệc Tất niên (YEP) / Tân niên cho Top 10–15 Đối tác D&amp;B
+            </h3>
+            <p class="text-xs text-[#555550] mt-1"><em>(Từ CRM sẵn có: Huynchi, BOHO, TTT, Crystal Design, Kukbo, NEM, Lê Vin...)</em></p>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-white border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                Chỉ tốn giá vốn 1 ghế/đối tác, không tốn tiền mặt thuê địa điểm.
+              </div>
+              <div class="rounded-lg bg-white border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> Đúng cao điểm các D&amp;B tìm quà YEP trước Tết.<br/>
+                • <strong>Mục đích:</strong> Gắn kết 100% đúng tệp KTS, Designer, Procurement &amp; Sếp D&amp;B (không loãng tệp).<br/>
+                • <strong>Giá trị:</strong> Logo &amp; tên hãng lên sân khấu tiệc đối tác; tạo thiện cảm để Sales B2B chốt lịch cập nhật mẫu mới &amp; Spec-in ngay sau Tết.
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Xin duyệt chủ trương, số lượng và <strong>xin Sếp đề xuất dòng ghế cụ thể</strong> để tài trợ.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+          <!-- IDEA 2 -->
+          <div class="commentable-block rounded-xl border border-warm bg-white p-5 transition hover:border-[#222222]/40" data-block-id="p1-idea2" data-block-title="Trang 1 — STT 2: Tài trợ hiện vật Cộng đồng HR & Doanh nghiệp TP.HCM">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#222222] text-white font-extrabold text-xs flex items-center justify-center">2</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-butter text-[#222222] text-[11px] font-bold">Khởi động T1/2027 &amp; xuyên suốt năm</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐⭐ Khả thi cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">The City &amp; The Mia</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea2')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Tài trợ hiện vật (Ghế diễn giả / Quà Minigame) cho Cộng đồng HR &amp; Doanh nghiệp TP.HCM
+            </h3>
+            <ul class="text-xs text-[#444440] mt-2 space-y-1 list-disc pl-5">
+              <li><strong>VNHR, Talentnet, Anphabe:</strong> Hội thảo Luật Lao động, Quản trị Nhân sự, Lương thưởng &amp; Môi trường làm việc.</li>
+              <li><strong>YBA HCM, CLB 2030, BNI:</strong> Tiệc YEP/Tân niên &amp; kết nối giao thương chủ doanh nghiệp SME.</li>
+              <li><strong>SACA, HAWA:</strong> Tiệc hội viên ngành xây dựng – nội thất.</li>
+              <li><strong>InnoEx:</strong> Diễn đàn đổi mới sáng tạo &amp; Startup.</li>
+            </ul>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                Tài trợ bằng hiện vật (cho mượn ghế sân khấu hoặc tặng quà minigame), tối ưu ngân sách tiền mặt.
+              </div>
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> HR/Admin và CEO SME là người trực tiếp duyệt mua sắm &amp; thay mới ghế văn phòng.<br/>
+                • <strong>Mục đích:</strong> Đưa hình ảnh sản phẩm lên sân khấu/livestream các diễn đàn uy tín.<br/>
+                • <strong>Giá trị:</strong> Nhận 2–4 vé VIP cho Sales kết nối trực tiếp HR/CEO; đặt QR ưu đãi mua ghế nội bộ (Employee Perk) kéo cả đơn dự án (The City) lẫn đơn lẻ (The Mia).
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Xin Sếp góp ý ưu tiên nhóm cộng đồng nào trước và <strong>đề xuất dòng ghế tài trợ</strong>.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+          <!-- IDEA 3 -->
+          <div class="commentable-block rounded-xl border border-warm bg-white p-5 transition hover:border-[#222222]/40" data-block-id="p1-idea3" data-block-title="Trang 1 — STT 3: Hợp tác Khối Đại học Kiến trúc – Nội thất">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#222222] text-white font-extrabold text-xs flex items-center justify-center">3</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-butter text-[#222222] text-[11px] font-bold">Chốt lịch T1/2027 · Triển khai Q1–Q4</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐⭐ Khả thi cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">The City &amp; The Mia</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea3')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Hợp tác Khối Đại học Kiến trúc – Nội thất <span class="text-xs font-semibold text-[#555550]">(Tier 1: UAH, Văn Lang, Tôn Đức Thắng; mở rộng HUTECH)</span>
+            </h3>
+            <ol class="text-xs text-[#444440] mt-2 space-y-1 list-decimal pl-5">
+              <li>Đồng tổ chức <strong>Talkshow chuyên đề thiết kế văn phòng</strong> (mời sếp D&amp;B đối tác ngồi diễn giả).</li>
+              <li>Tặng <strong>Thư viện file 3D &amp; Hộp mẫu vật liệu</strong> cho sinh viên làm đồ án.</li>
+              <li>Tài trợ <strong>ghế sân khấu &amp; góc trải nghiệm</strong> tại các sự kiện của Khoa.</li>
+              <li>Đón sinh viên về <strong>Showroom 243 Bến Vân Đồn học thực tế / bảo vệ đồ án</strong>.</li>
+              <li>Tài trợ <strong>Lễ Tốt nghiệp &amp; Học bổng Thủ khoa/Á khoa</strong> (như An Cường, Vicostone, Decox, BOHO đang làm).</li>
+            </ol>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                Chi phí mềm (tài trợ học bổng ~15–25tr + hiện vật), dễ nhân rộng nhiều trường.
+              </div>
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> Đối thủ &amp; hãng lớn (Häfele, An Cường) đang chiếm lĩnh rất mạnh kênh này.<br/>
+                • <strong>Mục đích:</strong> Tạo thói quen <strong>Spec-in từ ghế nhà trường</strong> và tiếp cận giảng viên (đa số là chủ studio thiết kế).<br/>
+                • <strong>Giá trị:</strong> Đứng chung sân khấu với các ông lớn vật liệu/D&amp;B (mở networking B2B); sinh viên quen kéo file 3D hãng vào đồ án → ra trường ưu tiên chọn mã The City/The Mia vào dự án thật.
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Xin duyệt chủ trương tiếp cận ký gói đồng hành học kỳ với <strong>3 trường Tier 1</strong> trước.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+          <!-- IDEA 4 -->
+          <div class="commentable-block rounded-xl border border-warm bg-white p-5 transition hover:border-[#222222]/40" data-block-id="p1-idea4" data-block-title="Trang 1 — STT 4: Chuỗi Sự kiện tại Showroom 243 Bến Vân Đồn">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#222222] text-white font-extrabold text-xs flex items-center justify-center">4</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-butter text-[#222222] text-[11px] font-bold">Bắt đầu Q1–Q2/2027</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐ Khả thi cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-deep-red text-white text-[11px] font-semibold">The Mia &amp; The City</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea4')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Chuỗi Sự kiện tại Showroom 243 Bến Vân Đồn
+            </h3>
+            <ul class="text-xs text-[#444440] mt-2 space-y-1 list-disc pl-5">
+              <li><strong>Co-hosting Design Talk (The City):</strong> Ghép cặp cùng 1 hãng Đèn + 1 hãng Vật liệu/Thảm tổ chức tọa đàm giải pháp văn phòng.</li>
+              <li><strong>Workshop "Ngồi đúng – Làm khỏe" (The Mia):</strong> Kết hợp chuyên gia cột sống/DoctorLoan đo tư thế ngồi, test ghế &amp; Thu cũ đổi mới.</li>
+              <li><strong>The Mia Ergonomic Weekend / Open House Sale:</strong> Mở bán cuối tuần xả hàng mẫu &amp; ưu đãi giờ vàng (1–2 lần/năm).</li>
+            </ul>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                Tận dụng sẵn mặt bằng showroom Q.4; Co-hosting giúp chia 3 chi phí tổ chức.
+              </div>
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> Nội thất văn phòng cần ngồi thử – chạm thật mới dễ xuống tiền.<br/>
+                • <strong>Mục đích:</strong> Kéo trực tiếp KTS/D&amp;B (The City) và khách lẻ/dân văn phòng (The Mia) đến showroom.<br/>
+                • <strong>Giá trị:</strong> Gộp tệp khách của 3 hãng (~40–45 KTS/buổi); đẩy doanh số thu tiền mặt nhanh &amp; giải phóng hàng trưng bày dịp Open House.
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Xin góp ý về tần suất tổ chức và danh sách đối tác ghép cặp Co-hosting.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+          <!-- IDEA 5 -->
+          <div class="commentable-block rounded-xl border border-warm bg-white p-5 transition hover:border-[#222222]/40" data-block-id="p1-idea5" data-block-title="Trang 1 — STT 5: Triển lãm lớn 2027 (VIBE & VMARK)">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#222222] text-white font-extrabold text-xs flex items-center justify-center">5</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-butter text-[#222222] text-[11px] font-bold">Liên hệ VDAS T1 · Sự kiện T6 &amp; T10/2027</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐ Khả thi cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">The City &amp; The Mia</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea5')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Triển lãm chuyên ngành lớn tại TP.HCM (VIBE 2027 &amp; VMARK 2027)
+            </h3>
+            <ul class="text-xs text-[#444440] mt-2 space-y-1 list-disc pl-5">
+              <li><strong>VIBE 2027</strong> (06–09/10/2027, SECC) — Đang chuẩn bị.</li>
+              <li><strong>VMARK Vietnam Design Week 2027</strong> (Trọng tâm T6/2027, Hiệp hội Thiết kế VDAS) — Đề xuất tham gia vai trò Nhà tài trợ / Đối tác đồng hành.</li>
+            </ul>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                Cần chuẩn bị ngân sách &amp; thiết kế gian hàng/gói tài trợ sớm.
+              </div>
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> Hai sân chơi đúng tệp thị trường nội địa &amp; giới thiết kế nhất năm 2027 (tránh các hội chợ xuất khẩu/tạp nham).<br/>
+                • <strong>Mục đích:</strong> Khẳng định vị thế thương hiệu đầu ngành, ra mắt BST mới &amp; thu phễu dự án lớn.<br/>
+                • <strong>Giá trị:</strong> Phủ truyền thông toàn ngành, vào Niên giám thiết kế VMARK, kết nối trực tiếp chủ đầu tư &amp; D&amp;B quy mô lớn.
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Ngoài VIBE 2027, xin chủ trương Sếp có tham gia gói tài trợ <strong>VMARK 2027</strong> không.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+          <!-- IDEA 6 -->
+          <div class="commentable-block rounded-xl border border-warm bg-white p-5 transition hover:border-[#222222]/40" data-block-id="p1-idea6" data-block-title="Trang 1 — STT 6: Bữa trưa chuyên đề tại văn phòng D&B (Lunch & Learn)">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#222222] text-white font-extrabold text-xs flex items-center justify-center">6</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-coral-accent text-[#222222] text-[11px] font-bold">Linh hoạt Q1–Q4/2027</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-lime-accent text-[#222222] text-[11px] font-bold">⭐⭐⭐⭐ Khả thi khá – cao</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#222222] text-white text-[11px] font-semibold">The City</span>
+              </div>
+              <button onclick="openCommentBox('p1-idea6')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold text-[#222222] hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+            </div>
+            <h3 class="text-base font-extrabold text-[#222222] mt-3">
+              Bữa trưa chuyên đề ngay tại văn phòng D&amp;B (Lunch &amp; Learn — 60 phút)
+            </h3>
+            <p class="text-xs text-[#444440] mt-1">
+              Mang bữa trưa nhẹ + Hộp mẫu vật liệu + 1–2 mẫu ghế mới sang tận văn phòng các công ty D&amp;B <strong>đã có quan hệ sẵn với Sales B2B</strong> để giới thiệu trực tiếp cho team thiết kế (15–30 người).
+            </p>
+            <div class="grid md:grid-cols-3 gap-3 mt-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#98131D] uppercase text-[11px] mb-1">Tính khả thi &amp; Chi phí</div>
+                <em>(Chỉ áp dụng cho D&amp;B đã quen qua Sales)</em>; chi phí ăn trưa rất thấp.
+              </div>
+              <div class="rounded-lg bg-cloud border border-warm p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Vì sao / Mục đích – Giá trị</div>
+                • <strong>Vì sao:</strong> Đội ngũ KTS tại các D&amp;B lớn rất bận, khó di chuyển đông người sang showroom.<br/>
+                • <strong>Mục đích:</strong> Đưa sản phẩm &amp; mẫu vật liệu đến tận bàn làm việc của người trực tiếp vẽ bản vẽ.<br/>
+                • <strong>Giá trị:</strong> Tăng mạnh tỷ lệ <strong>Spec-in</strong> mã sản phẩm mới vào các dự án D&amp;B đang chạy với chi phí cực thấp.
+              </div>
+              <div class="rounded-lg bg-butter/60 border border-[#E6CE69] p-3">
+                <div class="font-bold text-[#222222] uppercase text-[11px] mb-1">Xin ý kiến Sếp</div>
+                Xin ý kiến Sếp phối hợp cùng đội Sales B2B chọn lọc 5–10 D&amp;B thân thiết làm thí điểm.
+              </div>
+            </div>
+            <div class="comment-area mt-3"></div>
+          </div>
+
+        </div>
+
+        <!-- 3 DECISION QUESTIONS CALLOUT -->
+        <div class="commentable-block rounded-xl bg-butter p-5 border border-[#DFC760]" data-block-id="p1-questions" data-block-title="Trang 1 — 3 Điểm xin ý kiến góp ý từ Ban Giám đốc">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wide text-[#222222]">📌 3 ĐIỂM XIN Ý KIẾN GÓP Ý TỪ BAN GIÁM ĐỐC</h3>
+            <button onclick="openCommentBox('p1-questions')" class="no-print comment-btn px-3 py-1 rounded-lg bg-white border border-[#DFC760] text-xs font-bold text-[#222222] hover:bg-[#222222] hover:text-white transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+          </div>
+          <ol class="mt-3 space-y-2 text-xs sm:text-sm text-[#222222] list-decimal pl-5 leading-relaxed">
+            <li><strong>Về thứ tự ưu tiên:</strong> Ban Giám đốc đánh giá những hạng mục nào nên <strong>chốt triển khai ngay</strong> trong tháng 12–1 và Q1/2027, hạng mục nào cần điều chỉnh hoặc lùi lại?</li>
+            <li><strong>Về dòng ghế &amp; hạn mức hiện vật tài trợ:</strong> Xin Sếp <strong>đề xuất dòng ghế cụ thể</strong> và khung số lượng (cho chiến dịch YEP D&amp;B, VNHR, trường Đại học) để Marketing chủ động làm việc với đối tác.</li>
+            <li><strong>Về điểm nhấn thương hiệu 2027:</strong> Ngoài <strong>VIBE 2027</strong>, Ban Giám đốc có chủ trương đồng hành tài trợ thêm <strong>VMARK Vietnam Design Week 2027</strong> không?</li>
+          </ol>
+          <div class="comment-area mt-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 & 2: BRAND SPLIT & IDEA #1 -->
+    <section data-group="sec12" class="space-y-6 page-break">
+      <!-- Mục 1 -->
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 sm:p-8 shadow-sm" data-block-id="sec1" data-block-title="Mục 1: Định hướng tách bạch 2 thương hiệu">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#222222]"><span class="brand-red">1.</span> Định hướng tách bạch 2 thương hiệu</h2>
+          <button onclick="openCommentBox('sec1')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-[#222222] text-white p-5">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-white text-[#222222] text-xs font-extrabold mb-2">THE CITY</div>
+            <div class="text-xs text-[#F5DF83] font-semibold mb-3">Trung – Cao cấp · Dự án · FDI / Doanh nghiệp lớn</div>
+            <p class="text-xs text-[#E3E0D5] leading-relaxed"><strong class="text-white">Tệp khách trọng tâm:</strong> Kiến trúc sư (A&amp;D), nhà thầu Design &amp; Build (D&amp;B), HR/Admin/Procurement của doanh nghiệp.</p>
+            <p class="text-xs text-[#E3E0D5] leading-relaxed mt-2"><strong class="text-white">Mục tiêu cốt lõi:</strong> <strong class="text-[#F5DF83]">Spec-in</strong> (đưa sản phẩm vào bản vẽ &amp; hồ sơ thầu), xây dựng uy tín đầu ngành, mở rộng pipeline dự án.</p>
+          </div>
+          <div class="rounded-xl bg-[#FFFDF7] border-2 border-[#ED1C24] p-5">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-deep-red text-white text-xs font-extrabold mb-2">THE MIA</div>
+            <div class="text-xs text-[#98131D] font-bold mb-3">Trẻ trung · Linh hoạt · SME &amp; B2C</div>
+            <p class="text-xs text-[#333330] leading-relaxed"><strong class="text-[#222222]">Tệp khách trọng tâm:</strong> Founder SME/Startup, dân văn phòng, sinh viên kiến trúc &amp; khách mua lẻ.</p>
+            <p class="text-xs text-[#333330] leading-relaxed mt-2"><strong class="text-[#222222]">Mục tiêu cốt lõi:</strong> Tăng độ nhận diện, cho khách <strong>ngồi thử – chạm thật</strong>, thu lead nhanh và chốt đơn.</p>
+          </div>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+
+      <!-- Mục 2 -->
+      <div class="commentable-block rounded-2xl bg-white border-2 border-[#ED1C24]/40 p-6 sm:p-8 shadow-sm" data-block-id="sec2" data-block-title="Mục 2: IDEA SỐ 1 — Tài trợ Quà Lucky Draw YEP/Tân niên Đối tác D&B">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-deep-red text-white text-[11px] font-bold uppercase">Ưu tiên triển khai ngay T12/2026 – T1/2027</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#222222] mt-1.5"><span class="brand-red">2.</span> IDEA SỐ 1: Tài trợ Quà Lucky Draw cho Tiệc Tất niên (YEP) &amp; Tân niên của Đối tác D&amp;B</h2>
+          </div>
+          <button onclick="openCommentBox('sec2')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <div class="rounded-lg bg-butter/70 border border-[#DFC760] p-3.5 text-xs text-[#222222] mb-4 leading-relaxed">
+          <strong>Thời điểm vàng:</strong> Giữa tháng 12 đến giữa tháng 1 là giai đoạn 100% các công ty Design &amp; Build (D&amp;B) tại TP.HCM chốt kịch bản và tìm quà Lucky Draw cho tiệc YEP/Tân niên nội bộ. Đây là chiến dịch <strong>ROI cao nhất – chi phí tiền mặt thấp nhất – triển khai được ngay lập tức</strong>.
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-[#333330] leading-relaxed">
+          <p><strong>• Quy mô đề xuất:</strong> Chọn lọc <strong>10–15 công ty D&amp;B trọng điểm</strong> tại TP.HCM → Chủ động tài trợ mỗi công ty <strong>01 ghế công thái học The City / The Mia</strong> <em>(mẫu ghế cụ thể xin Ban Giám đốc đề xuất &amp; phê duyệt)</em> làm <strong>Giải Nhất / Giải Đặc biệt Lucky Draw</strong>.</p>
+          <p><strong>• 3 lý do ăn đứt tài trợ sự kiện bên ngoài:</strong></p>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li><strong>Tệp sạch 100%:</strong> Toàn bộ khán phòng YEP là KTS, Interior Designer, PM, Procurement &amp; Ban Giám đốc của chính công ty D&amp;B đó — không bị loãng một người nào.</li>
+            <li><strong>Chi phí siêu tối ưu:</strong> Chỉ tốn giá vốn 1 chiếc ghế, gần như không tốn tiền mặt, nhưng mang lại giá trị cảm nhận lớn cho HR và Ban Giám đốc đối tác.</li>
+            <li><strong>Đòn bẩy Spec-in &amp; Sales B2B sau Tết:</strong> Tạo thiện cảm sâu sắc để ra Tết Sales B2B dễ dàng xin lịch cập nhật BST mới hoặc mời đích danh sang dự <em>Co-hosting Design Talk</em> tại showroom 243 Bến Vân Đồn.</li>
+          </ol>
+          <p><strong>• Cách vận hành gọn nhẹ (tránh vận chuyển cồng kềnh):</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Trao <strong>Bảng trao giải / Voucher nhận ghế</strong> thiết kế sang trọng ngay trên sân khấu YEP (<em>"01 Ghế Công Thái Học [Tên mẫu] — Tài trợ bởi THE CITY / THE MIA"</em>), sau đó giao ghế tận nhà/văn phòng cho người trúng giải (kèm chụp ảnh bàn giao).</li>
+            <li><strong>Quyền lợi đổi lại nhẹ nhàng để D&amp;B đồng ý ngay:</strong> Logo The City / The Mia trên màn LED/slide mục Lucky Draw + MC xướng tên thương hiệu + 1–2 tấm ảnh trao giải (và xin 1–2 suất mời đại diện hãng tham dự chung vui nếu đã thân thiết).</li>
+          </ul>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXHIBITIONS 2027 & VMARK -->
+    <section data-group="sec3" class="space-y-6 page-break">
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 sm:p-8 shadow-sm" data-block-id="sec3-1" data-block-title="Mục 3.1: Bảng đánh giá các Triển lãm lớn 2027 tại TP.HCM">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#222222]"><span class="brand-red">3.1.</span> Đánh giá các Triển lãm / Sự kiện lớn năm 2027 tại TP.HCM</h2>
+          <button onclick="openCommentBox('sec3-1')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#222222] text-white">
+                <th class="p-3 rounded-tl-lg">STT</th>
+                <th class="p-3">Sự kiện / Triển lãm</th>
+                <th class="p-3">Thời gian (2027)</th>
+                <th class="p-3">Địa điểm</th>
+                <th class="p-3 rounded-tr-lg">Đánh giá thực tế &amp; Khuyến nghị</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E3E0D5]">
+              <tr class="bg-lime-accent/25">
+                <td class="p-3 font-bold">1</td>
+                <td class="p-3 font-bold">VIBE 2027<br/><span class="font-normal text-[#555550]">(HAWA &amp; SACA)</span></td>
+                <td class="p-3 font-semibold">06/10 – 09/10/2027</td>
+                <td class="p-3">SECC (Q.7)</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-deep-red text-white font-bold text-[10px]">⭐⭐⭐⭐⭐ ƯU TIÊN SỐ 1 — ĐANG CHUẨN BỊ</span><br/>Đánh thẳng thị trường nội địa Việt Nam, quy tụ toàn bộ hệ sinh thái Kiến trúc – Nội thất – Xây dựng (A&amp;D, D&amp;B, chủ đầu tư).</td>
+              </tr>
+              <tr class="bg-butter/25">
+                <td class="p-3 font-bold">2</td>
+                <td class="p-3 font-bold">VMARK Vietnam Design Week 2027<br/><span class="font-normal text-[#555550]">(Hiệp hội Thiết kế VDAS)</span></td>
+                <td class="p-3 font-semibold">T3, T6, T9, T10/2027<br/><span class="font-normal">(Chính: Tháng 6/2027)</span></td>
+                <td class="p-3">TP.HCM / SECC</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#222222] text-white font-bold text-[10px]">⭐⭐⭐⭐⭐ RẤT NÊN TÀI TRỢ (The City)</span><br/>Do VDAS (Hiệp hội Thiết kế TP.HCM) vận hành, đánh thẳng vào giới KTS/Design Director &amp; chủ đầu tư.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">3</td>
+                <td class="p-3 font-bold">Vietbuild TP.HCM 2027</td>
+                <td class="p-3">• Lần 1: 16–20/06/2027<br/>• Lần 2: 25–29/08/2027</td>
+                <td class="p-3">SECC / Sky Expo</td>
+                <td class="p-3"><strong>⭐⭐ CHỈ XEM XÉT NẾU TỔ CHỨC TẠI SECC</strong><br/>Bỏ qua nếu làm tại Sky Expo (xa, tệp khách tạp nham). Nếu ở SECC chỉ cân nhắc cho The Mia bán lẻ; không làm cho The City.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">4</td>
+                <td class="p-3 font-bold">HawaExpo 2027<br/><span class="font-normal text-[#555550]">(HAWA)</span></td>
+                <td class="p-3">03/03 – 06/03/2027</td>
+                <td class="p-3">SECC (Q.7)</td>
+                <td class="p-3"><strong>⭐⭐ KHÔNG NÊN TÀI TRỢ / MỞ GIAN HÀNG</strong><br/>80%+ khách là buyer xuất khẩu quốc tế tìm xưởng gia công. Dồn ngân sách cho VIBE 2027 hiệu quả hơn gấp nhiều lần.</td>
+              </tr>
+              <tr class="bg-cloud/70 text-[#555550]">
+                <td class="p-3 font-bold">5</td>
+                <td class="p-3 font-bold">GEFE 2027 (EuroCham)</td>
+                <td class="p-3">09/03 – 11/03/2027</td>
+                <td class="p-3">TP.HCM</td>
+                <td class="p-3"><strong>❌ KHÔNG NÊN THAM GIA</strong> — Thiên về Năng lượng sạch, Tài chính xanh, Hạ tầng, AI — lệch ngành nội thất văn phòng và chi phí cao.</td>
+              </tr>
+              <tr class="bg-cloud/70 text-[#555550]">
+                <td class="p-3 font-bold">6</td>
+                <td class="p-3 font-bold">VIFA EXPO / VIFA ASEAN / VietnamWood 2027</td>
+                <td class="p-3">T2–T3, T8, T10–T11/2027</td>
+                <td class="p-3">Sky Expo / WTC / SECC</td>
+                <td class="p-3"><strong>❌ BỎ QUA</strong> (Thiên về xuất khẩu đồ gỗ hoặc máy móc chế biến gỗ; Lifestyle Vietnam 2027 chuyển ra Hà Nội).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+
+      <!-- Mục 3.2 VMARK -->
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 sm:p-8 shadow-sm" data-block-id="sec3-2" data-block-title="Mục 3.2: Hồ sơ chi tiết VMARK Vietnam Design Week 2027">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#222222]"><span class="brand-red">3.2.</span> Hồ sơ chi tiết VMARK Vietnam Design Week 2027</h2>
+          <button onclick="openCommentBox('sec3-2')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+          <div class="space-y-2">
+            <p><strong>• Chủ đề 2027:</strong> <em>"VIETNAM BY DESIGN | Shaping A Creative Planet"</em> (Đổi mới sáng tạo, tái tạo tài nguyên, không gian sống &amp; làm việc bền vững).</p>
+            <p><strong>• Lịch trình 4 mốc sự kiện 2027:</strong></p>
+            <ol class="list-decimal pl-5 space-y-1 text-xs">
+              <li><strong>12/03/2027:</strong> Residential Design Voices &amp; Networking.</li>
+              <li><strong>Tháng 06/2027 (Trọng tâm nhất):</strong> <strong>VMARK Vietnam Design Week &amp; Award Ceremony</strong> tại TP.HCM (Triển lãm, Summit, Talkshow, Business Matching &amp; Gala Trao giải).</li>
+              <li><strong>Tháng 09/2027:</strong> DESIGNITY | VMARK Pavilion.</li>
+              <li><strong>Tháng 10/2027:</strong> Hospitality Design Voices &amp; Award.</li>
+            </ol>
+          </div>
+          <div class="rounded-xl bg-cloud border border-warm p-4 space-y-2 text-xs">
+            <p><strong>• Các gói tài trợ đang mở tuyển:</strong> Event Sponsorship / Award Sponsorship (VD: <em>Best Office/Workspace Design</em>) / Đối tác đồng hành chiến lược. Quyền lợi gồm phủ logo &amp; báo chí, Niên giám <em>VMARK Award Yearbook</em>, gian hàng trưng bày, vé VIP Gala &amp; kết nối B2B giới KTS.</p>
+            <div class="border-t border-warm pt-2">
+              <div class="font-bold text-[#98131D] mb-1">Liên hệ trực tiếp Văn phòng VDAS (TP.HCM):</div>
+              <div>📍 156 Nam Kỳ Khởi Nghĩa, P. Bến Nghé, Q.1, TP.HCM</div>
+              <div>📞 Hotline: <strong>0386 384 231</strong> | Zalo: <strong>0867 451 671</strong> | Mobile: <strong>090 999 9906</strong></div>
+              <div>✉️ <code>info@vietnamdesign.org.vn</code> / <code>contact@vmarkaward.org</code></div>
+            </div>
+          </div>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HR & BUSINESS IN-KIND SPONSORSHIP -->
+    <section data-group="sec4" class="space-y-6 page-break">
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 sm:p-8 shadow-sm" data-block-id="sec4" data-block-title="Mục 4: Tài trợ hiện vật Cộng đồng HR/Admin & Doanh nghiệp TP.HCM">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#222222]"><span class="brand-red">4.</span> Tài trợ hiện vật (In-kind) cho Cộng đồng HR/Admin &amp; Doanh nghiệp TP.HCM</h2>
+          <button onclick="openCommentBox('sec4')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+
+        <div class="rounded-xl bg-butter/40 border border-[#E6CE69] p-4 mb-5">
+          <h3 class="text-xs font-extrabold uppercase text-[#222222] mb-2">4.1. Mục tiêu tài trợ &amp; 4 Quyền lợi kỳ vọng nhận lại (ROI)</h3>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+            <div class="bg-white rounded-lg p-3 border border-warm"><strong>1. Nhận diện &amp; Hình ảnh sân khấu:</strong> Logo trên backdrop/truyền thông BTC; ghế The City/The Mia lên trực tiếp khung hình diễn giả (livestream, báo chí, recap).</div>
+            <div class="bg-white rounded-lg p-3 border border-warm"><strong>2. Tiếp cận trực tiếp người mua hàng:</strong> Nhận <strong>2–4 vé VIP</strong> để đội Sales B2B giao lưu, kết nối trực tiếp HR/Admin &amp; CEO SME.</div>
+            <div class="bg-white rounded-lg p-3 border border-warm"><strong>3. Tạo phễu Lead &amp; Employee Perk:</strong> Đặt QR ưu đãi mua ghế nội bộ cho nhân viên các công ty tham dự (kéo đơn dự án The City &amp; đơn lẻ The Mia).</div>
+            <div class="bg-white rounded-lg p-3 border border-warm"><strong>4. Tư liệu Social Proof B2B:</strong> Khai thác ảnh/video sản phẩm tại các diễn đàn uy tín cho hồ sơ năng lực, website &amp; mạng xã hội.</div>
+          </div>
+        </div>
+
+        <h3 class="text-xs font-extrabold uppercase text-[#98131D] mb-2">4.2. Danh sách 8 Tổ chức &amp; Sự kiện trọng điểm tại TP.HCM</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#222222] text-white">
+                <th class="p-2.5 rounded-tl-lg">Nhóm tệp</th>
+                <th class="p-2.5">Đơn vị tổ chức &amp; Sự kiện tiêu biểu</th>
+                <th class="p-2.5">Hình thức tài trợ phù hợp</th>
+                <th class="p-2.5 rounded-tr-lg">Đầu mối liên hệ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E3E0D5]">
+              <tr><td class="p-2.5 font-bold">HR / Admin / C-level</td><td class="p-2.5"><strong>1. VNHR (Hiệp hội Nhân sự VN)</strong><br/>Tọa đàm Luật/Quản trị Nhân sự hằng tháng, HR Summit, HR Awards</td><td class="p-2.5">Ghế sân khấu diễn giả &amp; quà minigame cho tọa đàm định kỳ.</td><td class="p-2.5"><code>event@vnhr.vn</code> · <strong>0906 645 006</strong> · vnhr.vn</td></tr>
+              <tr><td class="p-2.5 font-bold">HR / Admin / C-level</td><td class="p-2.5"><strong>2. Talentnet Corporation</strong><br/>The Makeover (White Palace), Hội thảo Lương thưởng &amp; Nhân tài</td><td class="p-2.5">Ghế khu diễn giả/VIP hoặc quà tặng khách mời.</td><td class="p-2.5"><code>contact@talentnetgroup.com</code> · 4 Hồ Tùng Mậu, Q.1</td></tr>
+              <tr><td class="p-2.5 font-bold">HR / Admin / C-level</td><td class="p-2.5"><strong>3. Anphabe</strong><br/>Nơi Làm Việc Tốt Nhất VN, Vietnam Excellence &amp; Well-being</td><td class="p-2.5">Quà tặng vinh danh &amp; góc trải nghiệm sức khỏe nơi làm việc.</td><td class="p-2.5">vietnambestplacestowork.com · vietnamexcellence.vn</td></tr>
+              <tr><td class="p-2.5 font-bold">CEO SME / Quản trị</td><td class="p-2.5"><strong>4. Base.vn &amp; MISA (Miền Nam)</strong><br/>Chuỗi hội thảo Chuyển đổi số &amp; Quản trị doanh nghiệp SME/HR</td><td class="p-2.5">Ghế diễn giả / quà Lucky Draw cho CEO &amp; HR SME.</td><td class="p-2.5">base.vn (Q.1/Q.3) · misa.com.vn (41 Đinh Bộ Lĩnh, BT)</td></tr>
+              <tr><td class="p-2.5 font-bold">CEO SME / Startup</td><td class="p-2.5"><strong>5. YBA HCM (Hội Doanh nhân Trẻ)</strong><br/>Tiệc YEP/Tân niên các Chi hội (T1/2027) &amp; Diễn đàn Doanh nhân</td><td class="p-2.5">Tặng ghế công thái học làm giải Lucky Draw YEP/Tân niên + góc thử ghế.</td><td class="p-2.5"><code>info@ybahcm.com.vn</code> · <strong>0903 096 880</strong> · 4 Alexandre de Rhodes, Q.1</td></tr>
+              <tr><td class="p-2.5 font-bold">CEO SME / Startup</td><td class="p-2.5"><strong>6. CLB Doanh nhân 2030</strong><br/>Kết nối hội viên, YEP/Tân niên, Olympic 2030</td><td class="p-2.5">Quà Lucky Draw / đồng hành hoạt động doanh nhân SME.</td><td class="p-2.5"><code>2030@2030club.vn</code> · <strong>0913 853 139</strong> · 35 Nam Kỳ Khởi Nghĩa, Q.1</td></tr>
+              <tr class="bg-butter/20"><td class="p-2.5 font-bold">Startup / Tech</td><td class="p-2.5"><strong>7. InnoEx (YBA, BSSC, IBP)</strong> <em>(có sẵn trong CRM)</em><br/>Diễn đàn Đổi mới sáng tạo &amp; Startup lớn nhất TP.HCM</td><td class="p-2.5">Ghế sân khấu / khu lounge kết nối cho diễn giả &amp; startup.</td><td class="p-2.5"><code>anh@innoex.vn</code> · <strong>0938 147 000</strong> (Mr. Nhật Anh) · 135 Hai Bà Trưng, Q.1</td></tr>
+              <tr><td class="p-2.5 font-bold">D&amp;B / Xây dựng</td><td class="p-2.5"><strong>8. SACA, HAWA &amp; BNI HCM</strong><br/>Tiệc Tất niên/Tân niên Hội viên (T1/2027) &amp; Visitor Day</td><td class="p-2.5">Quà Lucky Draw đổi 3–5 phút giới thiệu thương hiệu &amp; bàn trưng bày.</td><td class="p-2.5">Văn phòng Ban Thư ký SACA / HAWA &amp; các Chapter BNI HCM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SHOWROOM, UNIVERSITY & LUNCH-AND-LEARN -->
+    <section data-group="sec5" class="space-y-6 page-break">
+
+      <!-- 5.1 & 5.2 -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="commentable-block rounded-2xl bg-white border border-warm p-6 shadow-sm" data-block-id="sec5-1" data-block-title="Mục 5.1: Co-hosting Design Talk tại Showroom 243 Bến Vân Đồn">
+          <div class="flex items-start justify-between gap-2 border-b border-warm pb-3 mb-3">
+            <h2 class="text-base font-extrabold text-[#222222]"><span class="brand-red">5.1.</span> Co-hosting Design Talk tại Showroom 243 Bến Vân Đồn</h2>
+            <button onclick="openCommentBox('sec5-1')" class="no-print comment-btn px-2.5 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer shrink-0">💬 <span class="cnt hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+          </div>
+          <div class="space-y-2 text-xs text-[#333330] leading-relaxed">
+            <p>Phối hợp <strong>2–3 thương hiệu bổ trợ không cạnh tranh trực tiếp</strong> tổ chức chuỗi A&amp;D Design Talk ngay tại showroom Q.4:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Đối tác ghép cặp:</strong> 1 hãng Đèn (ASA Lighting, Cara, Rạng Đông Smart...) + 1 hãng Vật liệu/Thảm/Tiêu âm (An Cường, Minh Long, Vicostone, Interface/Shaw...) + <strong>The City / The Mia</strong> (Chủ nhà).</li>
+              <li><strong>Win-Win:</strong> <strong>Chia 3 chi phí</strong> (tiệc nhẹ, quà, quay chụp — mỗi hãng chỉ ~10–15tr/buổi) và <strong>Gộp 3 tệp KTS</strong> (~40–45 khách VIP/buổi).</li>
+              <li><strong>Chủ đề mẫu:</strong> <em>"Giải pháp Văn phòng Toàn diện: Ánh sáng chuẩn thị lực – Tiêu âm – Công thái học"</em> (mỗi hãng chia sẻ 15 phút kỹ thuật thực tế).</li>
+            </ul>
+          </div>
+          <div class="comment-area mt-3"></div>
+        </div>
+
+        <div class="commentable-block rounded-2xl bg-white border border-warm p-6 shadow-sm" data-block-id="sec5-2" data-block-title="Mục 5.2: Chuỗi Sự kiện Showroom cho The Mia">
+          <div class="flex items-start justify-between gap-2 border-b border-warm pb-3 mb-3">
+            <h2 class="text-base font-extrabold text-[#222222]"><span class="brand-red">5.2.</span> Chuỗi Sự kiện Showroom cho The Mia</h2>
+            <button onclick="openCommentBox('sec5-2')" class="no-print comment-btn px-2.5 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer shrink-0">💬 <span class="cnt hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+          </div>
+          <div class="space-y-2.5 text-xs text-[#333330] leading-relaxed">
+            <div>
+              <p class="font-bold text-[#98131D]">1. Workshop "Ngồi đúng – Làm khỏe" (Tại Showroom):</p>
+              <p>Phối hợp chuyên gia Chiropractic / <strong>DoctorLoan</strong> (đã có trong CRM) hoặc KOL Setup góc làm việc: đo tư thế ngồi, test ghế The Mia.</p>
+              <p class="mt-1"><strong>Trade-in an toàn PR:</strong> <em>Không mang ghế cũ đi tặng từ thiện.</em> Chọn <strong>Thu cũ Tái chế Xanh</strong> (trợ giá 500k–1tr, chuyển ghế cũ đi tái chế) hoặc <strong>"Lên đời ghế mới – Tặng ghế MỚI 100%"</strong> (mỗi 15–20 ghế nâng cấp trích quỹ tặng 1 ghế mới nguyên thùng cho học bổng SV).</p>
+            </div>
+            <div class="border-t border-warm pt-2">
+              <p class="font-bold text-[#98131D]">2. The Mia Ergonomic Weekend / Open House Sale (1–2 lần/năm):</p>
+              <p>2 ngày cuối tuần (T7–CN) tại showroom 243 Bến Vân Đồn: khách lẻ ngồi test tự do, xả hàng trưng bày/hàng mẫu + ưu đãi giờ vàng + minigame check-in TikTok/FB → đẩy tiền mặt nhanh &amp; kéo khách biết showroom Q.4.</p>
+            </div>
+          </div>
+          <div class="comment-area mt-3"></div>
+        </div>
+      </div>
+
+      <!-- 5.3 University -->
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 sm:p-8 shadow-sm" data-block-id="sec5-3" data-block-title="Mục 5.3: University Partnership — Spec-in từ ghế nhà trường">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#222222]"><span class="brand-red">5.3.</span> University Partnership — "Spec-in từ ghế nhà trường"</h2>
+          <button onclick="openCommentBox('sec5-3')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5 text-xs">
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>1. Tài trợ Lễ Tốt nghiệp &amp; Học bổng Thủ khoa</strong> (mô hình UAH cùng An Cường, Vicostone, Decox, BOHO — ~15–25tr + ghế mới).</div>
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>2. Đồng tổ chức Talkshow Workplace Design</strong> (mô hình Häfele x UAH, mời sếp D&amp;B đối tác ngồi panel).</div>
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>3. Bộ công cụ Đồ án Văn phòng:</strong> Thư viện file 3D (SketchUp/3ds Max/Revit) qua QR thu data + Hộp mẫu vật liệu.</div>
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>4. Tài trợ ghế sân khấu (Stage Seating)</strong> &amp; Góc trải nghiệm ngoài sảnh hội trường.</div>
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>5. Giải thưởng "Workspace Design Award"</strong> gắn trực tiếp vào môn Đồ án Nội thất Văn phòng.</div>
+          <div class="p-3 rounded-lg bg-cloud border border-warm"><strong>6. Showroom Study Tour / Bảo vệ Đồ án</strong> tại 243 Bến Vân Đồn (rất gần UAH Q.3 &amp; TDTU Q.7).</div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#222222] text-white">
+                <th class="p-2.5 rounded-tl-lg">Nhóm</th>
+                <th class="p-2.5">Trường &amp; Khoa chuyên môn</th>
+                <th class="p-2.5">Thông tin liên hệ chính thức</th>
+                <th class="p-2.5 rounded-tr-lg">Ghi chú tiếp cận</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E3E0D5]">
+              <tr class="bg-butter/20"><td class="p-2.5 font-extrabold text-[#98131D]">TIER 1</td><td class="p-2.5 font-bold">1. ĐH Kiến trúc TP.HCM (UAH)<br/><span class="font-normal">Khoa Kiến trúc Nội thất</span></td><td class="p-2.5"><code>khoakientrucnoithat@uah.edu.vn</code><br/>fb.com/khoakientrucnoithat · 196 Pasteur, Q.3</td><td class="p-2.5">Trưởng khoa: TS. Nguyễn Hữu Vinh. Rất mạnh talkshow &amp; tài trợ tốt nghiệp.</td></tr>
+              <tr class="bg-butter/20"><td class="p-2.5 font-extrabold text-[#98131D]">TIER 1</td><td class="p-2.5 font-bold">2. ĐH Văn Lang (VLU)<br/><span class="font-normal">Khoa Mỹ thuật &amp; Thiết kế</span></td><td class="p-2.5"><code>k.mtcn@vanlanguni.edu.vn</code> · <strong>028 7109 9248</strong> (Ext 4080/4081)<br/>69/68 Đặng Thùy Trâm, Bình Thạnh</td><td class="p-2.5">Mạnh chuỗi "Chạm nghề", triển lãm đồ án &amp; tham gia VIBE Expo.</td></tr>
+              <tr class="bg-butter/20"><td class="p-2.5 font-extrabold text-[#98131D]">TIER 1</td><td class="p-2.5 font-bold">3. ĐH Tôn Đức Thắng (TDTU)<br/><span class="font-normal">Khoa Mỹ thuật Công nghiệp</span></td><td class="p-2.5"><code>mtcn@tdtu.edu.vn</code> · <strong>(028) 3776 0662</strong><br/>Tòa D, 19 Nguyễn Hữu Thọ, Q.7</td><td class="p-2.5">Gần showroom Q.4; cởi mở workshop kỹ thuật, Arctraday &amp; Study Tour.</td></tr>
+              <tr><td class="p-2.5 font-bold">TIER 2</td><td class="p-2.5 font-bold">4. HUTECH · 5. Hoa Sen (HSU) · 6. UEH (CTD)</td><td class="p-2.5">Mở rộng giai đoạn 2 <em>(HUTECH đã có sẵn đầu mối Sales trong CRM)</em></td><td class="p-2.5">Phù hợp The Mia, Study Tour &amp; chủ đề nội thất xanh/SME.</td></tr>
+              <tr><td class="p-2.5 font-bold">TIER 3</td><td class="p-2.5 font-bold">7. ĐH Nguyễn Tất Thành (NTTU) · 8. STU</td><td class="p-2.5">CLB AEC &amp; triển lãm đồ án tốt nghiệp</td><td class="p-2.5">Tài trợ hiện vật / voucher The Mia chi phí nhẹ.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comment-area mt-4"></div>
+      </div>
+
+      <!-- 5.4 Lunch & Learn -->
+      <div class="commentable-block rounded-2xl bg-white border border-warm p-6 shadow-sm" data-block-id="sec5-4" data-block-title="Mục 5.4: Lưu ý triển khai Lunch & Learn với D&B">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-warm pb-3 mb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#222222]"><span class="brand-red">5.4.</span> Lưu ý triển khai <em>Lunch &amp; Learn</em> (Bữa trưa chuyên đề 60 phút) tại văn phòng D&amp;B</h2>
+          <button onclick="openCommentBox('sec5-4')" class="no-print comment-btn px-3 py-1 rounded-lg bg-cloud border border-warm text-xs font-bold hover:bg-butter transition cursor-pointer">💬 Nhận xét <span class="cnt hidden ml-1 px-1.5 py-0.5 rounded-full bg-deep-red text-white text-[10px]">0</span></button>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#333330] leading-relaxed">
+          <li><strong>Chỉ áp dụng cho nhóm D&amp;B đã có quan hệ sẵn với Sales B2B</strong> (không tiếp cận D&amp;B lạ để tránh tâm lý ngại nghe chào hàng).</li>
+          <li><strong>Cách làm gọn nhẹ:</strong> Mang bữa trưa nhẹ + Hộp mẫu vật liệu (Material Box) + 1–2 mẫu ghế chủ lực sang tận văn phòng đối tác trong 45–60 phút giờ trưa để cập nhật trực tiếp cho team thiết kế (15–30 KTS/buổi). Chi phí rất thấp nhưng tăng trực tiếp tỷ lệ <strong>Spec-in</strong> vào các dự án đang chạy.</li>
+        </ul>
+        <div class="comment-area mt-3"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- COMMENTS SUMMARY DRAWER -->
+  <div id="comment-drawer" class="no-print fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-[#222222]/50" onclick="toggleDrawer(false)"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-warm">
+      <div class="px-5 py-4 bg-[#222222] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold">💬 Tổng hợp nhận xét</h3>
+          <p class="text-[11px] text-[#E3E0D5]">Gom toàn bộ góp ý trên trang để copy gửi lại ngay</p>
+        </div>
+        <button onclick="toggleDrawer(false)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">✕ Đóng</button>
+      </div>
+      <div id="drawer-list" class="flex-1 overflow-y-auto p-5 space-y-3 bg-cloud text-xs"></div>
+      <div class="p-4 bg-white border-t border-warm flex items-center gap-2">
+        <button onclick="copyAllComments()" id="copy-btn" class="flex-1 py-2.5 rounded-lg bg-deep-red text-white font-bold text-xs hover:brightness-110 transition cursor-pointer">
+          📋 Sao chép toàn bộ nhận xét
+        </button>
+        <button onclick="clearAllComments()" class="px-3 py-2.5 rounded-lg bg-cloud border border-warm text-[#555550] font-semibold text-xs hover:bg-coral-accent/40 transition cursor-pointer">
+          Xóa hết
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'thecity_themia_event_plan_comments_v1';
+    let commentsMap = {};
+
+    function loadComments() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) commentsMap = JSON.parse(raw);
+      } catch (e) { commentsMap = {}; }
+    }
+    function saveComments() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(commentsMap)); } catch (e) {}
+    }
+
+    function filterSection(group) {
+      document.querySelectorAll('section[data-group]').forEach(sec => {
+        if (group === 'all' || sec.dataset.group === group) sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-idle');
+      });
+      const activeBtn = document.getElementById('tab-' + group);
+      if (activeBtn) {
+        activeBtn.classList.remove('tab-idle');
+        activeBtn.classList.add('tab-active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCommentBox(blockId) {
+      const block = document.querySelector(`[data-block-id="${blockId}"]`);
+      if (!block) return;
+      const area = block.querySelector('.comment-area');
+      const existingForm = area.querySelector('.comment-form');
+      if (existingForm) { existingForm.remove(); return; }
+
+      const form = document.createElement('div');
+      form.className = 'comment-form no-print rounded-xl bg-cloud border border-[#DFC760] p-3 space-y-2 mb-2';
+      form.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <span class="text-[#555550]">Gắn nhãn:</span>
+          <label class="cursor-pointer"><input type="radio" name="tag-${blockId}" value="✅ Duyệt" checked class="mr-1"/>✅ Duyệt</label>
+          <label class="cursor-pointer ml-2"><input type="radio" name="tag-${blockId}" value="✏️ Cần chỉnh" class="mr-1"/>✏️ Cần chỉnh</label>
+          <label class="cursor-pointer ml-2"><input type="radio" name="tag-${blockId}" value="❓ Thảo luận" class="mr-1"/>❓ Thảo luận</label>
+          <label class="cursor-pointer ml-2"><input type="radio" name="tag-${blockId}" value="❌ Bỏ" class="mr-1"/>❌ Bỏ</label>
+        </div>
+        <textarea rows="2" placeholder="Nhập nhận xét hoặc góp ý của bạn / Sếp cho mục này..." class="w-full rounded-lg border border-warm bg-white px-3 py-2 text-xs text-[#222222] focus:outline-none focus:border-[#ED1C24]"></textarea>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" class="cancel-c px-3 py-1 rounded-lg bg-white border border-warm text-xs font-semibold cursor-pointer">Hủy</button>
+          <button type="button" class="save-c px-3.5 py-1 rounded-lg bg-deep-red text-white text-xs font-bold cursor-pointer">Lưu nhận xét</button>
+        </div>
+      `;
+      area.prepend(form);
+      const textarea = form.querySelector('textarea');
+      textarea.focus();
+
+      form.querySelector('.cancel-c').onclick = () => form.remove();
+      form.querySelector('.save-c').onclick = () => {
+        const text = textarea.value.trim();
+        if (!text) return;
+        const tag = form.querySelector(`input[name="tag-${blockId}"]:checked`)?.value || '💬 Góp ý';
+        if (!commentsMap[blockId]) commentsMap[blockId] = [];
+        commentsMap[blockId].push({ id: Date.now(), tag, text });
+        saveComments();
+        form.remove();
+        renderAllComments();
+      };
+    }
+
+    function deleteComment(blockId, id) {
+      if (!commentsMap[blockId]) return;
+      commentsMap[blockId] = commentsMap[blockId].filter(c => c.id !== id);
+      if (commentsMap[blockId].length === 0) delete commentsMap[blockId];
+      saveComments();
+      renderAllComments();
+    }
+
+    function renderAllComments() {
+      let total = 0;
+      document.querySelectorAll('.commentable-block').forEach(block => {
+        const blockId = block.dataset.blockId;
+        const list = commentsMap[blockId] || [];
+        total += list.length;
+
+        const cntBadge = block.querySelector('.comment-btn .cnt');
+        if (cntBadge) {
+          cntBadge.textContent = list.length;
+          if (list.length > 0) cntBadge.classList.remove('hidden');
+          else cntBadge.classList.add('hidden');
+        }
+
+        const area = block.querySelector('.comment-area');
+        const oldList = area.querySelector('.saved-comments');
+        if (oldList) oldList.remove();
+
+        if (list.length > 0) {
+          const wrap = document.createElement('div');
+          wrap.className = 'saved-comments space-y-1.5';
+          list.forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'flex items-start justify-between gap-2 rounded-lg bg-[#FFF8DB] border border-[#E6CE69] px-3 py-2 text-xs';
+            item.innerHTML = `
+              <div>
+                <span class="font-bold text-[#98131D] mr-1.5">[${c.tag}]</span>
+                <span class="text-[#222222]">${escapeHtml(c.text)}</span>
+              </div>
+              <button onclick="deleteComment('${blockId}', ${c.id})" class="no-print text-[#777] hover:text-[#ED1C24] font-bold text-[11px] shrink-0 cursor-pointer" title="Xóa">✕</button>
+            `;
+            wrap.appendChild(item);
+          });
+          area.appendChild(wrap);
+        }
+      });
+
+      document.getElementById('total-comment-badge').textContent = total;
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      const container = document.getElementById('drawer-list');
+      const entries = Object.entries(commentsMap);
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-[#666660]">Chưa có nhận xét nào.<br/>Hãy bấm nút <strong>💬 Nhận xét</strong> ở từng mục để ghi góp ý.</div>`;
+        return;
+      }
+      container.innerHTML = entries.map(([blockId, list]) => {
+        const block = document.querySelector(`[data-block-id="${blockId}"]`);
+        const title = block ? block.dataset.blockTitle : blockId;
+        return `
+          <div class="rounded-xl bg-white border border-warm p-3.5 space-y-2">
+            <div class="font-extrabold text-[#98131D] text-xs">${escapeHtml(title)}</div>
+            ${list.map(c => `
+              <div class="flex items-start justify-between gap-2 bg-cloud rounded-lg p-2">
+                <div><span class="font-bold mr-1">[${c.tag}]</span>${escapeHtml(c.text)}</div>
+                <button onclick="deleteComment('${blockId}', ${c.id})" class="text-[#777] hover:text-[#ED1C24] font-bold cursor-pointer">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDrawer(show) {
+      const d = document.getElementById('comment-drawer');
+      if (show) { renderDrawer(); d.classList.remove('hidden'); }
+      else d.classList.add('hidden');
+    }
+
+    function copyAllComments() {
+      const entries = Object.entries(commentsMap);
+      if (entries.length === 0) return;
+      const lines = ['TỔNG HỢP NHẬN XÉT KẾ HOẠCH EVENT & OFFLINE 2027 (THE CITY & THE MIA):', ''];
+      entries.forEach(([blockId, list]) => {
+        const block = document.querySelector(`[data-block-id="${blockId}"]`);
+        const title = block ? block.dataset.blockTitle : blockId;
+        lines.push(`• ${title}:`);
+        list.forEach(c => lines.push(`  - [${c.tag}] ${c.text}`));
+        lines.push('');
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '✅ Đã sao chép toàn bộ nhận xét!';
+        setTimeout(() => btn.textContent = '📋 Sao chép toàn bộ nhận xét', 2000);
+      });
+    }
+
+    function clearAllComments() {
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ nhận xét đã lưu?')) return;
+      commentsMap = {};
+      saveComments();
+      renderAllComments();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    loadComments();
+    renderAllComments();
+  </script>
+</body>
+</html>

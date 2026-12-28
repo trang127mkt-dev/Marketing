@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề xuất thiết kế lại — 02 / Về Rồng Phương Bắc</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .rpb-serif {
+      font-family: 'Cambria', 'Times New Roman', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+    .rpb-canvas {
+      background-color: #EFEAE1;
+      color: #241E1A;
+    }
+    .rpb-accent {
+      color: #9A4D22;
+    }
+    .rpb-accent-bg {
+      background-color: #9A4D22;
+    }
+    .rpb-muted {
+      color: #5C524A;
+    }
+    .rpb-divider {
+      border-color: #D6CCC0;
+    }
+    .rpb-pill {
+      background-color: #E5DDD0;
+      color: #3D3129;
+    }
+    .rpb-btn-primary {
+      background-color: #241E1A;
+      color: #F7F3EC;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .rpb-btn-primary:hover {
+      background-color: #9A4D22;
+    }
+    .rpb-btn-secondary {
+      border: 1px solid #C8BCB0;
+      color: #241E1A;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .rpb-btn-secondary:hover {
+      border-color: #9A4D22;
+      color: #9A4D22;
+    }
+    .anno-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      letter-spacing: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .hidden-anno .anno-badge,
+    .hidden-anno .anno-box {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Top Control Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          RPB Corporate Preview · Section Redesign Proposal
+        </div>
+        <h1 class="text-lg font-semibold mt-0.5 text-[var(--foreground)]">
+          Đề xuất lại mục 02 / Về Rồng Phương Bắc
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Layout Variant Switcher -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-1 text-xs font-medium">
+          <button id="btn-opt1" onclick="setVariant('opt1')" class="px-3 py-1.5 rounded-md transition cursor-pointer">
+            PA 1: Quy mô &amp; Năng lực (Khuyên dùng)
+          </button>
+          <button id="btn-opt2" onclick="setVariant('opt2')" class="px-3 py-1.5 rounded-md transition cursor-pointer">
+            PA 2: Kèm Cột mốc 2008–nay
+          </button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-1 text-xs font-medium">
+          <button id="btn-vi" onclick="setLang('vi')" class="px-2.5 py-1.5 rounded-md transition cursor-pointer">VI</button>
+          <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-1.5 rounded-md transition cursor-pointer">EN</button>
+        </div>
+
+        <!-- Annotation Toggle -->
+        <button id="btn-anno" onclick="toggleAnnotations()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] transition cursor-pointer">
+          Ẩn ghi chú cải tiến
+        </button>
+      </div>
+    </div>
+
+    <!-- Website Canvas Frame -->
+    <div id="preview-wrapper" class="rounded-2xl overflow-hidden border border-[var(--border)] shadow-sm">
+      <!-- Simulated Browser Sub-bar -->
+      <div class="bg-[var(--card)] border-b border-[var(--border)] px-4 py-2 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400/70 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/70 inline-block"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70 inline-block"></span>
+          <span class="ml-2 font-mono text-xs truncate">rpb-corporate-preview.pages.dev/#about</span>
+        </div>
+        <span id="viewport-label" class="hidden sm:inline font-mono text-xs">Desktop 1280px · Warm Cream #EFEAE1</span>
+      </div>
+
+      <!-- RPB Authentic Brand Section Canvas -->
+      <section class="rpb-canvas px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+        <div class="max-w-5xl mx-auto">
+
+          <!-- Main 2-Column Editorial Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+            <!-- Left Column: Narrative & Action (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <!-- Eyebrow -->
+                <div class="flex items-center gap-3 mb-5">
+                  <span class="w-7 h-[1.5px] rpb-accent-bg inline-block"></span>
+                  <span id="copy-eyebrow" class="text-xs font-semibold uppercase tracking-[0.14em] rpb-accent"></span>
+                </div>
+
+                <!-- Headline + Annotation -->
+                <div class="mb-2">
+                  <span class="anno-badge mb-2">✓ Đổi font serif chuẩn tiếng Việt · bỏ vỡ dấu</span>
+                  <h2 id="copy-h2" class="rpb-serif text-4xl sm:text-[44px] leading-[1.12] font-normal text-[#241E1A]"></h2>
+                </div>
+
+                <!-- Body Copy -->
+                <p id="copy-body" class="mt-5 text-[15px] leading-relaxed rpb-muted"></p>
+
+                <!-- Pillar Tags (Compact proof points) -->
+                <div id="copy-pills" class="mt-6 flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Action Row -->
+              <div class="mt-8 pt-6 border-t rpb-divider">
+                <div class="mb-2">
+                  <span class="anno-badge">✓ Thêm CTA rõ ràng + link Lịch sử</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#about-page" onclick="event.preventDefault()" id="copy-cta-primary" class="rpb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-semibold tracking-wide"></a>
+                  <a href="#history-page" onclick="event.preventDefault()" id="copy-cta-secondary" class="rpb-btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 rounded text-xs font-semibold tracking-wide"></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Balanced 2x2 Proof Grid (7 cols) -->
+            <div class="lg:col-span-7">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="anno-badge">✓ Lưới 2×2 cân đối · thay số lặp (03, 04) bằng năng lực thật</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 border-t rpb-divider">
+                <!-- Stat 1 -->
+                <div class="py-6 sm:pr-8 border-b rpb-divider sm:border-r">
+                  <div id="stat-1-num" class="rpb-serif text-5xl sm:text-[54px] leading-none rpb-accent"></div>
+                  <div id="stat-1-label" class="mt-3 text-sm font-semibold text-[#241E1A]"></div>
+                  <p id="stat-1-desc" class="mt-1 text-xs leading-relaxed rpb-muted"></p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="py-6 sm:pl-8 border-b rpb-divider">
+                  <div id="stat-2-num" class="rpb-serif text-5xl sm:text-[54px] leading-none rpb-accent"></div>
+                  <div id="stat-2-label" class="mt-3 text-sm font-semibold text-[#241E1A]"></div>
+                  <p id="stat-2-desc" class="mt-1 text-xs leading-relaxed rpb-muted"></p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="py-6 sm:pr-8 border-b sm:border-b-0 rpb-divider sm:border-r">
+                  <div id="stat-3-num" class="rpb-serif text-5xl sm:text-[54px] leading-none rpb-accent"></div>
+                  <div id="stat-3-label" class="mt-3 text-sm font-semibold text-[#241E1A]"></div>
+                  <p id="stat-3-desc" class="mt-1 text-xs leading-relaxed rpb-muted"></p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="py-6 sm:pl-8">
+                  <div id="stat-4-num" class="rpb-serif text-5xl sm:text-[54px] leading-none rpb-accent"></div>
+                  <div id="stat-4-label" class="mt-3 text-sm font-semibold text-[#241E1A]"></div>
+                  <p id="stat-4-desc" class="mt-1 text-xs leading-relaxed rpb-muted"></p>
+                </div>
+              </div>
+
+              <!-- Subtle Footnote / Vision Quote (Option 1) -->
+              <div id="opt1-extra" class="mt-6 pt-5 border-t rpb-divider flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p id="copy-quote" class="text-xs italic rpb-muted leading-relaxed"></p>
+                <span id="copy-location-tag" class="shrink-0 text-xs font-medium px-3 py-1 rounded-full rpb-pill"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Option 2 Extra Band: Compact Milestone Strip (2008 - 2021) -->
+          <div id="opt2-extra" class="hidden mt-12 pt-8 border-t rpb-divider">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-2">
+                <span id="copy-timeline-title" class="text-xs font-semibold uppercase tracking-[0.14em] rpb-accent"></span>
+                <span class="anno-badge">✓ Đưa cột mốc phát triển thực từ trang Lịch sử ra trang chủ</span>
+              </div>
+              <span id="copy-timeline-sub" class="text-xs rpb-muted"></span>
+            </div>
+            <div id="timeline-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Compact Comparison & Dev Spec Card -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <h3 class="text-sm font-semibold text-[var(--foreground)] mb-2.5">So sánh nhanh: Bản cũ vs. Bản đề xuất</h3>
+        <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+          <li class="flex gap-2">
+            <span class="text-rose-500 font-bold shrink-0">Cũ:</span>
+            <span>3 chỉ số lệch hàng (<code class="font-mono">2008</code> đứng 1 mình tạo khoảng trống lớn; <code class="font-mono">03</code> và <code class="font-mono">04</code> lặp lại mục 01 ngay phía trên).</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-emerald-500 font-bold shrink-0">Mới:</span>
+            <span>Lưới <strong>2×2 cân đối</strong> dùng số liệu xác thực từ chính web RPB: <strong>2008</strong>, <strong>30.000 m²</strong>, <strong>310+</strong> đại lý, <strong>06</strong> điểm hiện diện (VN &amp; Campuchia).</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-emerald-500 font-bold shrink-0">Mới:</span>
+            <span>Đoạn mô tả làm rõ năng lực sản xuất khép kín (thiết kế → sản xuất → phân phối → cho thuê nhà xưởng) thay vì lặp lại lời giới thiệu hệ sinh thái.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <h3 class="text-sm font-semibold text-[var(--foreground)] mb-2.5">Ghi chú kỹ thuật cho team Dev (CSS)</h3>
+        <div class="text-xs text-[var(--muted-foreground)] space-y-2">
+          <p>Thay font <code class="font-mono text-[var(--foreground)]">Georgia</code> bằng Google Font serif hỗ trợ đầy đủ dấu tiếng Việt và nới <code class="font-mono text-[var(--foreground)]">letter-spacing</code>:</p>
+          <pre class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-[11px] overflow-x-auto text-[var(--foreground)]">--serif: 'Newsreader', 'Lora', 'Noto Serif', serif;
+h1, h2 { letter-spacing: -0.015em; }</pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const DATA = {
+      vi: {
+        eyebrow: '02 / VỀ RỒNG PHƯƠNG BẮC',
+        h2: 'Xây dựng giá trị từ nền tảng sản xuất.',
+        body: 'Từ năm 2008, Rồng Phương Bắc làm chủ chuỗi giá trị từ nghiên cứu thiết kế, sản xuất tại nhà máy chuẩn quốc tế Long Thành đến phân phối dự án và phát triển hạ tầng nhà xưởng cho doanh nghiệp trong nước lẫn FDI.',
+        pills: ['Thiết kế & R&D', 'Sản xuất khép kín', 'Phân phối toàn quốc', 'Hạ tầng nhà xưởng'],
+        ctaPrimary: 'Về Rồng Phương Bắc →',
+        ctaSecondary: 'Lịch sử phát triển',
+        stats: [
+          { num: '2008', label: 'Năm thành lập', desc: 'Gần hai thập kỷ phát triển bền vững trong ngành nội thất doanh nghiệp.' },
+          { num: '30.000 m²', label: 'Nhà máy Long Thành', desc: 'Đạt tiêu chuẩn quốc tế tại KCN An Phước, Đồng Nai.' },
+          { num: '310+', label: 'Đại lý toàn quốc', desc: 'Mạng lưới phân phối đồng hành cùng The City, The Mia và RPB.' },
+          { num: '06', label: 'Điểm hiện diện', desc: 'Showroom TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ, Phnom Penh & Nhà máy.' }
+        ],
+        quote: '“Kiểm soát chất lượng từ thiết kế, sản xuất đến bàn giao — tối ưu cho từng tổ chức.”',
+        locationTag: 'Việt Nam & Campuchia',
+        timelineTitle: 'Cột mốc phát triển',
+        timelineSub: 'Hành trình xây dựng nền tảng từ 2008',
+        milestones: [
+          { year: '2008', title: 'Thành lập', desc: 'Khởi đầu thương hiệu Rồng Phương Bắc.' },
+          { year: '2010', title: 'Nội thất văn phòng', desc: 'Tập trung giải pháp văn phòng hiện đại.' },
+          { year: '2013', title: 'Nhà máy đầu tiên', desc: 'Khai trương nhà máy tại TP. Hồ Chí Minh.' },
+          { year: '2015', title: 'Showroom Hà Nội', desc: 'Mở rộng hiện diện thị trường miền Bắc.' },
+          { year: '2018', title: 'Campuchia', desc: 'Mở showroom & văn phòng tại Phnom Penh.' },
+          { year: '2021', title: 'Nhà máy Long Thành', desc: 'Đưa vào vận hành nhà máy chuẩn quốc tế.' }
+        ]
+      },
+      en: {
+        eyebrow: '02 / ABOUT RỒNG PHƯƠNG BẮC',
+        h2: 'Building value on manufacturing.',
+        body: 'Since 2008, Rồng Phương Bắc has integrated R&D, international-standard manufacturing in Long Thành, nationwide distribution, and industrial factory leasing for domestic and FDI enterprises.',
+        pills: ['Design & R&D', 'In-house Manufacturing', 'Nationwide Network', 'Factory Leasing'],
+        ctaPrimary: 'About Rồng Phương Bắc →',
+        ctaSecondary: 'Our history',
+        stats: [
+          { num: '2008', label: 'Year established', desc: 'Nearly two decades building commercial furniture and workspace solutions.' },
+          { num: '30,000 m²', label: 'Long Thành factory', desc: 'International-standard facility at An Phước IP, Đồng Nai.' },
+          { num: '310+', label: 'Nationwide dealers', desc: 'Distribution network supporting The City, The Mia, and RPB.' },
+          { num: '06', label: 'Regional presence', desc: 'Showrooms in HCMC, Hanoi, Da Nang, Can Tho, Phnom Penh & Factory.' }
+        ],
+        quote: '“Quality controlled from design and manufacturing to final handover.”',
+        locationTag: 'Vietnam & Cambodia',
+        timelineTitle: 'Key milestones',
+        timelineSub: 'Building manufacturing capability since 2008',
+        milestones: [
+          { year: '2008', title: 'Founded', desc: 'Established Rồng Phương Bắc.' },
+          { year: '2010', title: 'Office furniture', desc: 'Focused on modern office solutions.' },
+          { year: '2013', title: 'First factory', desc: 'Opened first manufacturing plant in HCMC.' },
+          { year: '2015', title: 'Hanoi showroom', desc: 'Expanded into Northern Vietnam.' },
+          { year: '2018', title: 'Cambodia', desc: 'Opened Phnom Penh showroom & office.' },
+          { year: '2021', title: 'Long Thành plant', desc: 'Built international-standard factory.' }
+        ]
+      }
+    };
+
+    let state = { variant: 'opt1', lang: 'vi', showAnno: true };
+
+    function render() {
+      const d = DATA[state.lang];
+      document.getElementById('copy-eyebrow').textContent = d.eyebrow;
+      document.getElementById('copy-h2').textContent = d.h2;
+      document.getElementById('copy-body').textContent = d.body;
+      document.getElementById('copy-cta-primary').textContent = d.ctaPrimary;
+      document.getElementById('copy-cta-secondary').textContent = d.ctaSecondary;
+      document.getElementById('copy-quote').textContent = d.quote;
+      document.getElementById('copy-location-tag').textContent = d.locationTag;
+      document.getElementById('copy-timeline-title').textContent = d.timelineTitle;
+      document.getElementById('copy-timeline-sub').textContent = d.timelineSub;
+
+      const pillsEl = document.getElementById('copy-pills');
+      pillsEl.innerHTML = d.pills.map(p =>
+        `<span class="text-xs font-medium px-2.5 py-1 rounded rpb-pill">${p}</span>`
+      ).join('');
+
+      d.stats.forEach((s, i) => {
+        const idx = i + 1;
+        document.getElementById(`stat-${idx}-num`).textContent = s.num;
+        document.getElementById(`stat-${idx}-label`).textContent = s.label;
+        document.getElementById(`stat-${idx}-desc`).textContent = s.desc;
+      });
+
+      const tlEl = document.getElementById('timeline-grid');
+      tlEl.innerHTML = d.milestones.map(m => `
+        <div class="pt-3 border-t rpb-divider">
+          <div class="rpb-serif text-xl font-semibold rpb-accent">${m.year}</div>
+          <div class="mt-1 text-xs font-semibold text-[#241E1A]">${m.title}</div>
+          <div class="mt-0.5 text-xs rpb-muted leading-snug">${m.desc}</div>
+        </div>
+      `).join('');
+
+      // Variant visibility
+      document.getElementById('opt1-extra').classList.toggle('hidden', state.variant !== 'opt1');
+      document.getElementById('opt2-extra').classList.toggle('hidden', state.variant !== 'opt2');
+
+      // Active button states
+      const activeCls = ['bg-[var(--primary)]', 'text-[var(--primary-foreground)]'];
+      const idleCls = ['text-[var(--muted-foreground)]', 'hover:text-[var(--foreground)]'];
+
+      ['opt1', 'opt2'].forEach(v => {
+        const btn = document.getElementById(`btn-${v}`);
+        btn.classList.remove(...activeCls, ...idleCls);
+        btn.classList.add(...(state.variant === v ? activeCls : idleCls));
+      });
+      ['vi', 'en'].forEach(l => {
+        const btn = document.getElementById(`btn-${l}`);
+        btn.classList.remove(...activeCls, ...idleCls);
+        btn.classList.add(...(state.lang === l ? activeCls : idleCls));
+      });
+
+      // Annotations
+      document.getElementById('preview-wrapper').classList.toggle('hidden-anno', !state.showAnno);
+      document.getElementById('btn-anno').textContent = state.showAnno ? 'Ẩn ghi chú cải tiến' : 'Hiện ghi chú cải tiến';
+    }
+
+    function setVariant(v) { state.variant = v; render(); }
+    function setLang(l) { state.lang = l; render(); }
+    function toggleAnnotations() { state.showAnno = !state.showAnno; render(); }
+
+    render();
+  </script>
+</body>
+</html>
